@@ -1,3 +1,236 @@
-"""Future correctness tests for both BCP SAT encodings."""
+"""Correctness tests for the BCP SAT encodings.
 
-# TODO: Compare SAT/UNSAT at each limit with exhaustive search on small weighted graphs.
+Ý tưởng chính: với đồ thị nhỏ, vét cạn mọi cách tô màu ``1..k`` để biết chắc
+có tô được hay không, rồi so với kết quả SAT/UNSAT của CNF ở từng mức ``k``.
+Mỗi nghiệm SAT còn được giải mã và kiểm tra lại từng cạnh.
+
+Encoding order/threshold sẽ tự động được test khi ``order_threshold.py`` có
+hàm ``encode_order_threshold(graph, num_colors)`` cùng giao diện với
+``encode_pairwise`` (``clauses``, ``decode``, ``limit_assumptions``).
+"""
+
+from __future__ import annotations
+
+import itertools
+import random
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+pysat_solvers = pytest.importorskip("pysat.solvers")
+
+from bcp_bench.sat_encodings.pairwise_assignment import encode_pairwise, normalize_edges
+
+SAT_SOLVER = "cadical195"
+
+
+@dataclass
+class Graph:
+    num_vertices: int
+    edges: List[Tuple[int, int, int]] = field(default_factory=list)
+
+
+ENCODERS = {"pairwise": encode_pairwise}
+try:
+    from bcp_bench.sat_encodings.order_threshold import encode_order_threshold
+
+    ENCODERS["order"] = encode_order_threshold
+except ImportError:
+    pass
+
+
+# ---------------------------------------------------------------- helpers
+
+
+def is_valid(graph: Graph, coloring: Dict[int, int], limit: int) -> bool:
+    if sorted(coloring) != list(range(graph.num_vertices)):
+        return False
+    if any(not 1 <= c <= limit for c in coloring.values()):
+        return False
+    return all(abs(coloring[u] - coloring[v]) >= w for u, v, w in graph.edges)
+
+
+def brute_force_feasible(graph: Graph, limit: int) -> bool:
+    """Vét cạn: có cách tô bằng màu ``1..limit`` thoả mọi cạnh hay không."""
+    n = graph.num_vertices
+    for colors in itertools.product(range(1, limit + 1), repeat=n):
+        if all(abs(colors[u] - colors[v]) >= w for u, v, w in graph.edges):
+            return True
+    return False
+
+
+def brute_force_optimum(graph: Graph) -> int:
+    limit = 1
+    while not brute_force_feasible(graph, limit):
+        limit += 1
+    return limit
+
+
+def solve(clauses, assumptions=()):
+    with pysat_solvers.Solver(name=SAT_SOLVER, bootstrap_with=clauses) as solver:
+        ok = solver.solve(assumptions=list(assumptions))
+        return ok, solver.get_model() if ok else None
+
+
+def random_graphs(count: int, seed: int, max_vertices: int = 5, max_weight: int = 4):
+    rng = random.Random(seed)
+    for _ in range(count):
+        n = rng.randint(1, max_vertices)
+        density = rng.choice([0.3, 0.6, 1.0])
+        edges = [
+            (u, v, rng.randint(1, max_weight))
+            for u, v in itertools.combinations(range(n), 2)
+            if rng.random() < density
+        ]
+        yield Graph(n, edges)
+
+
+# Đồ thị viết tay với optimum biết trước.
+KNOWN_OPTIMA = [
+    pytest.param(Graph(1), 1, id="single-vertex"),
+    pytest.param(Graph(4), 1, id="no-edges"),
+    pytest.param(Graph(2, [(0, 1, 1)]), 2, id="edge-w1"),
+    pytest.param(Graph(2, [(0, 1, 3)]), 4, id="edge-w3"),
+    pytest.param(Graph(3, [(0, 1, 1), (1, 2, 1), (0, 2, 1)]), 3, id="triangle-w1"),
+    pytest.param(Graph(3, [(0, 1, 2), (1, 2, 2), (0, 2, 2)]), 5, id="triangle-w2"),
+    # Đường đi 0-1-2 trọng số 2: tô 1,3,1 nên chỉ cần 3 màu.
+    pytest.param(Graph(3, [(0, 1, 2), (1, 2, 2)]), 3, id="path-w2"),
+    # Sao: tâm phải lệch >= 3 so với mọi lá, tô tâm 1, lá 4.
+    pytest.param(Graph(4, [(0, 1, 3), (0, 2, 3), (0, 3, 3)]), 4, id="star-w3"),
+]
+
+
+# ------------------------------------------------- correctness vs brute force
+
+
+@pytest.mark.parametrize("encoder_name", sorted(ENCODERS))
+@pytest.mark.parametrize("graph, optimum", KNOWN_OPTIMA)
+def test_known_optima(encoder_name, graph, optimum):
+    encode = ENCODERS[encoder_name]
+    assert brute_force_optimum(graph) == optimum
+
+    if optimum > 1:
+        ok, _ = solve(encode(graph, optimum - 1).clauses)
+        assert not ok, f"k={optimum - 1} phải UNSAT"
+
+    enc = encode(graph, optimum)
+    ok, model = solve(enc.clauses)
+    assert ok, f"k={optimum} phải SAT"
+    assert is_valid(graph, enc.decode(model), optimum)
+
+
+@pytest.mark.parametrize("encoder_name", sorted(ENCODERS))
+def test_every_limit_matches_brute_force(encoder_name):
+    """Dựng CNF riêng cho từng k: SAT/UNSAT phải trùng vét cạn."""
+    encode = ENCODERS[encoder_name]
+    for graph in random_graphs(count=150, seed=2026):
+        top = min(1 + sum(w for *_, w in graph.edges), 9)
+        for limit in range(1, top + 1):
+            expected = brute_force_feasible(graph, limit)
+            enc = encode(graph, limit)
+            ok, model = solve(enc.clauses)
+            assert ok == expected, (graph, limit)
+            if ok:
+                assert is_valid(graph, enc.decode(model), limit), (graph, limit)
+
+
+@pytest.mark.parametrize("encoder_name", sorted(ENCODERS))
+def test_limit_assumptions_match_brute_force(encoder_name):
+    """Một CNF miền đầy đủ + assumptions (kiểu incremental) phải trùng vét cạn."""
+    encode = ENCODERS[encoder_name]
+    for graph in random_graphs(count=150, seed=7):
+        top = min(1 + sum(w for *_, w in graph.edges), 9)
+        enc = encode(graph, top)
+        with pysat_solvers.Solver(name=SAT_SOLVER, bootstrap_with=enc.clauses) as solver:
+            # Đi xuống như tìm kiếm thật để solver tái sử dụng learned clauses.
+            for limit in range(top, 0, -1):
+                expected = brute_force_feasible(graph, limit)
+                ok = solver.solve(assumptions=enc.limit_assumptions(limit))
+                assert ok == expected, (graph, limit)
+                if ok:
+                    assert is_valid(graph, enc.decode(solver.get_model()), limit)
+
+
+# ------------------------------------------------- pairwise-specific checks
+
+
+def test_pairwise_variable_mapping_is_stable():
+    enc = encode_pairwise(Graph(3), 4)
+    assert enc.num_variables == 12
+    assert [enc.var(v, i) for v in range(3) for i in range(1, 5)] == list(range(1, 13))
+    with pytest.raises(IndexError):
+        enc.var(3, 1)
+    with pytest.raises(IndexError):
+        enc.var(0, 5)
+
+
+def test_pairwise_clause_counts():
+    graph = Graph(3, [(0, 1, 2), (1, 2, 1)])
+    k = 4
+    enc = encode_pairwise(graph, k)
+    # Cạnh w=2: mỗi màu i cấm j với |i-j| <= 1 -> 2+3+3+2 = 10; cạnh w=1: 4.
+    assert enc.num_alo_clauses == 3
+    assert enc.num_amo_clauses == 3 * (k * (k - 1) // 2)
+    assert enc.num_edge_clauses == 10 + 4
+    assert enc.num_clauses == 3 + 18 + 14
+    stats = enc.stats()
+    assert stats["encoding"] == "pairwise"
+    assert stats["num_clauses"] == enc.num_clauses
+    assert stats["num_variables"] == 12
+
+
+def test_pairwise_empty_graph():
+    enc = encode_pairwise(Graph(0), 1)
+    assert enc.clauses == []
+    assert enc.decode([]) == {}
+
+
+def test_pairwise_duplicate_edges_keep_max_weight():
+    assert normalize_edges(3, [(1, 0, 2), (0, 1, 3), (2, 1, 1), (1, 2, 0)]) == [
+        (0, 1, 3),
+        (1, 2, 1),
+    ]
+    # Với trọng số gộp = 3 thì cần 4 màu, không phải 3.
+    graph = Graph(2, [(0, 1, 2), (1, 0, 3)])
+    ok, _ = solve(encode_pairwise(graph, 3).clauses)
+    assert not ok
+    ok, _ = solve(encode_pairwise(graph, 4).clauses)
+    assert ok
+
+
+@pytest.mark.parametrize(
+    "graph, limit",
+    [
+        pytest.param(Graph(2, [(0, 0, 1)]), 3, id="self-loop"),
+        pytest.param(Graph(2, [(0, 2, 1)]), 3, id="vertex-out-of-range"),
+        pytest.param(Graph(2, [(0, -1, 1)]), 3, id="negative-vertex"),
+        pytest.param(Graph(2, [(0, 1)]), 3, id="missing-weight"),
+        pytest.param(Graph(2, [(0, 1, 1)]), 0, id="zero-colors"),
+    ],
+)
+def test_pairwise_rejects_bad_input(graph, limit):
+    with pytest.raises(ValueError):
+        encode_pairwise(graph, limit)
+
+
+def test_pairwise_limit_assumptions_bounds():
+    enc = encode_pairwise(Graph(2, [(0, 1, 1)]), 3)
+    assert enc.limit_assumptions(3) == []
+    assert sorted(enc.limit_assumptions(2)) == sorted([-enc.var(0, 3), -enc.var(1, 3)])
+    with pytest.raises(ValueError):
+        enc.limit_assumptions(0)
+    with pytest.raises(ValueError):
+        enc.limit_assumptions(4)
+
+
+def test_pairwise_decode_rejects_inconsistent_model():
+    enc = encode_pairwise(Graph(2), 2)
+    # Đỉnh 0 có hai màu, đỉnh 1 không có màu nào.
+    bad_model = [enc.var(0, 1), enc.var(0, 2), -enc.var(1, 1), -enc.var(1, 2)]
+    with pytest.raises(ValueError):
+        enc.decode(bad_model)
