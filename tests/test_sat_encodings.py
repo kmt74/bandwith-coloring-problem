@@ -234,3 +234,81 @@ def test_pairwise_decode_rejects_inconsistent_model():
     bad_model = [enc.var(0, 1), enc.var(0, 2), -enc.var(1, 1), -enc.var(1, 2)]
     with pytest.raises(ValueError):
         enc.decode(bad_model)
+
+
+# ---------------------------------------------------- order-specific checks
+
+
+def test_order_variable_mapping_skips_boundary_thresholds():
+    from bcp_bench.sat_encodings.order_threshold import encode_order_threshold
+
+    enc = encode_order_threshold(Graph(3), 4)
+    # Chỉ ngưỡng 1..K-1 là biến; y[v,K] luôn đúng nên không có biến.
+    assert enc.num_variables == 9
+    assert [enc.var(v, i) for v in range(3) for i in range(1, 4)] == list(range(1, 10))
+    with pytest.raises(IndexError):
+        enc.var(0, 4)
+    with pytest.raises(IndexError):
+        enc.var(0, 0)
+
+
+def test_order_clause_counts():
+    from bcp_bench.sat_encodings.order_threshold import encode_order_threshold
+
+    graph = Graph(3, [(0, 1, 2), (1, 2, 1)])
+    k = 4
+    enc = encode_order_threshold(graph, k)
+    assert enc.num_order_clauses == 3 * (k - 2)
+    # Mỗi cạnh sinh đúng một clause cho mỗi màu i của đỉnh đầu.
+    assert enc.num_edge_clauses == 2 * k
+    assert enc.num_clauses == 6 + 8
+    assert all(1 <= len(c) <= 4 for c in enc.clauses)
+    assert enc.stats()["encoding"] == "order"
+
+
+def test_order_single_color_with_edge_is_unsat_without_empty_clause():
+    from bcp_bench.sat_encodings.order_threshold import encode_order_threshold
+
+    enc = encode_order_threshold(Graph(2, [(0, 1, 1)]), 1)
+    assert all(enc.clauses), "không được đưa clause rỗng vào solver"
+    assert enc.contradiction_var == 1
+    ok, _ = solve(enc.clauses)
+    assert not ok
+
+
+def test_order_single_color_without_edges():
+    from bcp_bench.sat_encodings.order_threshold import encode_order_threshold
+
+    enc = encode_order_threshold(Graph(3), 1)
+    assert enc.num_variables == 0 and enc.clauses == []
+    assert enc.decode([]) == {0: 1, 1: 1, 2: 1}
+
+
+def test_order_limit_assumptions():
+    from bcp_bench.sat_encodings.order_threshold import encode_order_threshold
+
+    enc = encode_order_threshold(Graph(2, [(0, 1, 1)]), 4)
+    assert enc.limit_assumptions(4) == []
+    assert enc.limit_assumptions(2) == [enc.var(0, 2), enc.var(1, 2)]
+    with pytest.raises(ValueError):
+        enc.limit_assumptions(5)
+
+
+def test_order_decode_rejects_non_monotone_model():
+    from bcp_bench.sat_encodings.order_threshold import encode_order_threshold
+
+    enc = encode_order_threshold(Graph(1), 4)
+    # c <= 1 đúng nhưng c <= 2 sai: mâu thuẫn.
+    with pytest.raises(ValueError):
+        enc.decode([enc.var(0, 1), -enc.var(0, 2), enc.var(0, 3)])
+    assert enc.decode([-enc.var(0, 1), enc.var(0, 2), enc.var(0, 3)]) == {0: 2}
+    assert enc.decode([-enc.var(0, 1), -enc.var(0, 2), -enc.var(0, 3)]) == {0: 4}
+
+
+def test_order_rejects_bad_input():
+    from bcp_bench.sat_encodings.order_threshold import encode_order_threshold
+
+    with pytest.raises(ValueError):
+        encode_order_threshold(Graph(2, [(1, 1, 1)]), 3)
+    with pytest.raises(ValueError):
+        encode_order_threshold(Graph(2, [(0, 1, 1)]), 0)
