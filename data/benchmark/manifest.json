@@ -1,0 +1,332 @@
+[
+  {
+    "id": "GEOM100",
+    "filename": "GEOM100.json",
+    "vertices": 100,
+    "edges": 547,
+    "density": 0.1105,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.3
+  },
+  {
+    "id": "GEOM100a",
+    "filename": "GEOM100a.json",
+    "vertices": 100,
+    "edges": 992,
+    "density": 0.2004,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.36
+  },
+  {
+    "id": "GEOM100b",
+    "filename": "GEOM100b.json",
+    "vertices": 100,
+    "edges": 1050,
+    "density": 0.2121,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.22
+  },
+  {
+    "id": "GEOM110",
+    "filename": "GEOM110.json",
+    "vertices": 110,
+    "edges": 638,
+    "density": 0.1064,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.3
+  },
+  {
+    "id": "GEOM110a",
+    "filename": "GEOM110a.json",
+    "vertices": 110,
+    "edges": 1207,
+    "density": 0.2013,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.36
+  },
+  {
+    "id": "GEOM110b",
+    "filename": "GEOM110b.json",
+    "vertices": 110,
+    "edges": 1256,
+    "density": 0.2095,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.21
+  },
+  {
+    "id": "GEOM120",
+    "filename": "GEOM120.json",
+    "vertices": 120,
+    "edges": 773,
+    "density": 0.1083,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.27
+  },
+  {
+    "id": "GEOM120a",
+    "filename": "GEOM120a.json",
+    "vertices": 120,
+    "edges": 1434,
+    "density": 0.2008,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.39
+  },
+  {
+    "id": "GEOM120b",
+    "filename": "GEOM120b.json",
+    "vertices": 120,
+    "edges": 1491,
+    "density": 0.2088,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.27
+  },
+  {
+    "id": "GEOM20",
+    "filename": "GEOM20.json",
+    "vertices": 20,
+    "edges": 20,
+    "density": 0.1053,
+    "min_weight": 2,
+    "max_weight": 9,
+    "avg_weight": 5.5
+  },
+  {
+    "id": "GEOM20a",
+    "filename": "GEOM20a.json",
+    "vertices": 20,
+    "edges": 37,
+    "density": 0.1947,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.22
+  },
+  {
+    "id": "GEOM20b",
+    "filename": "GEOM20b.json",
+    "vertices": 20,
+    "edges": 32,
+    "density": 0.1684,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 4.16
+  },
+  {
+    "id": "GEOM30",
+    "filename": "GEOM30.json",
+    "vertices": 30,
+    "edges": 50,
+    "density": 0.1149,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.52
+  },
+  {
+    "id": "GEOM30a",
+    "filename": "GEOM30a.json",
+    "vertices": 30,
+    "edges": 81,
+    "density": 0.1862,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.43
+  },
+  {
+    "id": "GEOM30b",
+    "filename": "GEOM30b.json",
+    "vertices": 30,
+    "edges": 81,
+    "density": 0.1862,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 4.78
+  },
+  {
+    "id": "GEOM40",
+    "filename": "GEOM40.json",
+    "vertices": 40,
+    "edges": 78,
+    "density": 0.1,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.29
+  },
+  {
+    "id": "GEOM40a",
+    "filename": "GEOM40a.json",
+    "vertices": 40,
+    "edges": 146,
+    "density": 0.1872,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.44
+  },
+  {
+    "id": "GEOM40b",
+    "filename": "GEOM40b.json",
+    "vertices": 40,
+    "edges": 157,
+    "density": 0.2013,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 4.99
+  },
+  {
+    "id": "GEOM50",
+    "filename": "GEOM50.json",
+    "vertices": 50,
+    "edges": 127,
+    "density": 0.1037,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.24
+  },
+  {
+    "id": "GEOM50a",
+    "filename": "GEOM50a.json",
+    "vertices": 50,
+    "edges": 238,
+    "density": 0.1943,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.53
+  },
+  {
+    "id": "GEOM50b",
+    "filename": "GEOM50b.json",
+    "vertices": 50,
+    "edges": 249,
+    "density": 0.2033,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.0
+  },
+  {
+    "id": "GEOM60",
+    "filename": "GEOM60.json",
+    "vertices": 60,
+    "edges": 185,
+    "density": 0.1045,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.26
+  },
+  {
+    "id": "GEOM60a",
+    "filename": "GEOM60a.json",
+    "vertices": 60,
+    "edges": 339,
+    "density": 0.1915,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.46
+  },
+  {
+    "id": "GEOM60b",
+    "filename": "GEOM60b.json",
+    "vertices": 60,
+    "edges": 366,
+    "density": 0.2068,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.11
+  },
+  {
+    "id": "GEOM70",
+    "filename": "GEOM70.json",
+    "vertices": 70,
+    "edges": 267,
+    "density": 0.1106,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.33
+  },
+  {
+    "id": "GEOM70a",
+    "filename": "GEOM70a.json",
+    "vertices": 70,
+    "edges": 459,
+    "density": 0.1901,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.45
+  },
+  {
+    "id": "GEOM70b",
+    "filename": "GEOM70b.json",
+    "vertices": 70,
+    "edges": 488,
+    "density": 0.2021,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.14
+  },
+  {
+    "id": "GEOM80",
+    "filename": "GEOM80.json",
+    "vertices": 80,
+    "edges": 349,
+    "density": 0.1104,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.31
+  },
+  {
+    "id": "GEOM80a",
+    "filename": "GEOM80a.json",
+    "vertices": 80,
+    "edges": 612,
+    "density": 0.1937,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.43
+  },
+  {
+    "id": "GEOM80b",
+    "filename": "GEOM80b.json",
+    "vertices": 80,
+    "edges": 663,
+    "density": 0.2098,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.15
+  },
+  {
+    "id": "GEOM90",
+    "filename": "GEOM90.json",
+    "vertices": 90,
+    "edges": 441,
+    "density": 0.1101,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.2
+  },
+  {
+    "id": "GEOM90a",
+    "filename": "GEOM90a.json",
+    "vertices": 90,
+    "edges": 789,
+    "density": 0.197,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.34
+  },
+  {
+    "id": "GEOM90b",
+    "filename": "GEOM90b.json",
+    "vertices": 90,
+    "edges": 860,
+    "density": 0.2147,
+    "min_weight": 1,
+    "max_weight": 9,
+    "avg_weight": 5.22
+  }
+]
