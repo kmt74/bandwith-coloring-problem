@@ -1,1 +1,1 @@
-"""BCP benchmark package skeleton; implementations are pending."""
+"""Tools for validated and reproducible bandwidth coloring experiments."""

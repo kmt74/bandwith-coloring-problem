@@ -1,6 +1,7 @@
 """Script to convert COLOR02 GEOM .col instances to standardized BCP JSON format."""
 
 import glob
+import hashlib
 import json
 import os
 import sys
@@ -92,7 +93,7 @@ def main():
         data = parse_geom_col(col_path)
         out_path = out_dir / f"{data['id']}.json"
 
-        with open(out_path, "w", encoding="utf-8") as f:
+        with open(out_path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(data, f, indent=2)
 
         v_count = data["vertices"]
@@ -111,12 +112,19 @@ def main():
                 "min_weight": min(weights),
                 "max_weight": max(weights),
                 "avg_weight": round(sum(weights) / len(weights), 2) if weights else 0,
+                "sha256": hashlib.sha256(out_path.read_bytes()).hexdigest(),
+                "source_url": f"https://mat.tepper.cmu.edu/COLOR02/INSTANCES/{data['id']}.col",
+                "original_sha256": hashlib.sha256(Path(col_path).read_bytes()).hexdigest(),
+                "source_verified": False,
+                "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+                "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+                "conversion_script": "scripts/convert_geom_to_json.py",
             }
         )
         print(f"  -> {data['id']}: {v_count} đỉnh, {e_count} cạnh (mật độ {density})")
 
     manifest_path = out_dir / "manifest.json"
-    with open(manifest_path, "w", encoding="utf-8") as f:
+    with open(manifest_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=2)
 
     print(f"\nChuyển đổi hoàn tất! {len(col_files)} file JSON và manifest.json đã lưu tại: {out_dir}")

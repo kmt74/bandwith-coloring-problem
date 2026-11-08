@@ -1,17 +1,32 @@
-# Benchmark instances (COLOR02 - GEOM)
+# Benchmark instances: COLOR02 GEOM
 
-Bộ dữ liệu thực nghiệm gồm 33 đồ thị BCP thuộc họ **GEOM** từ cuộc thi benchmark quốc tế **COLOR02** (Computational Symposium on Graph Coloring and its Generalizations, do Michael Trick tổ chức tại Đại học Carnegie Mellon).
+Bộ dữ liệu có 33 đồ thị, từ 20 đến 120 đỉnh, thuộc ba họ GEOMn/GEOMna/GEOMnb.
+Nguồn: [COLOR02 instance index](https://mat.tepper.cmu.edu/COLOR02/INSTANCES/).
+Từng URL tải `.col`, checksum nguồn/JSON và thống kê nằm trong
+[manifest.json](manifest.json). Toàn bộ 33 JSON đã được đối chiếu với tệp gốc.
 
-- **Nguồn gốc (Provenance)**: `https://mat.tepper.cmu.edu/COLOR02/INSTANCES/`
-- **Tập tin gốc**: `datasetBCP/dataset_geom/*.col`
-- **Script chuyển đổi**: [scripts/convert_geom_to_json.py](file:///d:/ki1n3/khmt/bandwith-coloring-problem/scripts/convert_geom_to_json.py)
-- **Tập tin manifest**: [data/benchmark/manifest.json](file:///d:/ki1n3/khmt/bandwith-coloring-problem/data/benchmark/manifest.json)
+Công cụ [convert_geom_to_json.py](../../scripts/convert_geom_to_json.py)
+chuyển từ `datasetBCP/dataset_geom/*.col`:
 
-### Quy chuẩn chuyển đổi:
-1. Lọc bỏ các cạnh tự khuyên (`e u u d`) và các dòng trọng số đỉnh `n` vốn chỉ dùng cho bài toán Multi-coloring.
-2. Chuẩn hóa chỉ số đỉnh từ 1-indexed (DIMACS) sang 0-indexed (chuẩn JSON của dự án).
-3. Đảm bảo cạnh vô hướng $u < v$ và không trùng lặp.
-4. Kích thước đồ thị: từ 20 đến 120 đỉnh, chia làm 3 phân nhóm mật độ:
-   - Thưa (`GEOMn`): mật độ $\approx 10\%-11\%$
-   - Trung bình (`GEOMna`): mật độ $\approx 18\%-20\%$
-   - Dày (`GEOMnb`): mật độ $\approx 17\%-21\%$
+1. Bỏ self-loop và trọng số đỉnh, vốn phục vụ biến thể multicoloring.
+2. Đổi chỉ số đỉnh từ 1-based sang 0-based.
+3. Chuẩn hóa cạnh vô hướng `u < v`, sắp xếp và gộp cạnh trùng. Converter cũ
+   giữ trọng số lớn nhất nếu xung đột; parser JSON của dự án từ chối xung đột.
+4. Giữ ID, số đỉnh và thông tin nguồn. Không thay đổi trọng số cạnh còn lại.
+
+Không tìm thấy tuyên bố license rõ ràng trong chỉ mục nguồn hoặc header các
+instance đã kiểm tra; manifest ghi `UNSPECIFIED`, không suy diễn thành một
+license mã nguồn mở. Nguồn tải công khai và checksum cho phép đối chiếu lại.
+Các tệp `.col` gốc chưa được lưu trong repository; script xác minh tải chúng
+vào thư mục tạm, so sánh bản chuyển đổi và kiểm tra checksum rồi dọn thư mục.
+
+```powershell
+.venv/Scripts/python.exe scripts/verify_dataset.py
+.venv/Scripts/python.exe scripts/verify_dataset.py --verify-source
+```
+
+Lệnh mặc định không dùng mạng, kiểm tra parser, danh sách file, checksum và
+các thống kê trong manifest. `--update --verify-source` tái tạo thông tin
+manifest sau khi xác minh nguồn, dùng khi chủ động cập nhật dữ liệu.
+
+Không dùng các ví dụ viết tay trong `data/examples/` làm benchmark lớn.

@@ -5,10 +5,20 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "bcp-bench"
 version = "0.1.0"
-description = "Skeleton for exact Bandwidth Coloring Problem solver comparisons"
+description = "Validated, reproducible Bandwidth Coloring Problem solver comparisons"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = [] # TODO: add runtime packages once solver adapters are implemented.
+dependencies = ["psutil>=5.9"]
+
+[project.optional-dependencies]
+cp-sat = ["ortools>=9.10,<10"]
+sat = ["python-sat>=1.8.dev13,<2"]
+commercial = ["docplex>=2.27,<3", "cplex>=22.1,<23", "gurobipy>=11,<14"]
+dev = ["pytest>=8,<10"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
