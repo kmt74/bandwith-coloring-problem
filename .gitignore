@@ -5,7 +5,3 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-results/raw/*
-!results/raw/.gitkeep
-results/summary/*
-!results/summary/.gitkeep

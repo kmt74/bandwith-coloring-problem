@@ -1,0 +1,19 @@
+{
+  "runs": 264,
+  "instances": 33,
+  "methods": 8,
+  "statuses": {
+    "TIMEOUT": 74,
+    "OPTIMAL": 93,
+    "FEASIBLE": 97
+  },
+  "all_colorings_valid": true,
+  "instance_checksums_match": true,
+  "cross_solver_bounds_consistent": true,
+  "native_runtime_checksums_match": true,
+  "search_time_limit_s": 1,
+  "repeats": 1,
+  "seed": 42,
+  "workers": 1,
+  "wall_time_sum_s": 886.842
+}

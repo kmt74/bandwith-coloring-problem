@@ -56,9 +56,9 @@ của solver; `ram_bytes` trong metadata là dung lượng RAM của máy.
 tìm kiếm 3 giây/instance. Kết quả: 18 OPTIMAL, 15 FEASIBLE, không có ERROR;
 cả 33 nghiệm đều qua validator và checksum đầu vào được kiểm tra lại.
 
-Kết quả cục bộ nằm tại `results/raw/cp-sat-kmt-verified.jsonl`, kiểm tra môi
-trường tại `results/raw/environment-kmt.json`; các tệp này được `.gitignore`
-loại khỏi Git. Đây là lượt kiểm tra tích hợp ngắn, chưa phải bảng so sánh
+Kết quả nằm tại `results/raw/cp-sat-kmt-verified.jsonl`, kiểm tra môi trường
+tại `results/raw/environment-kmt.json`; các tệp này đã được đưa vào Git để
+nhóm tải về. Đây là lượt kiểm tra tích hợp ngắn, chưa phải bảng so sánh
 8 cấu hình cho bài báo. Các engine SAT, CP-SAT, CPLEX MIP, Gurobi MIP và
 CP Optimizer đều giải được mô hình kiểm tra nhỏ; việc này chưa xác nhận
 license không giới hạn cho benchmark lớn.
@@ -98,7 +98,7 @@ bất kỳ engine nào. Bộ test có 155 test đều đạt. Lệnh `run_all.py
 bao gồm tự chuẩn bị môi trường và xuất CSV, cũng đã được chạy lại trên
 GEOM20b: cả 8 cấu hình chứng minh optimum 13.
 
-Các artifact cục bộ:
+Các artifact được lưu trong Git:
 
 - `results/raw/all-configs-geoms-verified.jsonl`: 264 kết quả gốc.
 - `results/summary/all-configs-geoms-verified-methods.csv`: 8 dòng tổng hợp.
