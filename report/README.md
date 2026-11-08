@@ -1,3 +1,15 @@
 # Scientific report
 
-TODO: Add the paper source in the required template, explain all eight configurations, describe dataset provenance and experiment protocol, and include reproducible tables/plots and the repository link in Data Availability. Keep plotting scripts and their source data with the report.
+Data provenance, the reproducible experiment protocol and the scope of the
+full eight-configuration integration run are documented in
+[experiment_protocol.md](experiment_protocol.md).
+
+The implemented SAT, CP and shared assignment MIP models are explained in
+[model_details.md](model_details.md). Raw JSONL and generated CSVs are local
+artifacts under `results/`; `scripts/run_all.py` produces both automatically.
+
+These files document the executable experiment and model definitions. The
+course paper can use them as source material; its required template, figures
+and final long-run experiment design are separate from the short integration
+checks recorded here. Include the repository and raw results in Data
+Availability when preparing that paper.

@@ -47,6 +47,13 @@ Thành viên: **Tiến**, **Nghĩa**, **Thắng**. Mọi lượt chạy benchmar
 
 ## Checklist chạy benchmark (máy Tiến)
 
+Tình trạng triển khai trên `kmt`: các phần code nền tảng, bốn cấu hình SAT,
+bốn cấu hình CP/MIP, test và tổng hợp CSV đã hoàn thiện. Kiểm tra tích hợp
+đủ 33 instance x 8 cấu hình, một lần lặp và 1 giây tìm kiếm/lượt đã hoàn tất:
+264 kết quả có nghiệm hợp lệ, không có lỗi. Quy trình và bảng đếm trạng thái
+nằm trong `report/experiment_protocol.md`. Checklist dưới đây vẫn áp dụng
+cho lượt thực nghiệm chính thức dài hơn và báo cáo theo mẫu môn học.
+
 - [ ] Ghi cấu hình máy (CPU, RAM, OS) và phiên bản solver vào JSONL và báo cáo
 - [ ] Dùng cùng số luồng cho mọi cấu hình (giới hạn Gurobi/CPLEX cho công bằng với SAT)
 - [ ] Chạy tuần tự, không song song

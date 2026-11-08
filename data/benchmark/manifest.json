@@ -7,7 +7,14 @@
     "density": 0.1105,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.3
+    "avg_weight": 5.3,
+    "sha256": "b107b2dd0e69499ad0bc08d52f4d0d5f0452d7e94ea9afc21b1d0a74fa6f04d4",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM100.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "bcba2b52eed005e2ec268016a4f28583a609611ee42ea8fa0eae435bfb2ecf24",
+    "source_verified": true
   },
   {
     "id": "GEOM100a",
@@ -17,7 +24,14 @@
     "density": 0.2004,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.36
+    "avg_weight": 5.36,
+    "sha256": "f847c7ccd1c62fd78fa43262b3b5c26dd31083c58a560b63e3013fe5c0300b57",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM100a.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "2813bcbf7bd590cda71ba64d546e60d9d4cded863fc9352ba77a140453988136",
+    "source_verified": true
   },
   {
     "id": "GEOM100b",
@@ -27,7 +41,14 @@
     "density": 0.2121,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.22
+    "avg_weight": 5.22,
+    "sha256": "592b1edaa48a61e6f2de77dbb9f4849e451eb16a3f7eed632cb3aab6c8f165e9",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM100b.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "60f7e007593879733ba13b8ea2d9fc3a7167d4545695e59995ed43566ab138d9",
+    "source_verified": true
   },
   {
     "id": "GEOM110",
@@ -37,7 +58,14 @@
     "density": 0.1064,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.3
+    "avg_weight": 5.3,
+    "sha256": "b93caf4d0883d5428b5cce77de9b4841eb6a733c7385d59260197da517616c1f",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM110.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "62b8ef67c801edf731ffb5c6d7a5a06c565880b65b252df2a9fa761e24eef72c",
+    "source_verified": true
   },
   {
     "id": "GEOM110a",
@@ -47,7 +75,14 @@
     "density": 0.2013,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.36
+    "avg_weight": 5.36,
+    "sha256": "dfff6fa9c545c0f0ad02275fe49d06905bbea5a8bdbef4cdb6d42254a402bccc",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM110a.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "8d5eb0c73e1100225592284d916edbfb6b5478b7330ee3b9f0ecb2663b289f3e",
+    "source_verified": true
   },
   {
     "id": "GEOM110b",
@@ -57,7 +92,14 @@
     "density": 0.2095,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.21
+    "avg_weight": 5.21,
+    "sha256": "d253c582c07c5012676922d6fe925e8b4dc0ab66ef6ec07b3056bd4ebe1d2e12",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM110b.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "840c1cb68d07591a8867e8d225d23b451a8bbe53001d6713f3639f8f71494f0d",
+    "source_verified": true
   },
   {
     "id": "GEOM120",
@@ -67,7 +109,14 @@
     "density": 0.1083,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.27
+    "avg_weight": 5.27,
+    "sha256": "8eb7d61c12adee018826cf9f96277b5d25beffdd910a84f81960973a72f47eea",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM120.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "4d3ff9aab6c978fb147fa14759a7a0e8dfa6f8228b424d9242abf343d11d3161",
+    "source_verified": true
   },
   {
     "id": "GEOM120a",
@@ -77,7 +126,14 @@
     "density": 0.2008,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.39
+    "avg_weight": 5.39,
+    "sha256": "25a4e2c1bde307736142224a515708c3aa3f72bd2aaac0eda45e09b6377135ec",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM120a.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "8652b320b33797919dde53a1ef9f91f87fcaaa7f26f8eb33aec0220f73ed2a95",
+    "source_verified": true
   },
   {
     "id": "GEOM120b",
@@ -87,7 +143,14 @@
     "density": 0.2088,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.27
+    "avg_weight": 5.27,
+    "sha256": "6ec4c11d98e99511d10aa20d15695fef444fe6e5cf58c4df2be1fb04c9a2588a",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM120b.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "5a1e8c60b66c1c2f4466b5670c7da869113f62f7b4fbebe0e2acf14ab4f71577",
+    "source_verified": true
   },
   {
     "id": "GEOM20",
@@ -97,7 +160,14 @@
     "density": 0.1053,
     "min_weight": 2,
     "max_weight": 9,
-    "avg_weight": 5.5
+    "avg_weight": 5.5,
+    "sha256": "ec70d50b1964d417ae9feb8d7c6eab90d8c9d4a136c4409b475270bc8c452077",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM20.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "80c7ee2ae0a5d5c5fee181f85c206323d6d16eb262346f55c5bc5374af096a7e",
+    "source_verified": true
   },
   {
     "id": "GEOM20a",
@@ -107,7 +177,14 @@
     "density": 0.1947,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.22
+    "avg_weight": 5.22,
+    "sha256": "2f3726943281014b2775bceb4b44ee6669e7bd27ce855030667bb37ce1ae9d8a",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM20a.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "1e3a3df0c2f352b0d16677797e0410b52fe866bf5271cb4e7aa2e419c5a2f032",
+    "source_verified": true
   },
   {
     "id": "GEOM20b",
@@ -117,7 +194,14 @@
     "density": 0.1684,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 4.16
+    "avg_weight": 4.16,
+    "sha256": "ca209d334dc547a4c842c927b1030fd4da99f5eb1896c46ef3df08813159df43",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM20b.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "8af4239a8fc3004cdbedc4d8b11d028c4f674e2d901057ff8ddbc50480c01538",
+    "source_verified": true
   },
   {
     "id": "GEOM30",
@@ -127,7 +211,14 @@
     "density": 0.1149,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.52
+    "avg_weight": 5.52,
+    "sha256": "26722b8fc78f67863f0d467beeaf062feca286dfc7d00a230558af38a9c5bf8f",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM30.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "808b68c198561b05de75d2cdf3083617aee3a81c7f25a02a0d0788ca9b4dcf21",
+    "source_verified": true
   },
   {
     "id": "GEOM30a",
@@ -137,7 +228,14 @@
     "density": 0.1862,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.43
+    "avg_weight": 5.43,
+    "sha256": "97a580378159064789c0fe894319b3f671c1e4ddd97e0d45dd4f8b8aebf5deee",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM30a.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "cf53877737a436bb3c9e40f9a0b8e889ab3fab08994dc40f64f97370f4aab7bd",
+    "source_verified": true
   },
   {
     "id": "GEOM30b",
@@ -147,7 +245,14 @@
     "density": 0.1862,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 4.78
+    "avg_weight": 4.78,
+    "sha256": "fbaa733a68fb20c821352f6673361f74defb890fa1dd8f97d4567d34096038b4",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM30b.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "3cae3a3dc24c9a29bbc8ed2a3d300ea41831992f02663f1ba7a562a1fe7c4d64",
+    "source_verified": true
   },
   {
     "id": "GEOM40",
@@ -157,7 +262,14 @@
     "density": 0.1,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.29
+    "avg_weight": 5.29,
+    "sha256": "5e5eb08b141ed16dd49ff3ed25eb05828c9a5ef2649a40e53f7ff7b0897a9bee",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM40.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "1f5a9659c1fad180a327204fb121204fc6ab943f0b0e0fecba8488281e830c5b",
+    "source_verified": true
   },
   {
     "id": "GEOM40a",
@@ -167,7 +279,14 @@
     "density": 0.1872,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.44
+    "avg_weight": 5.44,
+    "sha256": "6de29a5b77738a0f298e96038f43dd8ba1143b8fa21ac032e2c0c85a088d72b8",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM40a.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "3aa678b501444d9a341364067d8bcebcfa27284a8e5f5342c2b53a5031ca7f72",
+    "source_verified": true
   },
   {
     "id": "GEOM40b",
@@ -177,7 +296,14 @@
     "density": 0.2013,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 4.99
+    "avg_weight": 4.99,
+    "sha256": "baee1616c289c24266afb6680114db80a4f1eb65df0c82e5a8077577af157a38",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM40b.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "328cca9d13594ce4bc090235e74e3a83f307ad27b16297710573c18d074f62c5",
+    "source_verified": true
   },
   {
     "id": "GEOM50",
@@ -187,7 +313,14 @@
     "density": 0.1037,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.24
+    "avg_weight": 5.24,
+    "sha256": "f905c1f14d559c5e6353e5d0ff2c09e9560df8620f44cc850acb5d1742167ab9",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM50.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "67e111445656eb91d7b317dcd350b9e0c7513ce864f727859f3bf918b00101f1",
+    "source_verified": true
   },
   {
     "id": "GEOM50a",
@@ -197,7 +330,14 @@
     "density": 0.1943,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.53
+    "avg_weight": 5.53,
+    "sha256": "718244065ade06f7f7d279afd9d53de4bb5f611c1f17410b36fc9ce470c0d21d",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM50a.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "0057cac83c511b5c0f2cd9b8ac003927cad7c990c3e61c0edc25c72456dafbc5",
+    "source_verified": true
   },
   {
     "id": "GEOM50b",
@@ -207,7 +347,14 @@
     "density": 0.2033,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.0
+    "avg_weight": 5.0,
+    "sha256": "08a8f50343b148843c79957ae2be4ad8d55efda2282ab2738c15a7493a680e46",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM50b.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "1fb8f8098966240e44c3f3456ca3563e1a41f725792827c830d2f723569b12b1",
+    "source_verified": true
   },
   {
     "id": "GEOM60",
@@ -217,7 +364,14 @@
     "density": 0.1045,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.26
+    "avg_weight": 5.26,
+    "sha256": "1154c8e9c2b0cc5bbe809f4c3b46baa6e67d7216b6c0da19094183bc02c64d9f",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM60.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "a9ee9e5efdb36cfbee35effb6a99dfffa50dcc297274b024d4b3354c009610d4",
+    "source_verified": true
   },
   {
     "id": "GEOM60a",
@@ -227,7 +381,14 @@
     "density": 0.1915,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.46
+    "avg_weight": 5.46,
+    "sha256": "b7b0169150bd3fea5bde34f5e40a18f02079a9ba594e22f358413228b44a0484",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM60a.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "f39eb652980ade949e0ea71f141b2e19ffbcdc5fb58625be793adde8d7d72b4e",
+    "source_verified": true
   },
   {
     "id": "GEOM60b",
@@ -237,7 +398,14 @@
     "density": 0.2068,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.11
+    "avg_weight": 5.11,
+    "sha256": "c635b942e4abc61605569ce0ff5375ce9ffd0319a3712259af701633f6acb655",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM60b.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "3dd638b47b5b7309a3f5bb7d0f9328b9b616e9b061a4b6673d1439cc62255386",
+    "source_verified": true
   },
   {
     "id": "GEOM70",
@@ -247,7 +415,14 @@
     "density": 0.1106,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.33
+    "avg_weight": 5.33,
+    "sha256": "57fa07d4926ca864c815722c21d9a2e8ebe3b076ae19bcec1a9c27370eeea2f4",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM70.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "5a6d8b63f6054d33d3e7fa6e5341657c2ebb93c9dfec0549e4dd1673358fb4a8",
+    "source_verified": true
   },
   {
     "id": "GEOM70a",
@@ -257,7 +432,14 @@
     "density": 0.1901,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.45
+    "avg_weight": 5.45,
+    "sha256": "ee608835536e9d03d409e8037de0cd7e01d860ceff0d01a0179d535d320319ae",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM70a.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "87a5f54722b4e668131a8d5ae10066cd5158bbe4dc5b793cbfb42e7728e7d75c",
+    "source_verified": true
   },
   {
     "id": "GEOM70b",
@@ -267,7 +449,14 @@
     "density": 0.2021,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.14
+    "avg_weight": 5.14,
+    "sha256": "8ee1c308ffd6a3f6d2204da55ac80c2984aac985870a8acfe549a278a114ca60",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM70b.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "9c399022e90ac438eb07349ed2c511f2e4ec059f981dc5742f5066035417e3c4",
+    "source_verified": true
   },
   {
     "id": "GEOM80",
@@ -277,7 +466,14 @@
     "density": 0.1104,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.31
+    "avg_weight": 5.31,
+    "sha256": "0c0322804450a7302d856f6c1c81275d1897e5f6f1e58d227954b2d6fd483b63",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM80.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "e882ab0879ed3200ee18c86f30a8d05b2d4ecdea24137a8d6ce8b90bb34d871c",
+    "source_verified": true
   },
   {
     "id": "GEOM80a",
@@ -287,7 +483,14 @@
     "density": 0.1937,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.43
+    "avg_weight": 5.43,
+    "sha256": "28126b495e225054dc76356bac58beb9c12f3f35b3ec8d0ffa37340044ac0bdf",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM80a.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "4ca64269a3f1ffb0dc3b4f575ee6b83aa78a610d8d4c04c4a8631f7641c5e42a",
+    "source_verified": true
   },
   {
     "id": "GEOM80b",
@@ -297,7 +500,14 @@
     "density": 0.2098,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.15
+    "avg_weight": 5.15,
+    "sha256": "2e33f505ab1adc2ab4d36420ea07caf24abb7a9f46e081cbc4ea965612393c02",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM80b.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "3dbd92a2b67df2a556d727d9694c80640e67099c84e12676e56b535bd693ff7d",
+    "source_verified": true
   },
   {
     "id": "GEOM90",
@@ -307,7 +517,14 @@
     "density": 0.1101,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.2
+    "avg_weight": 5.2,
+    "sha256": "983ea1c81fb7a33d21a0332b38d59ebf40e4de7ae4eccbb7a8634527709aac49",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM90.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "be2b5634e8d2227bd9a38bfd17f198a1f1654d59ffd5c71fcf4b441bafdbdd85",
+    "source_verified": true
   },
   {
     "id": "GEOM90a",
@@ -317,7 +534,14 @@
     "density": 0.197,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.34
+    "avg_weight": 5.34,
+    "sha256": "9e9298d759175cb995aa0f388c8799c801d2b447434592ae732f3b378fe72b79",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM90a.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "0be4877833d7ee1e9b219064b5fb43a34f793a738c1851affc0f9bdb9ac7c9de",
+    "source_verified": true
   },
   {
     "id": "GEOM90b",
@@ -327,6 +551,13 @@
     "density": 0.2147,
     "min_weight": 1,
     "max_weight": 9,
-    "avg_weight": 5.22
+    "avg_weight": 5.22,
+    "sha256": "ebb8b7809ea4b3ce6d762b8265bcc9a16251e1ffee868883d4b35bbf6cb2e0b3",
+    "source_url": "https://mat.tepper.cmu.edu/COLOR02/INSTANCES/GEOM90b.col",
+    "license": "UNSPECIFIED: no explicit license found in source index or instance header",
+    "conversion": "Drop self-loops and node weights; 1-based to 0-based; normalize undirected edges",
+    "conversion_script": "scripts/convert_geom_to_json.py",
+    "original_sha256": "fce45d0fe2ee8e7e1a99fce28afc5b3c2fed2a15cf39991a81901fbf4a3320f3",
+    "source_verified": true
   }
 ]

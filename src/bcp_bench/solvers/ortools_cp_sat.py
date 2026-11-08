@@ -1,22 +1,12 @@
 """OR-Tools CP-SAT adapter for BCP."""
 
+import math
 import time
-from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Tuple
-from ortools.sat.python import cp_model
-
-
-@dataclass
-class SolverResult:
-    status: str                         
-    coloring: Optional[Dict[int, int]]
-    objective: Optional[int]     
-    best_bound: Optional[float]       
-    build_time_s: float        
-    solve_time_s: float
-    num_variables: int    
-    num_constraints: int
-    message: str = ""
+from typing import Any, Optional
+from .result_types import SolverResult
+from ._common import certified_bound
+from ..color_bounds import compute_bounds
+from ..solution_validator import validate_coloring
 
 
 def solve_bcp_ortools(
@@ -27,6 +17,17 @@ def solve_bcp_ortools(
     upper_bound: Optional[int] = None
 ) -> SolverResult:
     t_build_start = time.perf_counter()
+    from ortools.sat.python import cp_model
+
+    if not math.isfinite(time_limit_s) or time_limit_s <= 0:
+        raise ValueError("time_limit_s must be finite and positive")
+    if type(num_workers) is not int or num_workers < 1:
+        raise ValueError("num_workers must be a positive integer")
+    if type(random_seed) is not int or not 0 <= random_seed < 2**31:
+        raise ValueError("random_seed must fit a nonnegative signed 32-bit integer")
+    bounds = compute_bounds(graph)
+    if upper_bound is not None and (type(upper_bound) is not int or upper_bound < int(graph.num_vertices > 0)):
+        raise ValueError("upper_bound must be a nonnegative integer (positive for nonempty graphs)")
 
     num_vertices = graph.num_vertices
     edges = graph.edges
@@ -62,7 +63,7 @@ def solve_bcp_ortools(
 
     # 1. Tính cận trên (Upper Bound) sơ bộ nếu chưa được truyền vào
     if upper_bound is None:
-        upper_bound = 1 + sum(w for _, _, w in edges)
+        upper_bound = bounds.upper_bound
 
     model = cp_model.CpModel()
 
@@ -84,6 +85,12 @@ def solve_bcp_ortools(
 
     # 5. Hàm mục tiêu
     model.Minimize(K)
+    # All optimization engines receive the same validated greedy incumbent.
+    for v in range(num_vertices):
+        if bounds.coloring[v] <= upper_bound:
+            model.AddHint(c[v], bounds.coloring[v])
+    if bounds.upper_bound <= upper_bound:
+        model.AddHint(K, bounds.upper_bound)
 
     build_time = time.perf_counter() - t_build_start
 
@@ -102,10 +109,18 @@ def solve_bcp_ortools(
     num_vars = len(model.Proto().variables)
     num_cons = len(model.Proto().constraints)
 
+    if status == cp_model.MODEL_INVALID:
+        return SolverResult(
+            "ERROR", build_time_s=build_time, solve_time_s=solve_time,
+            num_variables=num_vars, num_constraints=num_cons,
+            message=solver.ResponseStats(), error_kind="MODEL_INVALID",
+        )
+
     # 8. Xử lý kết quả trả về
     if status == cp_model.OPTIMAL:
         coloring = {v: solver.Value(c[v]) for v in range(num_vertices)}
         obj = int(solver.ObjectiveValue())
+        validate_coloring(graph, coloring, obj)
         best_bound = float(solver.BestObjectiveBound())
         return SolverResult(
             status="OPTIMAL",
@@ -122,6 +137,7 @@ def solve_bcp_ortools(
     elif status == cp_model.FEASIBLE:
         coloring = {v: solver.Value(c[v]) for v in range(num_vertices)}
         obj = int(solver.ObjectiveValue())
+        validate_coloring(graph, coloring, obj)
         best_bound = float(solver.BestObjectiveBound())
         return SolverResult(
             status="FEASIBLE",
@@ -149,16 +165,16 @@ def solve_bcp_ortools(
         )
 
     else:
-        # Hết giờ nhưng chưa tìm được bất kỳ nghiệm nào
-        best_bound = float(solver.BestObjectiveBound()) if solver.BestObjectiveBound() else None
+        # Keep the independently validated greedy witness if search found none.
+        best_bound = certified_bound(float(solver.BestObjectiveBound()), bounds.lower_bound, bounds.upper_bound)
         return SolverResult(
             status="TIMEOUT",
-            coloring=None,
-            objective=None,
+            coloring=bounds.coloring,
+            objective=bounds.upper_bound,
             best_bound=best_bound,
             build_time_s=build_time,
             solve_time_s=solve_time,
             num_variables=num_vars,
             num_constraints=num_cons,
-            message="Timeout mà chưa tìm thấy nghiệm nào."
+            message="Search timed out; keeping the validated greedy incumbent."
         )

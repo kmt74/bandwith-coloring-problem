@@ -1,111 +1,75 @@
 # Bandwidth Coloring Problem (BCP)
 
-Khung mã nguồn cho Bài tập lớn số 2: so sánh các cách mô hình hóa và giải **Bandwidth Coloring Problem** bằng SAT, CP và MIP. Đây là **skeleton**: các tệp Python mới chỉ ghi việc cần làm (TODO), chưa có thuật toán chạy được hoặc kết quả thực nghiệm. Mục tiêu của khung là để nhóm phân công và triển khai mà không phải đổi cấu trúc giữa chừng.
+So sánh SAT, CP và MIP cho bài toán gán màu nguyên dương sao cho mọi cạnh
+`(u, v, w)` thỏa `abs(c[u] - c[v]) >= w`. Mục tiêu là tối thiểu hóa màu lớn
+nhất, không phải số màu phân biệt. Đồ thị rỗng có mục tiêu 0; đồ thị có đỉnh
+nhưng không có cạnh có mục tiêu 1.
 
-## 1. Bài toán và phạm vi
+## Trạng thái triển khai
 
-Cho đồ thị vô hướng có trọng số dương `G = (V, E, w)`. Gán cho mỗi đỉnh `v` một màu nguyên dương `c(v)` sao cho với mọi cạnh `{u, v}`:
+Phân công chi tiết nằm trong [TEAM.md](TEAM.md).
 
-```text
-|c(u) - c(v)| >= w(u, v)
+- Nền tảng của Tiến: parser JSON bất biến, validator độc lập, cận màu, hợp đồng
+  kết quả, benchmark tuần tự, CLI và kiểm tra môi trường đã có triển khai.
+- Đủ 4 cấu hình SAT: pairwise/order, mỗi encoding có repeated và incremental.
+  Test kiểm tra bằng vét cạn, tái sử dụng solver và ngắt solver khi hết giờ.
+- Đủ 4 cấu hình CP/MIP: CP Optimizer, CPLEX MIP, Gurobi MIP và CP-SAT.
+  Hai engine MIP dùng chung đặc tả toán học, miền màu và cách dựng ràng buộc.
+- Có công cụ tổng hợp JSONL thành CSV theo method, instance hoặc họ instance.
+- Có 6 ví dụ nhỏ và 33 instance GEOM, kèm manifest và công cụ đối chiếu nguồn.
+- Cả 8 cấu hình đã chạy đúng trên bộ ví dụ và GEOM20b. Runtime của máy hiện
+  tại đã được nối với CPLEX Studio 22.2, vượt qua kiểm tra 1100 biến. Máy mới
+  chỉ cài từ PyPI có thể vẫn bị giới hạn của Community Edition.
+- Kiểm tra toàn bộ GEOM đã hoàn tất: 33 instance x 8 cấu hình = 264 lượt,
+  không có ERROR, mọi lượt đều có nghiệm hợp lệ. Ngân sách tìm kiếm 1 giây,
+  một lần lặp: 93 OPTIMAL, 97 FEASIBLE và 74 TIMEOUT giữ incumbent.
+- Báo cáo khoa học theo mẫu và thực nghiệm dài để công bố vẫn cần hoàn thiện.
+
+## Cài đặt trên Windows
+
+Python >=3.11 và `uv`. Dùng môi trường riêng của dự án:
+
+```powershell
+python scripts/setup_environment.py
+.venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe scripts/check_environment.py --probe-licenses --output results/raw/environment.json
 ```
 
-Giá trị cần **tối thiểu hóa** là màu lớn nhất `max(c(v))`. Màu được đánh số từ `1`; trọng số cạnh là số nguyên dương. Một nghiệm hợp lệ chưa mặc nhiên là nghiệm tối ưu: cần chứng minh không có nghiệm với mức màu nhỏ hơn, hoặc nhận được chứng nhận tối ưu từ bộ giải.
+`uv.lock` khóa các phiên bản dependency. Có thể chỉ cài các engine miễn phí:
 
-Phạm vi được chốt theo đề BTL2 và paper BCP trong bộ tài liệu được cung cấp:
-
-| Cấu hình dự kiến | Mô hình | Cách giải |
-| --- | --- | --- |
-| `sat-pairwise-repeated` | Assignment, pairwise CNF | Dựng và giải CNF riêng cho từng mức màu |
-| `sat-pairwise-incremental` | Assignment, pairwise CNF | Một solver SAT, thay mức màu bằng assumptions |
-| `sat-order-repeated` | Order/threshold CNF | Dựng và giải CNF riêng cho từng mức màu |
-| `sat-order-incremental` | Order/threshold CNF | Một solver SAT, thay mức màu bằng assumptions |
-| `cplex-cp` | Constraint Programming | IBM CP Optimizer |
-| `cplex-mip` | Mixed Integer Programming | IBM CPLEX |
-| `gurobi-mip` | Mixed Integer Programming | Gurobi |
-| `cp-sat` | Constraint Programming/SAT | OR-Tools CP-SAT |
-
-**Có 2 encoding SAT và 2 chiến lược SAT, tạo 4 cấu hình SAT; không phải 4 encoding.** Bốn bộ giải còn lại tạo tổng cộng 8 cấu hình so sánh. Hai cách SAT cần áp dụng cho *cùng một encoding* để phép so sánh có ý nghĩa. CPLEX CP, CPLEX MIP, Gurobi và CP-SAT cần dùng cùng định nghĩa bài toán, đầu vào và kiểm tra nghiệm.
-
-## 2. Quy ước mô hình cần triển khai
-
-### SAT pairwise assignment
-
-- Biến `x[v, i]` biểu thị đỉnh `v` nhận màu `i`.
-- Mỗi đỉnh nhận đúng một màu: ít nhất một màu và **at-most-one bằng pairwise clauses**.
-- Với mỗi cạnh `{u, v}` có trọng số `d`, cấm mọi cặp `(i, j)` có `|i-j| < d` bằng clause `¬x[u,i] ∨ ¬x[v,j]`.
-- Không thay pairwise AMO bằng sequential/commander/product trong 4 cấu hình bắt buộc. Paper BCP có mô hình assignment tham khảo; yêu cầu cụ thể của đề là pairwise.
-
-### SAT order encoding
-
-- Biến `y[v, i]` biểu thị `c(v) > i`. Thêm ràng buộc đơn điệu `y[v,i+1] => y[v,i]` và các giá trị biên để mỗi đỉnh có đúng một màu.
-- Dùng ràng buộc khoảng cách theo mô hình partial-ordering BCP trong paper, với một nhóm clause cho mỗi cạnh và mức màu. Xử lý chỉ số ngoài miền bằng hằng Boolean, không tạo biến giả sai nghĩa.
-- Giải mã nghiệm từ các biến ngưỡng rồi đưa qua cùng bộ kiểm tra độc lập như mọi solver khác.
-
-### Tìm màu tối ưu bằng SAT
-
-- `color_bounds.py` tạo một nghiệm tham lam hợp lệ làm cận trên ban đầu và cận dưới an toàn. Cận dưới yếu vẫn đúng; không được dùng cận chưa chứng minh.
-- Thử giảm mức màu từ cận trên. Với `repeated`, dựng CNF và solver mới ở mỗi mức. Với `incremental`, dựng một CNF trên miền màu chung và dùng cùng solver với assumptions tương ứng mỗi mức; không dựng lại solver giữa các lần gọi.
-- Khi mức kế tiếp trả về `UNSAT`, nghiệm hợp lệ tốt nhất trước đó được chứng minh tối ưu. Nếu hết giờ trước khi chứng minh, báo `FEASIBLE`/`TIMEOUT` cùng cận và nghiệm hiện có; không ghi `OPTIMAL`.
-- Thời gian dựng mô hình, thời gian giải và tổng thời gian của hai chiến lược phải được tính theo cùng quy ước.
-
-### CP/MIP
-
-- CP Optimizer và CP-SAT: biến màu nguyên, ràng buộc khoảng cách tuyệt đối và tối thiểu hóa màu lớn nhất.
-- CPLEX MIP và Gurobi MIP: cùng một mô hình toán học để so sánh hai engine công bằng; có thể dùng biến gán màu nhị phân cùng biến màu lớn nhất.
-- Mọi adapter chuyển trạng thái riêng của solver về hợp đồng kết quả chung trong `result_types.py`. Cần phân biệt nghiệm khả thi, tối ưu, không khả thi đã chứng minh, hết giờ và lỗi môi trường/giấy phép.
-
-## 3. Cấu trúc repo và đầu việc từng phần
-
-```text
-BCP/
-├── README.md                         # Phạm vi, mô hình, cách làm và quy trình thực nghiệm
-├── pyproject.toml                    # Metadata Python; bổ sung dependencies khi triển khai
-├── .gitignore
-├── .gitattributes                   # Quy ước LF cho mã nguồn và tài liệu
-├── src/bcp_bench/
-│   ├── __init__.py
-│   ├── weighted_graph.py            # Đọc và kiểm tra instance đồ thị có trọng số
-│   ├── solution_validator.py        # Kiểm tra nghiệm và objective độc lập
-│   ├── color_bounds.py              # Nghiệm tham lam, cận trên và cận dưới an toàn
-│   ├── sat_encodings/
-│   │   ├── __init__.py
-│   │   ├── pairwise_assignment.py    # CNF assignment + pairwise AMO + cấm cặp màu
-│   │   └── order_threshold.py       # CNF order/threshold + ràng buộc khoảng cách
-│   ├── solvers/
-│   │   ├── __init__.py
-│   │   ├── result_types.py           # Kiểu kết quả, trạng thái và số đo chung
-│   │   ├── sat_repeated.py           # Giải lặp, dựng lại CNF cho từng mức màu
-│   │   ├── sat_incremental.py        # Giải tăng dần, giữ solver và dùng assumptions
-│   │   ├── cplex_cp.py               # IBM CP Optimizer
-│   │   ├── cplex_mip.py              # IBM CPLEX MIP
-│   │   ├── gurobi_mip.py             # Gurobi MIP
-│   │   └── ortools_cp_sat.py         # OR-Tools CP-SAT
-│   └── benchmark.py                 # Điều phối cùng instance, limit, lặp và ghi JSONL
-├── scripts/
-│   ├── run_benchmark.py             # CLI chạy 1 instance hoặc cả bộ dữ liệu
-│   ├── check_environment.py         # Kiểm tra package, executable và license cần thiết
-│   └── summarize_results.py         # Tổng hợp JSONL thành CSV/bảng cho báo cáo
-├── data/
-│   ├── examples/README.md           # Định dạng và ca thử nhỏ sẽ bổ sung
-│   └── benchmark/README.md          # Nguồn, license, manifest và dữ liệu thật sẽ bổ sung
-├── tests/
-│   ├── test_graph_and_validator.py   # Đầu vào lỗi, nghiệm đúng/sai, objective
-│   ├── test_sat_encodings.py         # So CNF với lời giải vét cạn trên đồ thị nhỏ
-│   ├── test_sat_search.py            # Repeated/incremental cho cùng optimum
-│   ├── test_exact_solvers.py         # Đối chiếu các solver có cài đặt
-│   └── test_benchmark.py             # Trạng thái, số đo và JSONL
-├── results/
-│   ├── raw/.gitkeep                  # JSONL của từng lượt chạy (chưa có)
-│   └── summary/.gitkeep              # CSV tổng hợp (chưa có)
-└── report/README.md                 # Checklist bài báo khoa học và nguồn kết quả
+```powershell
+uv sync --frozen --extra dev --extra cp-sat --extra sat --python 3.11
 ```
 
-Các tệp `.py` hiện chỉ có docstring/TODO, **không có hàm giả trả về kết quả**. Các thư mục `results` mới chỉ có `.gitkeep`; không có số liệu được tạo sẵn.
+`setup_environment.py` cài dependency từ lock, tìm Studio đã cài qua biến
+`CPLEX_STUDIO_DIRxxx` hoặc thư mục IBM tiêu chuẩn và nâng runtime bằng công
+cụ chính thức của IBM. Có thể chọn bằng `--studio PATH`; script không tải
+Studio hoặc tự cấp license. Exit code khác 0 cho biết cần sửa môi trường
+trước khi chạy đủ các engine.
 
-## 4. Dữ liệu và giao diện dự kiến
+Các extra là `dev`, `cp-sat`, `sat`, `commercial`. `commercial` cài package
+IBM/Gurobi, nhưng không tự cấp license đầy đủ. Công cụ kiểm tra giải một mô
+hình nhỏ bằng từng engine, phân biệt thiếu package, lỗi engine, timeout và
+lỗi license. CPLEX còn được kiểm tra bằng mô hình 1100 biến để phát hiện
+Community Edition, hiển thị `AVAILABLE_LIMITED` và exit code 1 nếu bị giới hạn.
+Thành công trên mô hình nhỏ chưa đảm bảo license hỗ trợ mô hình benchmark lớn.
+CP Optimizer được tìm trong môi trường Python, PATH, thư mục
+IBM tiêu chuẩn, hoặc biến `CPO_EXECUTABLE`.
 
-Một instance JSON nên có định dạng ổn định như sau (đây là **đặc tả dự kiến**, chưa có parser):
+Nếu đã cài CPLEX Optimization Studio bản đầy đủ hợp lệ, IBM cung cấp lệnh
+nâng runtime của môi trường Python từ Community Edition:
+
+```powershell
+& .venv/Scripts/docplex.exe config --upgrade "DUONG_DAN_CPLEX_OPTIMIZATION_STUDIO_DA_CAI"
+.venv/Scripts/python.exe scripts/check_environment.py --probe-licenses
+```
+
+Thay đường dẫn ví dụ bằng thư mục cài đặt thực tế. Xem
+[hướng dẫn runtime của IBM](https://www.ibm.com/docs/en/icos/22.1.2?topic=rnco2-cplex-python-api-now-installed-using-pip-conda).
+Lệnh không tự tải hoặc cấp license Studio. Sau khi nâng runtime, tránh cài
+lại package `cplex` từ PyPI nếu không muốn quay lại runtime Community.
+
+## Đầu vào và giao diện chung
 
 ```json
 {
@@ -116,23 +80,151 @@ Một instance JSON nên có định dạng ổn định như sau (đây là **�
 }
 ```
 
-Đỉnh là `0..vertices-1`; mỗi cạnh `[u, v, weight]` là cạnh vô hướng với `u != v` và `weight >= 1`. Parser cần từ chối cạnh trùng lặp có trọng số mâu thuẫn, chỉ số ngoài miền và dữ liệu không hợp lệ. `solution_validator.py` kiểm tra mọi cạnh và trả giá trị màu lớn nhất của nghiệm. Với đồ thị không cạnh, nghiệm tối ưu có màu lớn nhất bằng `1` khi có ít nhất một đỉnh.
+`load_graph(path)` trả về `WeightedGraph(id, num_vertices, edges, source,
+metadata)`. Chỉ số đỉnh là `0..n-1`; cạnh và màu dùng số nguyên thật sự, không
+nhận boolean, chuỗi hay số thực. Parser chuẩn hóa `u < v`, gộp cạnh trùng
+cùng trọng số, từ chối trọng số mâu thuẫn, self-loop, chỉ số sai, trọng số
+không dương và khóa JSON trùng. Nguồn và các trường phụ được giữ lại, đóng
+băng đệ quy và xuất được bằng `to_dict()`.
 
-ZIP tài liệu chỉ chứa bài báo, **không có bộ instance benchmark**. `data/benchmark/` cần bổ sung tập đồ thị đủ lớn, nguồn tải, quyền sử dụng, cách chuyển định dạng và manifest kiểm tra tính lặp lại. Các ví dụ viết tay trong `data/examples/` chỉ dùng cho thử nhanh, không thay thế thực nghiệm lớn.
+`validate_coloring(graph, coloring, objective=None)` nhận mapping đỉnh sang
+màu hoặc dãy màu theo thứ tự đỉnh. Hàm kiểm tra mọi đỉnh/cạnh và trả màu lớn
+nhất; nghiệm sai hoặc objective sai gây `ValueError`.
 
-## 5. Quy trình thực nghiệm cần hoàn thiện
+`compute_bounds(graph)` trả `ColorBounds(lower_bound, upper_bound, coloring)`.
+Cận trên lấy từ first-fit theo bậc có trọng số giảm dần, thứ tự hòa theo ID.
+Cận dưới là `max(w+1)` trên các cạnh: hai màu cách nhau ít nhất `w`, với màu
+nhỏ nhất >=1, buộc màu lớn nhất >=`w+1`. Đồ thị không cạnh dùng cận 0 hoặc 1
+theo số đỉnh. Nghiệm tham lam luôn được validator kiểm tra.
 
-1. Cài dependencies SAT, OR-Tools, IBM và Gurobi phù hợp trong `pyproject.toml`; kiểm tra CP Optimizer executable và license thương mại trước khi chạy.
-2. Chạy cùng tập instance, số lần lặp, hạn thời gian và điều kiện máy cho cả 8 cấu hình. Ghi rõ solver/version và seed; lưu kết quả từng lượt vào JSONL.
-3. Kiểm tra nghiệm bằng `solution_validator.py` trước khi công nhận kết quả. Ghi riêng `OPTIMAL`, `FEASIBLE`, `INFEASIBLE`, `TIMEOUT`, `ERROR` và lý do.
-4. Ghi `build_time_s`, `solve_time_s`, `wall_time_s`, số biến/clause hoặc ràng buộc, objective, cận tốt nhất và trạng thái chứng minh. Nếu đo RAM, dùng cùng chế độ cho mọi cấu hình và ghi cách đo.
-5. Tổng hợp tỷ lệ chứng minh tối ưu, chất lượng nghiệm, thời gian và kích thước mô hình; không chỉ lấy trung bình trên các lượt giải được. Báo cáo cần nêu rõ cách xử lý timeout và lỗi license.
-6. Viết báo cáo theo mẫu được giao, đặt link repo và dữ liệu thực nghiệm trong phần *Data Availability*. Nếu dùng `cnsplots` để vẽ, lưu cả script và dữ liệu nguồn của biểu đồ.
+Mọi adapter trả `bcp_bench.solvers.result_types.SolverResult`:
 
-## 6. Tình trạng hiện tại
+| Trạng thái | Ý nghĩa |
+| --- | --- |
+| `OPTIMAL` | Có nghiệm hợp lệ và chứng minh tối ưu; bound bằng objective |
+| `FEASIBLE` | Có nghiệm hợp lệ, chưa chứng minh tối ưu |
+| `INFEASIBLE` | Không có nghiệm trong miền đã mô hình hóa, có chứng minh |
+| `TIMEOUT` | Hết thời gian; có thể giữ incumbent nhưng không tuyên bố tối ưu |
+| `ERROR` | Lỗi triển khai, môi trường, engine, license hoặc nghiệm sai |
 
-- Đã có: cấu trúc thư mục, tên file rõ nhiệm vụ và TODO theo từng phần.
-- Chưa có: solver, parser, bộ dữ liệu benchmark, test thực thi, kết quả, biểu đồ hoặc báo cáo.
-- Vì chưa có mã chạy được, **không dùng repo này để tuyên bố đã hoàn thành BTL2**.
+Kết quả chứa coloring, objective, best bound, thời gian dựng/giải/tổng,
+số biến/ràng buộc/clause và thông báo lỗi. Benchmark kiểm tra lại hợp đồng
+và nghiệm trước khi ghi. BCP không giới hạn miền luôn có nghiệm tham lam,
+vì vậy báo `INFEASIBLE` trong benchmark bị coi là kết quả sai.
 
-Tham khảo chính: *SAT Encoding of Partial Ordering Models for Graph Coloring Problems* (SAT 2024, phần BCP); yêu cầu BTL2 và bộ paper do nhóm cung cấp. Khung tổ chức lấy ý tưởng từ repo BTL1 Sudoku của nhóm, còn mô hình và dữ liệu là riêng cho BCP.
+## Các cấu hình và giao diện adapter
+
+| Method | Module | Hàm được benchmark gọi |
+| --- | --- | --- |
+| `sat-pairwise-repeated` | `sat_repeated` | `solve_bcp_sat_repeated`, encoding=`pairwise` |
+| `sat-order-repeated` | `sat_repeated` | `solve_bcp_sat_repeated`, encoding=`order` |
+| `sat-pairwise-incremental` | `sat_incremental` | `solve_bcp_sat_incremental`, encoding=`pairwise` |
+| `sat-order-incremental` | `sat_incremental` | `solve_bcp_sat_incremental`, encoding=`order` |
+| `cplex-cp` | `cplex_cp` | `solve_bcp_cplex_cp` |
+| `cplex-mip` | `cplex_mip` | `solve_bcp_cplex_mip` |
+| `gurobi-mip` | `gurobi_mip` | `solve_bcp_gurobi` |
+| `cp-sat` | `ortools_cp_sat` | `solve_bcp_ortools` |
+
+Các module nằm trong `bcp_bench.solvers`. Giao diện nhận `graph` và keyword
+`time_limit_s`, `num_workers`, `random_seed`, `upper_bound`; SAT nhận thêm
+`encoding`. Lỗi engine hoặc license vẫn có record `ERROR`, không bị bỏ qua.
+Đây là 2 encoding x 2 chiến lược = 4 cấu hình SAT.
+
+Pairwise dùng đúng pairwise at-most-one và cấm các cặp màu quá gần nhau.
+Order hiện dùng `y[v,i] = (c(v) <= i)`, với ngưỡng 0 là false và ngưỡng K
+là true; incremental ép `y[v,k]`. Quy ước này được ghi trong mã và test.
+Repeated dựng solver mới ở mỗi mức; incremental giữ một solver và thay
+assumptions. Cả hai dùng MiniSat22 vì backend này hỗ trợ ngắt an toàn bằng
+`solve_limited(expect_interrupt=True)`. Seed điều khiển các cực tính ban đầu.
+Chỉ kết luận tối ưu khi mức nhỏ hơn là UNSAT hoặc chạm cận dưới đã chứng minh.
+Timeout giữ incumbent đã kiểm tra và không được đổi thành chứng nhận tối ưu.
+
+CP-SAT dùng biến màu nguyên và hai bất đẳng thức có điều kiện cho mỗi cạnh.
+Hai adapter MIP dùng cùng mô hình assignment: biến nhị phân `x[v,i]`, biến
+nguyên `K`, `sum_i x[v,i]=1`, `K >= sum_i i*x[v,i]`. Mỗi cạnh `(u,v,w)` và
+màu `i` có bất đẳng thức `x[u,i] + sum_{j: abs(i-j)<w} x[v,j] <= 1`.
+Với exactly-one của v, đây là cách gộp chính xác các cặp màu xung đột thành
+một hàng; không thay đổi tập nghiệm nguyên. Cả hai engine nhận cùng nghiệm
+tham lam làm MIP start và đặt optimality gap bằng 0. CP Optimizer và CP-SAT
+cũng nhận nghiệm tham lam làm starting point/hint.
+
+## Chạy benchmark
+
+Một lệnh chuẩn bị môi trường, chạy đủ 8 cấu hình và xuất hai CSV tổng hợp:
+
+```powershell
+python scripts/run_all.py --data data/benchmark/GEOM20b.json --time-limit 5
+```
+
+Chạy cả 33 instance với 3 lần lặp và ngân sách tìm kiếm 60 giây/lượt:
+
+```powershell
+python scripts/run_all.py --time-limit 60 --repeats 3
+```
+
+Mặc định runner tạo tên JSONL mới và in đường dẫn kết quả cùng CSV theo
+method/instance. Dùng `--skip-setup` nếu môi trường đã được cấu hình, và
+`--output results/raw/TEN_MOI.jsonl` để đặt tên. Lệnh không chạy benchmark
+nếu kiểm tra môi trường chưa đạt. Dựng mô hình không nằm trong ngân sách
+tìm kiếm, nên tổng thời gian thực tế có thể dài hơn nhiều, đặc biệt với SAT
+pairwise repeated. Ngân sách 60 giây x 3 lần lặp cho cả bộ có thể chạy lâu.
+
+CLI chi tiết cho một hoặc nhiều cấu hình:
+
+```powershell
+.venv/Scripts/python.exe scripts/run_benchmark.py --data data/examples --methods cp-sat --time-limit 5 --output results/raw/examples.jsonl
+.venv/Scripts/python.exe scripts/run_benchmark.py --data data/benchmark --methods cp-sat --repeats 3 --time-limit 60 --seed 42 --workers 1 --output results/raw/cp-sat.jsonl
+```
+
+`--data` nhận một file hoặc thư mục JSON; tự bỏ qua `manifest.json`.
+`--methods all` yêu cầu đủ 8 cấu hình, hoặc truyền danh sách method cách nhau
+bằng dấu cách. CLI trả exit code 1 nếu có bất kỳ record ERROR, 2 nếu sai
+tham số/đầu vào. File kết quả có sẵn được bảo vệ; dùng `--append` để thêm lượt
+chạy mới, được phân biệt bằng `run_id`.
+
+Chạy tuần tự theo đường dẫn instance, repeat rồi method. Repeat thứ `r` dùng
+seed `seed+r` giống nhau cho mọi method. Cận màu và dữ liệu đầu vào giống
+nhau giữa các engine; mặc định 1 worker. `time_limit_s` là ngân sách tìm
+kiếm của solver, không bao gồm import/dựng mô hình; `wall_time_s` đo toàn bộ
+lời gọi adapter. Lưu riêng build/solve time, không suy ra solve time từ wall.
+
+Mỗi dòng JSONL chứa ID/checksum instance, nguồn, cấu hình, seed, repeat,
+limit/worker, cận ban đầu, trạng thái, objective/bound, nghiệm, kết quả kiểm
+tra nghiệm, kích thước mô hình, thời gian và môi trường (Python, engine,
+CPU, RAM, OS, Git commit và trạng thái thay đổi mã). Mỗi record được flush
+ngay sau khi ghi. Không trộn số liệu từ các máy khác với máy của Tiến.
+RAM trong metadata là dung lượng máy; chưa đo peak RSS của từng solver.
+Metadata còn lưu đường dẫn/checksum runtime CPLEX và CP Optimizer để phân
+biệt runtime Studio đã nâng với Community có cùng phiên bản package Python.
+
+## Tổng hợp kết quả
+
+```powershell
+.venv/Scripts/python.exe scripts/summarize_results.py --input results/raw/all-configs-geoms-verified.jsonl --output results/summary/comparison-methods.csv
+.venv/Scripts/python.exe scripts/summarize_results.py --input results/raw/all-configs-geoms-verified.jsonl --group-by instance --output results/summary/comparison-instances.csv
+```
+
+Mẫu số của `proof_rate` gồm mọi lượt chạy, bao gồm timeout và lỗi license.
+CSV giữ số lượng từng trạng thái, số lượt có incumbent, thời gian của tất
+cả lượt và riêng các lượt không lỗi, kích thước mô hình và loại lỗi. Trung
+bình objective chỉ tính khi có nghiệm đã kiểm tra và ghi rõ số lượng nghiệm;
+không dùng trung bình objective giữa các instance khác nhau để xếp hạng.
+Peak RSS để trống khi chưa đo; không dùng dung lượng RAM máy thay thế.
+Record trùng run/instance/method/repeat bị từ chối để tránh đếm hai lần.
+File CSV có sẵn được bảo vệ, cần chọn tên mới cho lượt tổng hợp khác.
+
+## Dữ liệu và kiểm tra nguồn
+
+```powershell
+.venv/Scripts/python.exe scripts/verify_dataset.py
+.venv/Scripts/python.exe scripts/verify_dataset.py --verify-source
+```
+
+Lệnh đầu kiểm tra checksum/thống kê JSON đã commit. Lệnh thứ hai tải các
+`.col` từ COLOR02, chuyển đổi và đối chiếu cạnh cùng checksum nguồn. Chỉ dùng
+`--update --verify-source` khi chủ động cập nhật manifest. Chi tiết chuyển
+đổi và tình trạng license nằm trong [data/benchmark/README.md](data/benchmark/README.md).
+
+Kết quả thực nghiệm nằm trong `results/raw/` và mặc định không được Git theo
+dõi. Các ví dụ nhỏ chỉ kiểm tra đúng/sai, không thay cho bộ benchmark lớn.
+Mẫu báo cáo và yêu cầu công bố dữ liệu nằm trong [report/README.md](report/README.md).

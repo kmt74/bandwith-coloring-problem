@@ -1,6 +1,9 @@
 """Rebuild and solve a BCP SAT model for each candidate color limit."""
 
-# TODO: Choose pairwise or order encoding, then construct a new CNF/solver per limit.
-# TODO: Search downward from a validated feasible upper bound until UNSAT or timeout.
-# TODO: Decode and validate each SAT solution; report optimality only with proof.
-# TODO: Record model build and solve time across all attempted limits.
+from ._sat_search import solve_sat
+
+
+def solve_bcp_sat_repeated(graph, time_limit_s=60.0, num_workers=1, random_seed=42,
+                           upper_bound=None, encoding="pairwise"):
+    return solve_sat(graph, incremental=False, encoding=encoding, time_limit_s=time_limit_s,
+                     num_workers=num_workers, random_seed=random_seed, upper_bound=upper_bound)
