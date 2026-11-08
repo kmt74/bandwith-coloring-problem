@@ -225,6 +225,8 @@ Lệnh đầu kiểm tra checksum/thống kê JSON đã commit. Lệnh thứ hai
 `--update --verify-source` khi chủ động cập nhật manifest. Chi tiết chuyển
 đổi và tình trạng license nằm trong [data/benchmark/README.md](data/benchmark/README.md).
 
-Kết quả thực nghiệm nằm trong `results/raw/` và mặc định không được Git theo
-dõi. Các ví dụ nhỏ chỉ kiểm tra đúng/sai, không thay cho bộ benchmark lớn.
+Kết quả thực nghiệm trong `results/raw/` và `results/summary/` được lưu trên
+Git để nhóm tải về làm thống kê. Xem [results/README.md](results/README.md)
+để chọn bộ 264 lượt đã xác minh và phân biệt các lượt chạy thử trước đó.
+Các ví dụ nhỏ chỉ kiểm tra đúng/sai, không thay cho bộ benchmark lớn.
 Mẫu báo cáo và yêu cầu công bố dữ liệu nằm trong [report/README.md](report/README.md).

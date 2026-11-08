@@ -5,8 +5,9 @@ full eight-configuration integration run are documented in
 [experiment_protocol.md](experiment_protocol.md).
 
 The implemented SAT, CP and shared assignment MIP models are explained in
-[model_details.md](model_details.md). Raw JSONL and generated CSVs are local
-artifacts under `results/`; `scripts/run_all.py` produces both automatically.
+[model_details.md](model_details.md). Raw JSONL and generated CSVs are tracked
+under `results/`; see [the result index](../results/README.md) to select the
+verified dataset. `scripts/run_all.py` produces both automatically.
 
 These files document the executable experiment and model definitions. The
 course paper can use them as source material; its required template, figures

@@ -1,0 +1,69 @@
+# Kết quả cho thống kê
+
+Các kết quả trong thư mục này được commit để mọi người có thể lấy từ nhánh
+`main`. **Dùng bộ `all-configs-geoms-verified` để thống kê đủ 8 cấu hình.**
+
+## Bộ đầy đủ đã xác minh
+
+| File | Nội dung |
+| --- | --- |
+| [raw/all-configs-geoms-verified.jsonl](raw/all-configs-geoms-verified.jsonl) | 264 lượt = 33 instance GEOM x 8 cấu hình; mỗi dòng là một lượt |
+| [summary/all-configs-geoms-verified-methods.csv](summary/all-configs-geoms-verified-methods.csv) | 8 dòng tổng hợp theo cấu hình |
+| [summary/all-configs-geoms-verified-instances.csv](summary/all-configs-geoms-verified-instances.csv) | 264 dòng theo instance và cấu hình |
+| [summary/all-configs-validation.json](summary/all-configs-validation.json) | Xác nhận kiểm tra nghiệm, checksum và cận giữa các solver |
+| [raw/environment-full-runtime.json](raw/environment-full-runtime.json) | Máy, phiên bản package, trạng thái engine và checksum runtime IBM |
+
+Thông số: **1 lần lặp, 1 giây tìm kiếm/lượt, seed 42, 1 worker**, chạy tuần
+tự trên máy Tiến. Dựng mô hình nằm ngoài ngân sách tìm kiếm; xem riêng
+`build_time_s`, `solve_time_s` và `wall_time_s`. Tổng wall time các adapter
+là 886.842 giây. Đây là lượt kiểm tra tích hợp ngắn, chưa phải thực nghiệm
+dài nhiều lần lặp để đưa ra kết luận xếp hạng cuối cùng.
+
+Kết quả: **93 OPTIMAL, 97 FEASIBLE, 74 TIMEOUT, 0 ERROR**. Cả 264 lượt đều
+có nghiệm qua validator. TIMEOUT ở bộ này vẫn có incumbent hợp lệ; không
+được tính TIMEOUT thành OPTIMAL. Giữ mọi lượt trong mẫu số proof rate.
+
+Mỗi JSONL lưu coloring, objective, best bound, trạng thái, thời gian, kích
+thước mô hình, seed, limit, checksum instance và môi trường. Các đường dẫn
+`instance_path`/runtime là thông tin máy gốc; trên máy khác, tìm instance
+bằng `instance_id` trong `data/benchmark/`. Màu đánh số từ 1, đỉnh từ 0;
+khóa đỉnh trong JSON coloring là chuỗi do định dạng JSON.
+
+Metadata ghi `git_commit=b190fc4...`, `git_dirty=true` vì thực nghiệm diễn
+ra trước khi tạo commit triển khai. Mã triển khai sau đó được lưu tại
+commit `662c9e6`. Metadata gốc được giữ nguyên, không đổi thành commit mới.
+
+## Tái tạo bảng thống kê
+
+Sau khi cài môi trường theo README gốc:
+
+```powershell
+.venv/Scripts/python.exe scripts/summarize_results.py --input results/raw/all-configs-geoms-verified.jsonl --output results/summary/recomputed-methods.csv
+.venv/Scripts/python.exe scripts/summarize_results.py --input results/raw/all-configs-geoms-verified.jsonl --group-by instance --output results/summary/recomputed-instances.csv
+```
+
+CSV giữ riêng từng trạng thái, số lượt có incumbent và loại lỗi. Peak RSS
+để trống vì chưa đo; `ram_bytes` trong metadata là dung lượng RAM máy.
+Chọn tên CSV mới vì script bảo vệ file đã tồn tại.
+
+## Lịch sử kiểm tra bổ sung
+
+Không gộp tất cả `raw/*.jsonl` thành một tập thống kê: các file sau là những
+lượt chạy thử riêng, có instance/cấu hình trùng nhau và có lượt chưa đầy đủ.
+
+| File JSONL trong `raw/` | Số lượt | Phạm vi và tình trạng |
+| --- | ---: | --- |
+| `all-configs-default-setup.jsonl` | 8 | Kiểm tra lệnh đầy đủ có setup trên GEOM20b; cả 8 OPTIMAL |
+| `all-geom20b-integration.jsonl` | 8 | Kiểm tra tích hợp GEOM20b; cả 8 OPTIMAL |
+| `all-examples-integration.jsonl` | 48 | 6 ví dụ viết tay x 8 cấu hình; cả 48 OPTIMAL |
+| `all-pipeline-smoke.jsonl` | 48 | Kiểm tra pipeline trên 6 ví dụ; cả 48 OPTIMAL |
+| `cp-sat-kmt-verified.jsonl` | 33 | Lượt CP-SAT trước đó, 3 giây; 18 OPTIMAL, 15 FEASIBLE |
+| `cp-sat-kmt.jsonl` | 33 | Lượt CP-SAT ban đầu, 3 giây; 20 OPTIMAL, 13 FEASIBLE; trước khi chuẩn hóa LF |
+| `all-geoms-kmt.jsonl` | 32 | Lượt bị dừng, chỉ có 4 instance; 4 ERROR do runtime Community trước khi nâng Studio |
+| `all-triangle-integration.jsonl` | 8 | Kiểm tra lúc đang phát triển; có 1 lỗi tham số CP Optimizer, sau đó đã sửa |
+| `check-current-all-74806449.jsonl` | 8 | Kiểm tra trước khi triển khai đủ adapter; 7 NOT_IMPLEMENTED, 1 FEASIBLE |
+
+Các CSV smoke trong `summary/` tương ứng với các lượt kiểm tra này.
+`environment-kmt.json` và `environment-all-configs.json` là các kiểm tra
+môi trường cũ; `cplex-capacity-probe.log` là log thử runtime Studio. Không
+dùng những file này thay cho bộ đầy đủ và môi trường cuối ở bảng đầu.
