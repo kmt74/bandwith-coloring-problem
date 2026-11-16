@@ -1,9 +1,42 @@
 # Kết quả cho thống kê
 
 Các kết quả trong thư mục này được commit để mọi người có thể lấy từ nhánh
-`main`. **Dùng bộ `all-configs-geoms-verified` để thống kê đủ 8 cấu hình.**
+`main`. **Bộ `all-configs-geoms-verified` chỉ bao phủ 8 cấu hình ban đầu.**
+Ma trận hiện tại là 16 SAT + 4 CP/MIP; không dùng bộ 264 lượt cũ làm số liệu
+đầy đủ cho cả 20 cấu hình. Các lượt smoke mới được ghi và mô tả riêng.
 
-## Bộ đầy đủ đã xác minh
+## Kiểm tra runtime và license trên máy Tiến
+
+[Báo cáo ngày 16 tháng 11 năm 2026](diagnostics/license-check-20261116-5137fcb5/readiness-summary.json)
+lưu kiểm tra môi trường và 11 lượt benchmark: 8 cấu hình ban đầu trên
+GEOM20b đều OPTIMAL với objective 13; Gurobi, CPLEX MIP và CP Optimizer
+chạy GEOM120b và trả nghiệm hợp lệ. CP Optimizer còn giải được mô hình
+kiểm tra 1.100 biến. Không có lỗi engine hoặc license trong các lượt này.
+Các file gốc nằm cùng thư mục diagnostics. Đây là chẩn đoán trước khi mở
+rộng lên 16 SAT, không dùng làm số liệu so sánh hiệu năng hay bằng chứng
+xác định nhãn Academic/Student của license.
+
+## Kiểm tra tích hợp cho 20 cấu hình
+
+Các file mới chạy mã commit `12f2383` trên máy Tiến, 1 worker, seed 42,
+1 lần lặp, tuần tự qua `scripts/run_all.py --skip-setup`. Đây là kiểm tra
+tích hợp ngắn, chưa phải thực nghiệm dài trên toàn bộ GEOM.
+
+| File JSONL trong raw | Số lượt | Kết quả và ngân sách tìm kiếm |
+| --- | ---: | --- |
+| [sat16-examples-smoke.jsonl](raw/sat16-examples-smoke.jsonl) | 120 | 6 ví dụ × 20 cấu hình; tất cả OPTIMAL; 2 giây/lượt |
+| [sat16-geom20b-smoke.jsonl](raw/sat16-geom20b-smoke.jsonl) | 20 | Tất cả OPTIMAL, objective 13; 2 giây/lượt |
+| [sat16-geom120b-smoke.jsonl](raw/sat16-geom120b-smoke.jsonl) | 20 | 17 TIMEOUT, 3 FEASIBLE, tất cả có nghiệm; 0,1 giây/lượt |
+
+Tất cả 160 lượt đều có nghiệm hợp lệ, 0 ERROR. Mỗi file có CSV tương ứng
+`summary/<tên-file>-methods.csv` và `summary/<tên-file>-instances.csv`.
+[sat16-smoke-validation.json](summary/sat16-smoke-validation.json) xác nhận
+kiểm tra nghiệm, checksum, đủ ma trận và so sánh CSV với JSONL. Toàn bộ
+233 test đã đạt. JSONL giữ metadata nguyên gốc, gồm `git_dirty=true` vì có
+các artifact local chưa commit khi chạy. Không trộn smoke 0,1 giây với lượt
+2 giây hoặc với bộ 264 lượt cũ để xếp hạng hiệu năng.
+
+## Bộ 8 cấu hình ban đầu đã xác minh
 
 | File | Nội dung |
 | --- | --- |

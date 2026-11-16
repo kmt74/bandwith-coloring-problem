@@ -4,6 +4,15 @@ Data provenance, the reproducible experiment protocol and the scope of the
 full eight-configuration integration run are documented in
 [experiment_protocol.md](experiment_protocol.md).
 
+The current matrix contains **16 SAT + 4 CP/MIP configurations**. The
+implementation plan and method IDs are in [sat_expansion_plan.md](sat_expansion_plan.md).
+The historical 264-run dataset covers the original eight configurations only.
+
+The Vietnamese [dataset assessment and expansion summary](tom_tat_de_xuat_dataset_BCP.docx)
+describes the existing GEOM dataset, suggested sources and the proposed import
+and generation workflow. Its 107-instance target is a proposal, not an already
+imported or completed experiment.
+
 The implemented SAT, CP and shared assignment MIP models are explained in
 [model_details.md](model_details.md). Raw JSONL and generated CSVs are tracked
 under `results/`; see [the result index](../results/README.md) to select the

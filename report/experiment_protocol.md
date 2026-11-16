@@ -21,9 +21,11 @@ kiểm tra đúng/sai, không tham gia bộ thực nghiệm lớn.
 
 ## Quy trình cho phép so sánh đầy đủ
 
-1. Cả 8 adapter đã có triển khai, dùng chung `WeightedGraph` và `SolverResult`.
+1. Có 20 cấu hình: 16 SAT và 4 CP/MIP, dùng chung `WeightedGraph` và `SolverResult`.
    Hai engine MIP dùng chung đặc tả assignment và miền màu. SAT repeated và
-   incremental giữ nguyên encoding để so sánh chiến lược tìm kiếm.
+   incremental giữ nguyên encoding để so sánh cách tái sử dụng solver.
+   Cả hai hỗ trợ descending/binary trên 4 encoding, cùng MiniSat22 và không
+   phá đối xứng. Các tên cũ vẫn là descending; tên binary thêm `-binary`.
 2. Cài môi trường từ `uv.lock` bằng `scripts/setup_environment.py`, chạy test
    và kiểm tra engine/license. Runtime CPLEX trên máy đã được nâng từ bản
    PyPI Community sang Studio 22.2 đã cài; kiểm tra 1100 biến đã chạy được.
@@ -49,6 +51,31 @@ python scripts/run_all.py --repeats 3 --time-limit 60 --seed 42 --output results
 Thông số 3 lần lặp/60 giây trên là cấu hình khởi đầu có thể tái lập, chưa
 được tuyên bố là thiết kế thực nghiệm cuối cùng của nhóm. Chưa đo peak RSS
 của solver; `ram_bytes` trong metadata là dung lượng RAM của máy.
+
+Với ma trận hiện tại, 33 × 20 × 3 = 1.980 lượt, tối đa danh nghĩa 33 giờ
+tìm kiếm ở ngân sách 60 giây nếu không có lượt dừng sớm; cộng riêng build
+time. JSONL ghi `sat_configuration`, `num_sat_calls`; CSV thêm trung bình
+số lần gọi SAT. Các kết quả 264 lượt bên dưới chỉ thuộc 8 cấu hình ban đầu,
+không được gọi là bộ đầy đủ cho ma trận 20 cấu hình mới.
+
+## Kiểm tra tích hợp ma trận 20 cấu hình
+
+Mã triển khai `12f2383` vượt qua 233 test. Lệnh `run_all.py --skip-setup`
+đã chạy đủ 20 cấu hình theo tuần tự, seed 42 và 1 worker trên:
+
+| Dữ liệu | Ngân sách tìm kiếm mỗi lượt | Kết quả |
+| --- | --- | --- |
+| 6 ví dụ | 2 giây | 120 OPTIMAL, đúng optimum tham chiếu |
+| GEOM20b | 2 giây | 20 OPTIMAL, objective 13 |
+| GEOM120b | 0,1 giây | 17 TIMEOUT, 3 FEASIBLE, mọi lượt có nghiệm |
+
+Không có ERROR. Đã kiểm tra lại nghiệm, checksum, đủ 20 method/instance,
+cận giữa các solver và sáu CSV được tạo. Kết quả mới nằm ở
+`results/raw/sat16-*-smoke.jsonl`, xác nhận tại
+`results/summary/sat16-smoke-validation.json`. Metadata gốc giữ nguyên
+`git_dirty=true` do artifact local chưa commit khi chạy. Lượt GEOM120b có
+ngân sách rất ngắn để kiểm tra mô hình lớn và timeout; không dùng để xếp
+hạng. Thực nghiệm dài đủ 33 GEOM × 20 cấu hình vẫn cần chạy riêng.
 
 ## Kiểm tra CP-SAT trước khi hoàn thiện đủ 8 cấu hình
 

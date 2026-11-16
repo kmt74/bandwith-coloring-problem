@@ -153,16 +153,20 @@ def encode_pairwise(graph: Any, num_colors: int) -> PairwiseEncoding:
     enc.num_alo_clauses = n
     enc.num_amo_clauses = n * k * (k - 1) // 2
 
-    # Cạnh (u, v, w): cấm mọi cặp màu (i, j) với |i - j| < w.
+    _add_edge_conflicts(enc, edges)
+    return enc
+
+
+def _add_edge_conflicts(enc: PairwiseEncoding, edges: Iterable[Edge]) -> None:
+    """Shared distance clauses for both assignment AMO variants."""
+    k = enc.num_colors
     edge_count = 0
     for u, v, w in edges:
         for i in range(1, k + 1):
-            neg_ui = -x(u, i)
+            neg_ui = -(u * k + i)
             lo = max(1, i - w + 1)
             hi = min(k, i + w - 1)
             for j in range(lo, hi + 1):
-                clauses.append([neg_ui, -x(v, j)])
+                enc.clauses.append([neg_ui, -(v * k + j)])
             edge_count += hi - lo + 1
     enc.num_edge_clauses = edge_count
-
-    return enc

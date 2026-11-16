@@ -11,16 +11,20 @@ Phân công chi tiết nằm trong [TEAM.md](TEAM.md).
 
 - Nền tảng của Tiến: parser JSON bất biến, validator độc lập, cận màu, hợp đồng
   kết quả, benchmark tuần tự, CLI và kiểm tra môi trường đã có triển khai.
-- Đủ 4 cấu hình SAT: pairwise/order, mỗi encoding có repeated và incremental.
-  Test kiểm tra bằng vét cạn, tái sử dụng solver và ngắt solver khi hết giờ.
+- Đủ 16 cấu hình SAT: pairwise/sequential/order/hybrid × repeated/incremental
+  × descending/binary; cùng backend MiniSat22, chưa dùng phá đối xứng.
+  Test đối chiếu vét cạn, assumptions tăng/giảm, tái sử dụng solver và timeout.
 - Đủ 4 cấu hình CP/MIP: CP Optimizer, CPLEX MIP, Gurobi MIP và CP-SAT.
   Hai engine MIP dùng chung đặc tả toán học, miền màu và cách dựng ràng buộc.
+- Ma trận mới đã qua 233 test và 160 lượt smoke: 120 lượt trên 6 ví dụ,
+  20 lượt GEOM20b cùng optimum 13, 20 lượt GEOM120b đều có nghiệm hợp lệ;
+  0 ERROR. Chưa có thực nghiệm dài đủ 33 instance × 20 cấu hình.
 - Có công cụ tổng hợp JSONL thành CSV theo method, instance hoặc họ instance.
 - Có 6 ví dụ nhỏ và 33 instance GEOM, kèm manifest và công cụ đối chiếu nguồn.
-- Cả 8 cấu hình đã chạy đúng trên bộ ví dụ và GEOM20b. Runtime của máy hiện
+- Bộ 8 cấu hình ban đầu đã chạy đúng trên bộ ví dụ và GEOM20b. Runtime của máy hiện
   tại đã được nối với CPLEX Studio 22.2, vượt qua kiểm tra 1100 biến. Máy mới
   chỉ cài từ PyPI có thể vẫn bị giới hạn của Community Edition.
-- Kiểm tra toàn bộ GEOM đã hoàn tất: 33 instance x 8 cấu hình = 264 lượt,
+- Kiểm tra GEOM của bộ 8 cấu hình ban đầu: 33 instance x 8 = 264 lượt,
   không có ERROR, mọi lượt đều có nghiệm hợp lệ. Ngân sách tìm kiếm 1 giây,
   một lần lặp: 93 OPTIMAL, 97 FEASIBLE và 74 TIMEOUT giữ incumbent.
 - Báo cáo khoa học theo mẫu và thực nghiệm dài để công bố vẫn cần hoàn thiện.
@@ -114,12 +118,23 @@ vì vậy báo `INFEASIBLE` trong benchmark bị coi là kết quả sai.
 
 ## Các cấu hình và giao diện adapter
 
+**20 cấu hình = 16 SAT + 4 CP/MIP.** Kế hoạch và ma trận đầy đủ nằm trong
+[report/sat_expansion_plan.md](report/sat_expansion_plan.md).
+
+| Encoding SAT | Repeated giảm dần | Incremental giảm dần | Repeated binary | Incremental binary |
+| --- | --- | --- | --- | --- |
+| pairwise | `sat-pairwise-repeated` | `sat-pairwise-incremental` | `sat-pairwise-repeated-binary` | `sat-pairwise-incremental-binary` |
+| sequential | `sat-sequential-repeated` | `sat-sequential-incremental` | `sat-sequential-repeated-binary` | `sat-sequential-incremental-binary` |
+| order | `sat-order-repeated` | `sat-order-incremental` | `sat-order-repeated-binary` | `sat-order-incremental-binary` |
+| hybrid | `sat-hybrid-repeated` | `sat-hybrid-incremental` | `sat-hybrid-repeated-binary` | `sat-hybrid-incremental-binary` |
+
+Mọi method SAT dùng `sat_repeated.solve_bcp_sat_repeated` hoặc
+`sat_incremental.solve_bcp_sat_incremental` theo cột repeated/incremental.
+Tên không có hậu tố `-binary` luôn là descending, giữ nguyên ý nghĩa của
+bốn tên baseline cũ.
+
 | Method | Module | Hàm được benchmark gọi |
 | --- | --- | --- |
-| `sat-pairwise-repeated` | `sat_repeated` | `solve_bcp_sat_repeated`, encoding=`pairwise` |
-| `sat-order-repeated` | `sat_repeated` | `solve_bcp_sat_repeated`, encoding=`order` |
-| `sat-pairwise-incremental` | `sat_incremental` | `solve_bcp_sat_incremental`, encoding=`pairwise` |
-| `sat-order-incremental` | `sat_incremental` | `solve_bcp_sat_incremental`, encoding=`order` |
 | `cplex-cp` | `cplex_cp` | `solve_bcp_cplex_cp` |
 | `cplex-mip` | `cplex_mip` | `solve_bcp_cplex_mip` |
 | `gurobi-mip` | `gurobi_mip` | `solve_bcp_gurobi` |
@@ -127,16 +142,23 @@ vì vậy báo `INFEASIBLE` trong benchmark bị coi là kết quả sai.
 
 Các module nằm trong `bcp_bench.solvers`. Giao diện nhận `graph` và keyword
 `time_limit_s`, `num_workers`, `random_seed`, `upper_bound`; SAT nhận thêm
-`encoding`. Lỗi engine hoặc license vẫn có record `ERROR`, không bị bỏ qua.
-Đây là 2 encoding x 2 chiến lược = 4 cấu hình SAT.
+`encoding` và `search_strategy` (`descending` mặc định hoặc `binary`).
+Lỗi engine hoặc license vẫn có record `ERROR`, không bị bỏ qua.
 
 Pairwise dùng đúng pairwise at-most-one và cấm các cặp màu quá gần nhau.
+Sequential giữ nguyên biến assignment, ALO và clause cạnh, thay riêng AMO
+bằng bộ đếm tuần tự Sinz: K-1 biến phụ và 3K-4 clause/đỉnh khi K >= 2.
 Order hiện dùng `y[v,i] = (c(v) <= i)`, với ngưỡng 0 là false và ngưỡng K
 là true; incremental ép `y[v,k]`. Quy ước này được ghi trong mã và test.
+Hybrid thêm cả x và y, liên kết `x[v,i] <=> (y[v,i] and not y[v,i-1])`;
+clause cạnh dùng x cho màu chính xác và y cho khoảng, tối đa ba literal.
 Repeated dựng solver mới ở mỗi mức; incremental giữ một solver và thay
 assumptions. Cả hai dùng MiniSat22 vì backend này hỗ trợ ngắt an toàn bằng
 `solve_limited(expect_interrupt=True)`. Seed điều khiển các cực tính ban đầu.
-Chỉ kết luận tối ưu khi mức nhỏ hơn là UNSAT hoặc chạm cận dưới đã chứng minh.
+Descending thử `objective-1`. Binary thử `floor((LB+objective-1)/2)`;
+SAT cập nhật incumbent, UNSAT cập nhật `LB=k+1` rồi tiếp tục. Chỉ kết luận
+tối ưu khi incumbent bằng cận dưới đã chứng minh. Binary có thể tăng mức
+thử sau UNSAT; assumptions cũ không được thêm thành clause vĩnh viễn.
 Timeout giữ incumbent đã kiểm tra và không được đổi thành chứng nhận tối ưu.
 
 CP-SAT dùng biến màu nguyên và hai bất đẳng thức có điều kiện cho mỗi cạnh.
@@ -150,7 +172,7 @@ cũng nhận nghiệm tham lam làm starting point/hint.
 
 ## Chạy benchmark
 
-Một lệnh chuẩn bị môi trường, chạy đủ 8 cấu hình và xuất hai CSV tổng hợp:
+Một lệnh chuẩn bị môi trường, chạy đủ 20 cấu hình và xuất hai CSV tổng hợp:
 
 ```powershell
 python scripts/run_all.py --data data/benchmark/GEOM20b.json --time-limit 5
@@ -177,16 +199,31 @@ CLI chi tiết cho một hoặc nhiều cấu hình:
 ```
 
 `--data` nhận một file hoặc thư mục JSON; tự bỏ qua `manifest.json`.
-`--methods all` yêu cầu đủ 8 cấu hình, hoặc truyền danh sách method cách nhau
+`--methods all` yêu cầu đủ 20 cấu hình, hoặc truyền danh sách method cách nhau
 bằng dấu cách. CLI trả exit code 1 nếu có bất kỳ record ERROR, 2 nếu sai
 tham số/đầu vào. File kết quả có sẵn được bảo vệ; dùng `--append` để thêm lượt
 chạy mới, được phân biệt bằng `run_id`.
+
+Liệt kê method và chạy riêng hai biến thể mới:
+
+```powershell
+.venv/Scripts/python.exe scripts/run_benchmark.py --list-methods
+.venv/Scripts/python.exe scripts/run_benchmark.py --data data/benchmark/GEOM20b.json --methods sat-sequential-incremental-binary sat-hybrid-incremental-binary --time-limit 60 --output results/raw/new-sat-methods.jsonl
+```
+
+Với 33 instance, 20 cấu hình, 3 lần lặp và 60 giây, có 1.980 lượt và
+33 giờ ngân sách tìm kiếm nếu mọi lượt dùng hết giờ; cộng riêng chi phí dựng.
 
 Chạy tuần tự theo đường dẫn instance, repeat rồi method. Repeat thứ `r` dùng
 seed `seed+r` giống nhau cho mọi method. Cận màu và dữ liệu đầu vào giống
 nhau giữa các engine; mặc định 1 worker. `time_limit_s` là ngân sách tìm
 kiếm của solver, không bao gồm import/dựng mô hình; `wall_time_s` đo toàn bộ
 lời gọi adapter. Lưu riêng build/solve time, không suy ra solve time từ wall.
+Với SAT, giới hạn là tổng ngân sách tìm kiếm qua mọi mức, không cấp lại toàn
+bộ thời gian cho mỗi mức. `num_sat_calls` đếm các lần gọi SAT thực tế;
+`sat_configuration` ghi encoding, search strategy, incremental, backend và
+trạng thái phá đối xứng. CSV thêm `mean_num_sat_calls_nonerror`; file cũ
+không có trường này vẫn đọc được và để trống giá trị tương ứng.
 
 Mỗi dòng JSONL chứa ID/checksum instance, nguồn, cấu hình, seed, repeat,
 limit/worker, cận ban đầu, trạng thái, objective/bound, nghiệm, kết quả kiểm

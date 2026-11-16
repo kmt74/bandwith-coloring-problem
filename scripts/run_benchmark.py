@@ -16,15 +16,24 @@ from bcp_bench.benchmark import METHODS, run_benchmark
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", required=True, type=Path)
+    parser.add_argument("--data", type=Path)
     parser.add_argument("--methods", nargs="+", choices=["all", *METHODS], default=["all"])
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--time-limit", type=float, default=60.0, help="Search budget per solve, seconds")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--workers", type=int, default=1)
-    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--append", action="store_true", help="Append with a new run_id")
+    parser.add_argument("--list-methods", action="store_true", help="List the 16 SAT and 4 CP/MIP configurations")
     args = parser.parse_args(argv)
+    if args.list_methods:
+        for method, spec in METHODS.items():
+            details = (f"encoding={spec.encoding} search={spec.search_strategy} "
+                       f"reuse={spec.module.removeprefix('sat_')}" if spec.encoding else "CP/MIP")
+            print(f"{method}: {details}")
+        return 0
+    if args.data is None or args.output is None:
+        parser.error("--data and --output are required when running a benchmark")
     if "all" in args.methods and args.methods != ["all"]:
         parser.error("Use --methods all alone")
     errors = 0

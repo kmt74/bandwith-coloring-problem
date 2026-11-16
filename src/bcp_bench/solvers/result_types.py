@@ -30,6 +30,7 @@ class SolverResult:
     wall_time_s: float | None = None
     num_clauses: int | None = None
     error_kind: str | None = None
+    num_sat_calls: int | None = None
 
     def __post_init__(self) -> None:
         self.status = SolverStatus(self.status)
@@ -42,7 +43,7 @@ class SolverResult:
                 raise ValueError(f"{name} must be finite and nonnegative")
         if self.wall_time_s + 1e-6 < self.build_time_s + self.solve_time_s:
             raise ValueError("wall_time_s must cover build_time_s + solve_time_s")
-        for name in ("num_variables", "num_constraints", "num_clauses", "objective"):
+        for name in ("num_variables", "num_constraints", "num_clauses", "objective", "num_sat_calls"):
             value = getattr(self, name)
             if value is not None and (type(value) is not int or value < 0):
                 raise ValueError(f"{name} must be a nonnegative integer")

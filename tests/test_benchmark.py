@@ -26,6 +26,7 @@ EXAMPLE = ROOT / "data/examples/weighted-edge.json"
     {"status": "TIMEOUT", "build_time_s": -1},
     {"status": "TIMEOUT", "solve_time_s": float("nan")},
     {"status": "TIMEOUT", "num_variables": True},
+    {"status": "TIMEOUT", "num_sat_calls": -1},
     {"status": "TIMEOUT", "build_time_s": 1, "wall_time_s": 0},
     {"status": "ERROR"},
 ])
@@ -187,9 +188,50 @@ def test_cli_all_methods_keep_all_records(tmp_path):
                            "--data", str(EXAMPLE), "--methods", "all", "--output", str(output)],
                           capture_output=True, text=True, encoding="utf-8", timeout=60)
     rows = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
-    assert len(rows) == 8
+    assert len(rows) == len(benchmark.METHODS) == 20
     errors = [row for row in rows if row["status"] == "ERROR"]
     if errors and all(row["error_kind"] in ("ENVIRONMENT", "LICENSE") for row in errors):
         pytest.skip("Optional engine or license unavailable: " + str(errors))
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert all(row["status"] == "OPTIMAL" and row["objective"] == 4 for row in rows)
+
+
+def test_registry_covers_exactly_the_16_sat_combinations():
+    sat = [spec for spec in benchmark.METHODS.values() if spec.encoding]
+    combinations = {(s.encoding, s.module, s.search_strategy) for s in sat}
+    expected = {(enc, f"sat_{reuse}", strategy)
+                for enc in ["pairwise", "sequential", "order", "hybrid"]
+                for reuse in ["repeated", "incremental"]
+                for strategy in ["descending", "binary"]}
+    assert len(sat) == 16 and combinations == expected
+    assert len(benchmark.METHODS) == 20
+    for enc in ["pairwise", "order"]:
+        for reuse in ["repeated", "incremental"]:
+            assert benchmark.METHODS[f"sat-{enc}-{reuse}"].search_strategy == "descending"
+
+
+def test_new_sat_configuration_runs_through_cli_and_summary(tmp_path):
+    pytest.importorskip("pysat")
+    from bcp_bench.summary import load_records, summarize
+
+    output = tmp_path / "sat.jsonl"
+    proc = subprocess.run([sys.executable, str(ROOT / "scripts/run_benchmark.py"),
+                           "--data", str(ROOT / "data/examples/triangle.json"),
+                           "--methods", "sat-hybrid-incremental-binary", "--output", str(output)],
+                          capture_output=True, text=True, encoding="utf-8", timeout=30)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    row, = load_records([output])
+    assert row["status"] == "OPTIMAL" and row["validated"]
+    assert row["sat_configuration"] == {"encoding": "hybrid", "search_strategy": "binary",
+        "incremental": True, "backend": "m22", "symmetry_breaking": False}
+    assert row["num_sat_calls"] >= 1
+    summary, = summarize([row])
+    assert summary["mean_num_sat_calls_nonerror"] == row["num_sat_calls"]
+
+
+def test_cli_lists_all_configurations_without_data_or_output():
+    proc = subprocess.run([sys.executable, str(ROOT / "scripts/run_benchmark.py"), "--list-methods"],
+                          capture_output=True, text=True, encoding="utf-8", timeout=15)
+    assert proc.returncode == 0, proc.stderr
+    assert len(proc.stdout.splitlines()) == 20
+    assert "sat-sequential-incremental-binary" in proc.stdout

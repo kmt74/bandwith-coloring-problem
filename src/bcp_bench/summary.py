@@ -25,7 +25,7 @@ def load_records(paths):
                     for key in ("run_id", "instance_id", "method", "repeat", "wall_time_s"):
                         if key not in row:
                             raise ValueError(f"Missing {key}")
-                    for name in ("wall_time_s", "build_time_s", "solve_time_s", "objective", "best_bound", "peak_rss_bytes"):
+                    for name in ("wall_time_s", "build_time_s", "solve_time_s", "objective", "best_bound", "peak_rss_bytes", "num_sat_calls"):
                         value = row.get(name)
                         if value is not None and (type(value) not in (int, float) or not math.isfinite(value) or value < 0):
                             raise ValueError(f"Invalid numeric field {name}")
@@ -81,6 +81,7 @@ def summarize(records, group_by="method"):
                   "mean_num_variables_nonerror": mean("num_variables", nonerrors),
                   "mean_num_constraints_nonerror": mean("num_constraints", nonerrors),
                   "mean_num_clauses_nonerror": mean("num_clauses", nonerrors),
+                  "mean_num_sat_calls_nonerror": mean("num_sat_calls", nonerrors),
                   "mean_peak_rss_bytes": mean("peak_rss_bytes", rows),
                   "error_kinds": json.dumps(dict(sorted(errors.items())), sort_keys=True)}
         if group_by != "method":

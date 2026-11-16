@@ -26,6 +26,7 @@ def test_errors_and_timeouts_stay_in_denominator(tmp_path):
     assert result["nonerror_runs"] == 3 and result["timeout"] == result["error"] == 1
     assert json.loads(result["error_kinds"]) == {"LICENSE": 1}
     assert result["mean_peak_rss_bytes"] is None
+    assert result["mean_num_sat_calls_nonerror"] is None  # Historical JSONL has no call counter.
     by_class, = summarize(loaded, "class")
     assert by_class["instance_class"] == "GEOMa"
     output = tmp_path / "summary.csv"
