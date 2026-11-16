@@ -5,6 +5,17 @@ Các kết quả trong thư mục này được commit để mọi người có 
 Ma trận hiện tại là 16 SAT + 4 CP/MIP; không dùng bộ 264 lượt cũ làm số liệu
 đầy đủ cho cả 20 cấu hình. Các lượt smoke mới được ghi và mô tả riêng.
 
+## Kiểm tra runtime và license trên máy Tiến
+
+[Báo cáo ngày 16 tháng 11 năm 2026](diagnostics/license-check-20261116-5137fcb5/readiness-summary.json)
+lưu kiểm tra môi trường và 11 lượt benchmark: 8 cấu hình ban đầu trên
+GEOM20b đều OPTIMAL với objective 13; Gurobi, CPLEX MIP và CP Optimizer
+chạy GEOM120b và trả nghiệm hợp lệ. CP Optimizer còn giải được mô hình
+kiểm tra 1.100 biến. Không có lỗi engine hoặc license trong các lượt này.
+Các file gốc nằm cùng thư mục diagnostics. Đây là chẩn đoán trước khi mở
+rộng lên 16 SAT, không dùng làm số liệu so sánh hiệu năng hay bằng chứng
+xác định nhãn Academic/Student của license.
+
 ## Kiểm tra tích hợp cho 20 cấu hình
 
 Các file mới chạy mã commit `12f2383` trên máy Tiến, 1 worker, seed 42,
