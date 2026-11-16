@@ -1,4 +1,4 @@
-"""Descending SAT search with timed, interruptible MiniSat calls."""
+"""Descending or binary optimization with timed, interruptible SAT calls."""
 
 import random
 import time
@@ -6,12 +6,16 @@ from threading import Timer
 
 from ..sat_encodings.order_threshold import encode_order_threshold
 from ..sat_encodings.pairwise_assignment import encode_pairwise
+from ..sat_encodings.sequential_assignment import encode_sequential
+from ..sat_encodings.hybrid_assignment_order import encode_hybrid
 from ..solution_validator import validate_coloring
 from ._common import prepare, trivial_result
 from .result_types import SolverResult
 
 SAT_BACKEND = "m22"
-ENCODERS = {"pairwise": encode_pairwise, "order": encode_order_threshold}
+ENCODERS = {"pairwise": encode_pairwise, "sequential": encode_sequential,
+            "order": encode_order_threshold, "hybrid": encode_hybrid}
+SEARCH_STRATEGIES = ("descending", "binary")
 
 
 def timed_solve(solver, assumptions, seconds):
@@ -28,18 +32,21 @@ def timed_solve(solver, assumptions, seconds):
 
 
 def solve_sat(graph, *, incremental, encoding="pairwise", time_limit_s=60.0,
-              num_workers=1, random_seed=42, upper_bound=None):
+              num_workers=1, random_seed=42, upper_bound=None, search_strategy="descending"):
     start = time.perf_counter()
     from pysat.solvers import Solver
 
     bounds, domain = prepare(graph, time_limit_s, num_workers, random_seed, upper_bound)
     if encoding not in ENCODERS:
-        raise ValueError("encoding must be 'pairwise' or 'order'")
+        raise ValueError(f"encoding must be one of {tuple(ENCODERS)}")
+    if search_strategy not in SEARCH_STRATEGIES:
+        raise ValueError(f"search_strategy must be one of {SEARCH_STRATEGIES}")
     if num_workers != 1:
         raise ValueError("SAT configurations support exactly one worker")
     build_time = time.perf_counter() - start
     trivial = trivial_result(graph, bounds, build_time)
     if trivial:
+        trivial.num_sat_calls = 0
         return trivial
     incumbent = bounds.coloring.copy()
     objective = bounds.upper_bound
@@ -56,12 +63,14 @@ def solve_sat(graph, *, incremental, encoding="pairwise", time_limit_s=60.0,
                             build_time_s=build_time, solve_time_s=solve_time,
                             num_variables=max_variables, num_clauses=max_clauses,
                             num_constraints=max_clauses,
+                            num_sat_calls=attempts,
                             wall_time_s=time.perf_counter() - start,
-                            message=f"MiniSat22; {attempts} decision calls. {message}")
+                            message=f"MiniSat22; {search_strategy}; {attempts} decision calls. {message}")
 
     try:
         while objective > lower:
-            limit = objective - 1
+            limit = (objective - 1 if search_strategy == "descending"
+                     else (lower + objective - 1) // 2)
             remaining = time_limit_s - solve_time
             if remaining <= 0:
                 return result("TIMEOUT", "Search budget exhausted; keeping validated incumbent.")
@@ -86,14 +95,17 @@ def solve_sat(graph, *, incremental, encoding="pairwise", time_limit_s=60.0,
             if answer is None:
                 return result("TIMEOUT", "Interrupted without a proof; keeping validated incumbent.")
             if answer is False:
+                # Only a completed UNSAT call can raise the certified lower bound.
+                # Binary search may now increase the next trial limit. Assumptions
+                # must remain temporary, so a previous UNSAT cannot poison it.
                 lower = limit + 1
-                return result("OPTIMAL", f"UNSAT at color limit {limit} proves optimality.")
+                continue
             candidate = enc.decode(solver.get_model() or [])
             candidate_objective = validate_coloring(graph, candidate)
-            if candidate_objective > limit:
-                raise ValueError("SAT model violates the requested color limit")
+            if not lower <= candidate_objective <= limit:
+                raise ValueError("SAT model violates the requested limit or certified lower bound")
             incumbent, objective = candidate, candidate_objective
-        return result("OPTIMAL", "Validated incumbent reaches the mathematical lower bound.")
+        return result("OPTIMAL", "Validated incumbent meets the certified lower bound.")
     finally:
         if solver is not None:
             solver.delete()

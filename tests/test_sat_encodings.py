@@ -4,9 +4,7 @@
 có tô được hay không, rồi so với kết quả SAT/UNSAT của CNF ở từng mức ``k``.
 Mỗi nghiệm SAT còn được giải mã và kiểm tra lại từng cạnh.
 
-Encoding order/threshold sẽ tự động được test khi ``order_threshold.py`` có
-hàm ``encode_order_threshold(graph, num_colors)`` cùng giao diện với
-``encode_pairwise`` (``clauses``, ``decode``, ``limit_assumptions``).
+All four encoders must implement clauses, decode and limit_assumptions.
 """
 
 from __future__ import annotations
@@ -25,6 +23,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 pysat_solvers = pytest.importorskip("pysat.solvers")
 
 from bcp_bench.sat_encodings.pairwise_assignment import encode_pairwise, normalize_edges
+from bcp_bench.sat_encodings.order_threshold import encode_order_threshold
+from bcp_bench.sat_encodings.sequential_assignment import encode_sequential
+from bcp_bench.sat_encodings.hybrid_assignment_order import encode_hybrid
 
 SAT_SOLVER = "cadical195"
 
@@ -35,13 +36,8 @@ class Graph:
     edges: List[Tuple[int, int, int]] = field(default_factory=list)
 
 
-ENCODERS = {"pairwise": encode_pairwise}
-try:
-    from bcp_bench.sat_encodings.order_threshold import encode_order_threshold
-
-    ENCODERS["order"] = encode_order_threshold
-except ImportError:
-    pass
+ENCODERS = {"pairwise": encode_pairwise, "sequential": encode_sequential,
+            "order": encode_order_threshold, "hybrid": encode_hybrid}
 
 
 # ---------------------------------------------------------------- helpers
@@ -147,8 +143,9 @@ def test_limit_assumptions_match_brute_force(encoder_name):
         top = min(1 + sum(w for *_, w in graph.edges), 9)
         enc = encode(graph, top)
         with pysat_solvers.Solver(name=SAT_SOLVER, bootstrap_with=enc.clauses) as solver:
-            # Đi xuống như tìm kiếm thật để solver tái sử dụng learned clauses.
-            for limit in range(top, 0, -1):
+            # Relax after UNSAT too, as binary search does. Assumptions must
+            # never become permanent constraints on subsequent SAT calls.
+            for limit in [*range(top, 0, -1), *range(1, top + 1)]:
                 expected = brute_force_feasible(graph, limit)
                 ok = solver.solve(assumptions=enc.limit_assumptions(limit))
                 assert ok == expected, (graph, limit)
@@ -312,3 +309,71 @@ def test_order_rejects_bad_input():
         encode_order_threshold(Graph(2, [(1, 1, 1)]), 3)
     with pytest.raises(ValueError):
         encode_order_threshold(Graph(2, [(0, 1, 1)]), 0)
+
+
+@pytest.mark.parametrize("name", sorted(ENCODERS))
+def test_every_coloring_has_exactly_the_expected_projection(name):
+    """Test all assignments, not just existence of one feasible coloring."""
+    graph = Graph(3, [(0, 1, 2), (1, 2, 3), (0, 2, 1)])
+    for k in range(1, 6):
+        enc = ENCODERS[name](graph, k)
+        with pysat_solvers.Solver(name=SAT_SOLVER, bootstrap_with=enc.clauses) as solver:
+            for colors in itertools.product(range(1, k + 1), repeat=3):
+                fixed = []
+                for v, color in enumerate(colors):
+                    if name == "order":
+                        if color < k:
+                            fixed.append(enc.var(v, color))
+                        if color > 1:
+                            fixed.append(-enc.var(v, color - 1))
+                    else:
+                        fixed.append(enc.var(v, color))
+                expected = all(abs(colors[u] - colors[v]) >= w for u, v, w in graph.edges)
+                assert solver.solve(assumptions=fixed) == expected, (name, k, colors)
+                if expected:
+                    assert enc.decode(solver.get_model()) == dict(enumerate(colors))
+
+
+def test_sequential_amo_is_linear_and_keeps_baseline_edge_clauses():
+    graph = Graph(3, [(0, 1, 2), (1, 2, 1)])
+    k = 20
+    enc = encode_sequential(graph, k)
+    baseline = encode_pairwise(graph, k)
+    assert enc.num_auxiliary_variables == 3 * (k - 1)
+    assert enc.num_variables == 3 * k + 3 * (k - 1)
+    assert enc.num_amo_clauses == 3 * (3 * k - 4) < baseline.num_amo_clauses
+    assert enc.clauses[-enc.num_edge_clauses:] == baseline.clauses[-baseline.num_edge_clauses:]
+    assert enc.stats()["encoding"] == "sequential"
+
+
+@pytest.mark.parametrize("k", [1, 2, 5])
+def test_hybrid_channels_thresholds_and_assignments(k):
+    enc = encode_hybrid(Graph(2), k)
+    assert enc.num_variables == 2 * k + 2 * (k - 1)
+    assert enc.num_edge_clauses == enc.num_amo_clauses == 0
+    with pysat_solvers.Solver(name=SAT_SOLVER, bootstrap_with=enc.clauses) as solver:
+        for color in range(1, k + 1):
+            assert solver.solve(assumptions=[enc.var(0, color)])
+            positive = set(lit for lit in solver.get_model() if lit > 0)
+            for threshold in range(1, k):
+                assert (enc.threshold_var(0, threshold) in positive) == (color <= threshold)
+    assert enc.stats()["encoding"] == "hybrid"
+
+
+@pytest.mark.parametrize("encode", [encode_sequential, encode_hybrid])
+def test_new_encoders_boundaries_and_auxiliary_ids(encode):
+    for k in [1, 2, 7]:
+        enc = encode(Graph(3), k)
+        ids = {abs(lit) for clause in enc.clauses for lit in clause}
+        assert ids == set(range(1, enc.num_variables + 1))
+        assert enc.limit_assumptions(k) == []
+        with pytest.raises(ValueError):
+            enc.limit_assumptions(0)
+        with pytest.raises(ValueError):
+            enc.limit_assumptions(k + 1)
+    empty = encode(Graph(0), 0)
+    assert empty.clauses == [] and empty.num_variables == 0 and empty.decode([]) == {}
+    with pytest.raises(ValueError):
+        encode(Graph(1), 0)
+    with pytest.raises(ValueError):
+        encode(Graph(2, [(0, 0, 1)]), 3)

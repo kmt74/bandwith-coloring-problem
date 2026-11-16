@@ -22,6 +22,8 @@ Thành viên: **Tiến**, **Nghĩa**, **Thắng**. Mọi lượt chạy benchmar
 | --- | --- |
 | `src/bcp_bench/sat_encodings/pairwise_assignment.py` | Biến `x[v,i]`, pairwise AMO, clause cấm cặp màu |
 | `src/bcp_bench/sat_encodings/order_threshold.py` | Biến `y[v,i]`, đơn điệu, ràng buộc khoảng cách theo paper, xử lý biên |
+| `src/bcp_bench/sat_encodings/sequential_assignment.py` | Assignment với AMO tuần tự Sinz, giữ nguyên clause cạnh baseline |
+| `src/bcp_bench/sat_encodings/hybrid_assignment_order.py` | Kết hợp x và y qua channeling, clause khoảng cách tối đa ba literal |
 | `src/bcp_bench/solvers/sat_repeated.py` | Dựng lại CNF và solver cho từng mức màu |
 | `src/bcp_bench/solvers/sat_incremental.py` | Một solver, đổi mức màu bằng assumptions |
 | `tests/test_sat_encodings.py`, `tests/test_sat_search.py` | So CNF với vét cạn, repeated và incremental cho cùng optimum |
@@ -47,9 +49,10 @@ Thành viên: **Tiến**, **Nghĩa**, **Thắng**. Mọi lượt chạy benchmar
 
 ## Checklist chạy benchmark (máy Tiến)
 
-Tình trạng triển khai trên `kmt`: các phần code nền tảng, bốn cấu hình SAT,
-bốn cấu hình CP/MIP, test và tổng hợp CSV đã hoàn thiện. Kiểm tra tích hợp
-đủ 33 instance x 8 cấu hình, một lần lặp và 1 giây tìm kiếm/lượt đã hoàn tất:
+Tình trạng triển khai trên `kmt`: nền tảng, 16 cấu hình SAT (4 encoding ×
+repeated/incremental × descending/binary), 4 cấu hình CP/MIP, test và tổng
+hợp CSV. Ma trận trong `report/sat_expansion_plan.md`. Kiểm tra lịch sử
+33 instance x 8 cấu hình, một lần lặp và 1 giây tìm kiếm/lượt đã hoàn tất:
 264 kết quả có nghiệm hợp lệ, không có lỗi. Quy trình và bảng đếm trạng thái
 nằm trong `report/experiment_protocol.md`. Checklist dưới đây vẫn áp dụng
 cho lượt thực nghiệm chính thức dài hơn và báo cáo theo mẫu môn học.

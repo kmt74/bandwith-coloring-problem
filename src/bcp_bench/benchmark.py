@@ -25,20 +25,25 @@ class SolverSpec:
     module: str
     function: str
     encoding: str | None = None
+    search_strategy: str | None = None
 
 
 # Adapters implement the listed function and the same keyword arguments
-# as CP-SAT (plus encoding="pairwise"/"order" for SAT).
-METHODS = {
-    "sat-pairwise-repeated": SolverSpec("sat_repeated", "solve_bcp_sat_repeated", "pairwise"),
-    "sat-pairwise-incremental": SolverSpec("sat_incremental", "solve_bcp_sat_incremental", "pairwise"),
-    "sat-order-repeated": SolverSpec("sat_repeated", "solve_bcp_sat_repeated", "order"),
-    "sat-order-incremental": SolverSpec("sat_incremental", "solve_bcp_sat_incremental", "order"),
+# as CP-SAT (plus encoding and search_strategy for SAT). The four original
+# method IDs retain their descending-search meaning; binary methods add a suffix.
+METHODS = {}
+for _encoding in ("pairwise", "sequential", "order", "hybrid"):
+    for _reuse in ("repeated", "incremental"):
+        for _strategy in ("descending", "binary"):
+            _name = f"sat-{_encoding}-{_reuse}" + ("-binary" if _strategy == "binary" else "")
+            METHODS[_name] = SolverSpec(f"sat_{_reuse}", f"solve_bcp_sat_{_reuse}",
+                                       _encoding, _strategy)
+METHODS.update({
     "cplex-cp": SolverSpec("cplex_cp", "solve_bcp_cplex_cp"),
     "cplex-mip": SolverSpec("cplex_mip", "solve_bcp_cplex_mip"),
     "gurobi-mip": SolverSpec("gurobi_mip", "solve_bcp_gurobi"),
     "cp-sat": SolverSpec("ortools_cp_sat", "solve_bcp_ortools"),
-}
+})
 
 
 def discover_instances(data: str | Path) -> list[Path]:
@@ -63,6 +68,7 @@ def _invoke(method: str, graph: WeightedGraph, **kwargs) -> SolverResult:
         raise NotImplementedError(f"{method}: {spec.module}.{spec.function} is not implemented")
     if spec.encoding:
         kwargs["encoding"] = spec.encoding
+        kwargs["search_strategy"] = spec.search_strategy
     return solver(graph, **kwargs)
 
 
@@ -152,6 +158,14 @@ def run_benchmark(
                     # Preserve additional provenance without copying the entire graph per run.
                     record["instance_metadata"] = {
                         k: v for k, v in provenance.items() if k not in {"id", "vertices", "edges"}}
+                    spec = METHODS[method]
+                    if spec.encoding:
+                        from .solvers._sat_search import SAT_BACKEND
+
+                        record["sat_configuration"] = {
+                            "encoding": spec.encoding, "search_strategy": spec.search_strategy,
+                            "incremental": spec.module == "sat_incremental", "backend": SAT_BACKEND,
+                            "symmetry_breaking": False}
                     stream.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
                     stream.flush()
                     if on_result:

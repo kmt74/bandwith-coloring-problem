@@ -1,7 +1,9 @@
 # Kết quả cho thống kê
 
 Các kết quả trong thư mục này được commit để mọi người có thể lấy từ nhánh
-`main`. **Dùng bộ `all-configs-geoms-verified` để thống kê đủ 8 cấu hình.**
+`main`. **Bộ `all-configs-geoms-verified` chỉ bao phủ 8 cấu hình ban đầu.**
+Ma trận hiện tại là 16 SAT + 4 CP/MIP; không dùng bộ 264 lượt cũ làm số liệu
+đầy đủ cho cả 20 cấu hình. Các lượt smoke mới được ghi và mô tả riêng.
 
 ## Bộ đầy đủ đã xác minh
 

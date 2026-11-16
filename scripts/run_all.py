@@ -1,4 +1,4 @@
-"""One command: prepare engines, benchmark all eight methods, then write CSVs."""
+"""Prepare engines, benchmark all 20 methods (16 SAT + 4 CP/MIP), write CSVs."""
 
 import argparse
 import math
