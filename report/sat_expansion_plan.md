@@ -11,10 +11,25 @@ phản chiếu và mở rộng dataset được dành cho công việc tiếp th
   tìm kiếm cộng dồn; giữ nguyên repeated/incremental và tên baseline cũ.
 - [x] Đăng ký đủ 20 method trong CLI; ghi rõ cấu hình SAT và số lần gọi solver
   trong JSONL, tổng hợp CSV và cập nhật hướng dẫn.
-- [ ] Kiểm tra encoding với vét cạn, binary search sau UNSAT và timeout,
+- [x] Kiểm tra encoding với vét cạn, binary search sau UNSAT và timeout,
   assumptions tăng/giảm, rồi chạy toàn bộ test và kiểm tra tích hợp.
 
 Xuất bản sau kiểm tra: đối chiếu kết quả, commit và push lên `origin/kmt`.
+
+## Kết quả kiểm tra triển khai
+
+- Toàn bộ 233 test đạt; không có test bị skip trên máy thực nghiệm.
+- 6 ví dụ × 20 cấu hình = 120 OPTIMAL, ngân sách 2 giây/lượt.
+- GEOM20b × 20 cấu hình = 20 OPTIMAL, cùng objective 13, ngân sách 2 giây/lượt.
+- GEOM120b × 20 cấu hình = 17 TIMEOUT và 3 FEASIBLE, ngân sách 0,1 giây/lượt;
+  cả 20 đều có nghiệm hợp lệ. Mục đích là kiểm tra mô hình lớn và timeout.
+- Đã đối chiếu checksum, đủ ma trận, mọi nghiệm, cận giữa các solver và cả
+  sáu CSV với JSONL gốc. Xác nhận tại `results/summary/sat16-smoke-validation.json`.
+
+Các lượt mới chạy mã triển khai commit `12f2383`; metadata gốc giữ
+`git_dirty=true` vì có file kết quả và tài liệu local chưa commit tại thời
+điểm chạy. Chưa chạy thực nghiệm dài đủ 33 instance × 20 cấu hình; không
+dùng các lượt smoke để kết luận cải tiến nào nhanh hơn.
 
 ## Ma trận cấu hình
 

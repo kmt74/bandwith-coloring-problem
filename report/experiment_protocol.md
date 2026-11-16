@@ -58,6 +58,25 @@ time. JSONL ghi `sat_configuration`, `num_sat_calls`; CSV thêm trung bình
 số lần gọi SAT. Các kết quả 264 lượt bên dưới chỉ thuộc 8 cấu hình ban đầu,
 không được gọi là bộ đầy đủ cho ma trận 20 cấu hình mới.
 
+## Kiểm tra tích hợp ma trận 20 cấu hình
+
+Mã triển khai `12f2383` vượt qua 233 test. Lệnh `run_all.py --skip-setup`
+đã chạy đủ 20 cấu hình theo tuần tự, seed 42 và 1 worker trên:
+
+| Dữ liệu | Ngân sách tìm kiếm mỗi lượt | Kết quả |
+| --- | --- | --- |
+| 6 ví dụ | 2 giây | 120 OPTIMAL, đúng optimum tham chiếu |
+| GEOM20b | 2 giây | 20 OPTIMAL, objective 13 |
+| GEOM120b | 0,1 giây | 17 TIMEOUT, 3 FEASIBLE, mọi lượt có nghiệm |
+
+Không có ERROR. Đã kiểm tra lại nghiệm, checksum, đủ 20 method/instance,
+cận giữa các solver và sáu CSV được tạo. Kết quả mới nằm ở
+`results/raw/sat16-*-smoke.jsonl`, xác nhận tại
+`results/summary/sat16-smoke-validation.json`. Metadata gốc giữ nguyên
+`git_dirty=true` do artifact local chưa commit khi chạy. Lượt GEOM120b có
+ngân sách rất ngắn để kiểm tra mô hình lớn và timeout; không dùng để xếp
+hạng. Thực nghiệm dài đủ 33 GEOM × 20 cấu hình vẫn cần chạy riêng.
+
 ## Kiểm tra CP-SAT trước khi hoàn thiện đủ 8 cấu hình
 
 Đã chạy CP-SAT với đủ 33 instance, 1 lần lặp, seed 42, 1 worker và ngân sách

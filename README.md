@@ -16,6 +16,9 @@ Phân công chi tiết nằm trong [TEAM.md](TEAM.md).
   Test đối chiếu vét cạn, assumptions tăng/giảm, tái sử dụng solver và timeout.
 - Đủ 4 cấu hình CP/MIP: CP Optimizer, CPLEX MIP, Gurobi MIP và CP-SAT.
   Hai engine MIP dùng chung đặc tả toán học, miền màu và cách dựng ràng buộc.
+- Ma trận mới đã qua 233 test và 160 lượt smoke: 120 lượt trên 6 ví dụ,
+  20 lượt GEOM20b cùng optimum 13, 20 lượt GEOM120b đều có nghiệm hợp lệ;
+  0 ERROR. Chưa có thực nghiệm dài đủ 33 instance × 20 cấu hình.
 - Có công cụ tổng hợp JSONL thành CSV theo method, instance hoặc họ instance.
 - Có 6 ví dụ nhỏ và 33 instance GEOM, kèm manifest và công cụ đối chiếu nguồn.
 - Bộ 8 cấu hình ban đầu đã chạy đúng trên bộ ví dụ và GEOM20b. Runtime của máy hiện
