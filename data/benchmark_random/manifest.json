@@ -24,18 +24,6 @@
     "seed": 43
   },
   {
-    "id": "ER_n100_p0.1_w30_s44",
-    "filename": "ER_n100_p0.1_w30_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 100,
-    "edges": 517,
-    "density": 0.1044,
-    "n": 100,
-    "p": 0.1,
-    "weight_max": 30,
-    "seed": 44
-  },
-  {
     "id": "ER_n100_p0.1_w9_s42",
     "filename": "ER_n100_p0.1_w9_s42.json",
     "family": "synthetic_erdos_renyi",
@@ -60,18 +48,6 @@
     "seed": 43
   },
   {
-    "id": "ER_n100_p0.1_w9_s44",
-    "filename": "ER_n100_p0.1_w9_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 100,
-    "edges": 523,
-    "density": 0.1057,
-    "n": 100,
-    "p": 0.1,
-    "weight_max": 9,
-    "seed": 44
-  },
-  {
     "id": "ER_n100_p0.3_w30_s42",
     "filename": "ER_n100_p0.3_w30_s42.json",
     "family": "synthetic_erdos_renyi",
@@ -82,30 +58,6 @@
     "p": 0.3,
     "weight_max": 30,
     "seed": 42
-  },
-  {
-    "id": "ER_n100_p0.3_w30_s43",
-    "filename": "ER_n100_p0.3_w30_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 100,
-    "edges": 1418,
-    "density": 0.2865,
-    "n": 100,
-    "p": 0.3,
-    "weight_max": 30,
-    "seed": 43
-  },
-  {
-    "id": "ER_n100_p0.3_w30_s44",
-    "filename": "ER_n100_p0.3_w30_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 100,
-    "edges": 1504,
-    "density": 0.3038,
-    "n": 100,
-    "p": 0.3,
-    "weight_max": 30,
-    "seed": 44
   },
   {
     "id": "ER_n100_p0.3_w9_s42",
@@ -120,30 +72,6 @@
     "seed": 42
   },
   {
-    "id": "ER_n100_p0.3_w9_s43",
-    "filename": "ER_n100_p0.3_w9_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 100,
-    "edges": 1439,
-    "density": 0.2907,
-    "n": 100,
-    "p": 0.3,
-    "weight_max": 9,
-    "seed": 43
-  },
-  {
-    "id": "ER_n100_p0.3_w9_s44",
-    "filename": "ER_n100_p0.3_w9_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 100,
-    "edges": 1508,
-    "density": 0.3046,
-    "n": 100,
-    "p": 0.3,
-    "weight_max": 9,
-    "seed": 44
-  },
-  {
     "id": "ER_n100_p0.5_w30_s42",
     "filename": "ER_n100_p0.5_w30_s42.json",
     "family": "synthetic_erdos_renyi",
@@ -154,30 +82,6 @@
     "p": 0.5,
     "weight_max": 30,
     "seed": 42
-  },
-  {
-    "id": "ER_n100_p0.5_w30_s43",
-    "filename": "ER_n100_p0.5_w30_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 100,
-    "edges": 2421,
-    "density": 0.4891,
-    "n": 100,
-    "p": 0.5,
-    "weight_max": 30,
-    "seed": 43
-  },
-  {
-    "id": "ER_n100_p0.5_w30_s44",
-    "filename": "ER_n100_p0.5_w30_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 100,
-    "edges": 2456,
-    "density": 0.4962,
-    "n": 100,
-    "p": 0.5,
-    "weight_max": 30,
-    "seed": 44
   },
   {
     "id": "ER_n100_p0.5_w9_s42",
@@ -192,30 +96,6 @@
     "seed": 42
   },
   {
-    "id": "ER_n100_p0.5_w9_s43",
-    "filename": "ER_n100_p0.5_w9_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 100,
-    "edges": 2423,
-    "density": 0.4895,
-    "n": 100,
-    "p": 0.5,
-    "weight_max": 9,
-    "seed": 43
-  },
-  {
-    "id": "ER_n100_p0.5_w9_s44",
-    "filename": "ER_n100_p0.5_w9_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 100,
-    "edges": 2423,
-    "density": 0.4895,
-    "n": 100,
-    "p": 0.5,
-    "weight_max": 9,
-    "seed": 44
-  },
-  {
     "id": "ER_n200_p0.1_w30_s42",
     "filename": "ER_n200_p0.1_w30_s42.json",
     "family": "synthetic_erdos_renyi",
@@ -226,30 +106,6 @@
     "p": 0.1,
     "weight_max": 30,
     "seed": 42
-  },
-  {
-    "id": "ER_n200_p0.1_w30_s43",
-    "filename": "ER_n200_p0.1_w30_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 2000,
-    "density": 0.1005,
-    "n": 200,
-    "p": 0.1,
-    "weight_max": 30,
-    "seed": 43
-  },
-  {
-    "id": "ER_n200_p0.1_w30_s44",
-    "filename": "ER_n200_p0.1_w30_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 2020,
-    "density": 0.1015,
-    "n": 200,
-    "p": 0.1,
-    "weight_max": 30,
-    "seed": 44
   },
   {
     "id": "ER_n200_p0.1_w9_s42",
@@ -264,30 +120,6 @@
     "seed": 42
   },
   {
-    "id": "ER_n200_p0.1_w9_s43",
-    "filename": "ER_n200_p0.1_w9_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 2003,
-    "density": 0.1007,
-    "n": 200,
-    "p": 0.1,
-    "weight_max": 9,
-    "seed": 43
-  },
-  {
-    "id": "ER_n200_p0.1_w9_s44",
-    "filename": "ER_n200_p0.1_w9_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 2008,
-    "density": 0.1009,
-    "n": 200,
-    "p": 0.1,
-    "weight_max": 9,
-    "seed": 44
-  },
-  {
     "id": "ER_n200_p0.3_w30_s42",
     "filename": "ER_n200_p0.3_w30_s42.json",
     "family": "synthetic_erdos_renyi",
@@ -298,30 +130,6 @@
     "p": 0.3,
     "weight_max": 30,
     "seed": 42
-  },
-  {
-    "id": "ER_n200_p0.3_w30_s43",
-    "filename": "ER_n200_p0.3_w30_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 5889,
-    "density": 0.2959,
-    "n": 200,
-    "p": 0.3,
-    "weight_max": 30,
-    "seed": 43
-  },
-  {
-    "id": "ER_n200_p0.3_w30_s44",
-    "filename": "ER_n200_p0.3_w30_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 5893,
-    "density": 0.2961,
-    "n": 200,
-    "p": 0.3,
-    "weight_max": 30,
-    "seed": 44
   },
   {
     "id": "ER_n200_p0.3_w9_s42",
@@ -336,138 +144,6 @@
     "seed": 42
   },
   {
-    "id": "ER_n200_p0.3_w9_s43",
-    "filename": "ER_n200_p0.3_w9_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 5957,
-    "density": 0.2993,
-    "n": 200,
-    "p": 0.3,
-    "weight_max": 9,
-    "seed": 43
-  },
-  {
-    "id": "ER_n200_p0.3_w9_s44",
-    "filename": "ER_n200_p0.3_w9_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 5912,
-    "density": 0.2971,
-    "n": 200,
-    "p": 0.3,
-    "weight_max": 9,
-    "seed": 44
-  },
-  {
-    "id": "ER_n200_p0.5_w30_s42",
-    "filename": "ER_n200_p0.5_w30_s42.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 9982,
-    "density": 0.5016,
-    "n": 200,
-    "p": 0.5,
-    "weight_max": 30,
-    "seed": 42
-  },
-  {
-    "id": "ER_n200_p0.5_w30_s43",
-    "filename": "ER_n200_p0.5_w30_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 9885,
-    "density": 0.4967,
-    "n": 200,
-    "p": 0.5,
-    "weight_max": 30,
-    "seed": 43
-  },
-  {
-    "id": "ER_n200_p0.5_w30_s44",
-    "filename": "ER_n200_p0.5_w30_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 9936,
-    "density": 0.4993,
-    "n": 200,
-    "p": 0.5,
-    "weight_max": 30,
-    "seed": 44
-  },
-  {
-    "id": "ER_n200_p0.5_w9_s42",
-    "filename": "ER_n200_p0.5_w9_s42.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 10070,
-    "density": 0.506,
-    "n": 200,
-    "p": 0.5,
-    "weight_max": 9,
-    "seed": 42
-  },
-  {
-    "id": "ER_n200_p0.5_w9_s43",
-    "filename": "ER_n200_p0.5_w9_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 9887,
-    "density": 0.4968,
-    "n": 200,
-    "p": 0.5,
-    "weight_max": 9,
-    "seed": 43
-  },
-  {
-    "id": "ER_n200_p0.5_w9_s44",
-    "filename": "ER_n200_p0.5_w9_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 200,
-    "edges": 9903,
-    "density": 0.4976,
-    "n": 200,
-    "p": 0.5,
-    "weight_max": 9,
-    "seed": 44
-  },
-  {
-    "id": "ER_n400_p0.1_w30_s42",
-    "filename": "ER_n400_p0.1_w30_s42.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 8005,
-    "density": 0.1003,
-    "n": 400,
-    "p": 0.1,
-    "weight_max": 30,
-    "seed": 42
-  },
-  {
-    "id": "ER_n400_p0.1_w30_s43",
-    "filename": "ER_n400_p0.1_w30_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 7917,
-    "density": 0.0992,
-    "n": 400,
-    "p": 0.1,
-    "weight_max": 30,
-    "seed": 43
-  },
-  {
-    "id": "ER_n400_p0.1_w30_s44",
-    "filename": "ER_n400_p0.1_w30_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 7900,
-    "density": 0.099,
-    "n": 400,
-    "p": 0.1,
-    "weight_max": 30,
-    "seed": 44
-  },
-  {
     "id": "ER_n400_p0.1_w9_s42",
     "filename": "ER_n400_p0.1_w9_s42.json",
     "family": "synthetic_erdos_renyi",
@@ -480,102 +156,6 @@
     "seed": 42
   },
   {
-    "id": "ER_n400_p0.1_w9_s43",
-    "filename": "ER_n400_p0.1_w9_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 7896,
-    "density": 0.0989,
-    "n": 400,
-    "p": 0.1,
-    "weight_max": 9,
-    "seed": 43
-  },
-  {
-    "id": "ER_n400_p0.1_w9_s44",
-    "filename": "ER_n400_p0.1_w9_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 7869,
-    "density": 0.0986,
-    "n": 400,
-    "p": 0.1,
-    "weight_max": 9,
-    "seed": 44
-  },
-  {
-    "id": "ER_n400_p0.3_w30_s42",
-    "filename": "ER_n400_p0.3_w30_s42.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 23778,
-    "density": 0.298,
-    "n": 400,
-    "p": 0.3,
-    "weight_max": 30,
-    "seed": 42
-  },
-  {
-    "id": "ER_n400_p0.3_w30_s43",
-    "filename": "ER_n400_p0.3_w30_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 23897,
-    "density": 0.2995,
-    "n": 400,
-    "p": 0.3,
-    "weight_max": 30,
-    "seed": 43
-  },
-  {
-    "id": "ER_n400_p0.3_w30_s44",
-    "filename": "ER_n400_p0.3_w30_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 23976,
-    "density": 0.3005,
-    "n": 400,
-    "p": 0.3,
-    "weight_max": 30,
-    "seed": 44
-  },
-  {
-    "id": "ER_n400_p0.3_w9_s42",
-    "filename": "ER_n400_p0.3_w9_s42.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 23907,
-    "density": 0.2996,
-    "n": 400,
-    "p": 0.3,
-    "weight_max": 9,
-    "seed": 42
-  },
-  {
-    "id": "ER_n400_p0.3_w9_s43",
-    "filename": "ER_n400_p0.3_w9_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 24054,
-    "density": 0.3014,
-    "n": 400,
-    "p": 0.3,
-    "weight_max": 9,
-    "seed": 43
-  },
-  {
-    "id": "ER_n400_p0.3_w9_s44",
-    "filename": "ER_n400_p0.3_w9_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 23948,
-    "density": 0.3001,
-    "n": 400,
-    "p": 0.3,
-    "weight_max": 9,
-    "seed": 44
-  },
-  {
     "id": "ER_n400_p0.5_w30_s42",
     "filename": "ER_n400_p0.5_w30_s42.json",
     "family": "synthetic_erdos_renyi",
@@ -586,65 +166,5 @@
     "p": 0.5,
     "weight_max": 30,
     "seed": 42
-  },
-  {
-    "id": "ER_n400_p0.5_w30_s43",
-    "filename": "ER_n400_p0.5_w30_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 39898,
-    "density": 0.5,
-    "n": 400,
-    "p": 0.5,
-    "weight_max": 30,
-    "seed": 43
-  },
-  {
-    "id": "ER_n400_p0.5_w30_s44",
-    "filename": "ER_n400_p0.5_w30_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 40113,
-    "density": 0.5027,
-    "n": 400,
-    "p": 0.5,
-    "weight_max": 30,
-    "seed": 44
-  },
-  {
-    "id": "ER_n400_p0.5_w9_s42",
-    "filename": "ER_n400_p0.5_w9_s42.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 40129,
-    "density": 0.5029,
-    "n": 400,
-    "p": 0.5,
-    "weight_max": 9,
-    "seed": 42
-  },
-  {
-    "id": "ER_n400_p0.5_w9_s43",
-    "filename": "ER_n400_p0.5_w9_s43.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 39975,
-    "density": 0.5009,
-    "n": 400,
-    "p": 0.5,
-    "weight_max": 9,
-    "seed": 43
-  },
-  {
-    "id": "ER_n400_p0.5_w9_s44",
-    "filename": "ER_n400_p0.5_w9_s44.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 39887,
-    "density": 0.4998,
-    "n": 400,
-    "p": 0.5,
-    "weight_max": 9,
-    "seed": 44
   }
 ]
