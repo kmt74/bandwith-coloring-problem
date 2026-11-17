@@ -11,10 +11,10 @@ The historical 264-run dataset covers the original eight configurations only.
 The Vietnamese [dataset assessment and expansion summary](tom_tat_de_xuat_dataset_BCP.docx)
 describes the existing GEOM dataset, suggested sources and the proposed import
 and generation workflow. The later [dataset expansion report](mo_rong_dataset_BCP.docx)
-describes the expansion work. The current curated dataset contains **52 graphs**
-(33 GEOM + 5 MS-CAP + 14 random), reduced from the earlier 107-graph collection;
+describes the expansion work. The current curated dataset contains **51 graphs**
+(33 GEOM + 5 MS-CAP + 13 random), reduced from the earlier 107-graph collection;
 see [the dataset index](../data/README.md). This does not imply a completed
-long-run experiment on all 52 graphs.
+long-run experiment on all 51 graphs.
 
 The implemented SAT, CP and shared assignment MIP models are explained in
 [model_details.md](model_details.md). Raw JSONL and generated CSVs are tracked

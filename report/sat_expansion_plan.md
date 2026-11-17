@@ -3,7 +3,7 @@
 Phạm vi đã chốt: 4 encoding × 2 cách sử dụng solver × 2 cách tìm mức màu
 = 16 SAT, cộng 4 engine CP/MIP thành 20 cấu hình. Backend chung là MiniSat22;
 phản chiếu được dành cho công việc tiếp theo. Dataset hiện đã mở rộng và tinh
-gọn về 52 đồ thị; xem [data/README.md](../data/README.md).
+gọn về 51 đồ thị; xem [data/README.md](../data/README.md).
 
 ## Các bước
 
@@ -29,7 +29,7 @@ Xuất bản sau kiểm tra: đối chiếu kết quả, commit và push lên `o
 
 Các lượt mới chạy mã triển khai commit `12f2383`; metadata gốc giữ
 `git_dirty=true` vì có file kết quả và tài liệu local chưa commit tại thời
-điểm chạy. Chưa chạy thực nghiệm dài đủ 52 instance hiện tại × 20 cấu hình; không
+điểm chạy. Chưa chạy thực nghiệm dài đủ 51 instance hiện tại × 20 cấu hình; không
 dùng các lượt smoke để kết luận cải tiến nào nhanh hơn.
 
 ## Ma trận cấu hình
