@@ -9,14 +9,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-import psutil
-
 from .solvers._common import cp_optimizer_executable
 
 PACKAGES = ("bcp-bench", "python-sat", "ortools", "docplex", "cplex", "gurobipy", "psutil")
 
 
 def environment_metadata() -> dict:
+    import psutil
+
     versions = {}
     for name in PACKAGES:
         try:

@@ -5,6 +5,11 @@ Các kết quả trong thư mục này được commit để mọi người có 
 Ma trận hiện tại là 16 SAT + 4 CP/MIP; không dùng bộ 264 lượt cũ làm số liệu
 đầy đủ cho cả 20 cấu hình. Các lượt smoke mới được ghi và mô tả riêng.
 
+Runner hiện mặc định chọn [52 đồ thị benchmark](../data/README.md) qua
+`--data all` (33 GEOM + 5 MS-CAP + 14 random), ghi một JSONL chung và hai CSV.
+Các artifact lịch sử bên dưới không tự mở rộng thành kết quả cho bộ dữ liệu mới.
+Chạy `scripts/run_all.py --dry-run` để kiểm tra phạm vi trước thực nghiệm.
+
 ## Kiểm tra runtime và license trên máy Tiến
 
 [Báo cáo ngày 16 tháng 11 năm 2026](diagnostics/license-check-20261116-5137fcb5/readiness-summary.json)

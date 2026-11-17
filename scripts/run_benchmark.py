@@ -11,12 +11,13 @@ if hasattr(sys.stderr, "reconfigure"):
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from bcp_bench.benchmark import METHODS, run_benchmark
+from bcp_bench.benchmark import METHODS, discover_instances, run_benchmark, validate_settings
+from bcp_bench.weighted_graph import load_graph
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path)
+    parser.add_argument("--data", default="all", help="all (default), a JSON file, or a recursive directory")
     parser.add_argument("--methods", nargs="+", choices=["all", *METHODS], default=["all"])
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--time-limit", type=float, default=60.0, help="Search budget per solve, seconds")
@@ -24,6 +25,7 @@ def main(argv=None) -> int:
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--append", action="store_true", help="Append with a new run_id")
+    parser.add_argument("--dry-run", action="store_true", help="Validate inputs and print the plan without solving or writing results")
     parser.add_argument("--list-methods", action="store_true", help="List the 16 SAT and 4 CP/MIP configurations")
     args = parser.parse_args(argv)
     if args.list_methods:
@@ -32,14 +34,30 @@ def main(argv=None) -> int:
                        f"reuse={spec.module.removeprefix('sat_')}" if spec.encoding else "CP/MIP")
             print(f"{method}: {details}")
         return 0
-    if args.data is None or args.output is None:
-        parser.error("--data and --output are required when running a benchmark")
+    if args.output is None and not args.dry_run:
+        parser.error("--output is required when running a benchmark")
     if "all" in args.methods and args.methods != ["all"]:
         parser.error("Use --methods all alone")
     errors = 0
     try:
+        methods = validate_settings(None if args.methods == ["all"] else args.methods,
+                                    args.repeats, args.time_limit, args.seed, args.workers)
+        paths = discover_instances(args.data)
+        total = len(paths) * len(methods) * args.repeats
+        print(f"Plan: {len(paths)} instances x {len(methods)} methods x {args.repeats} repeats = {total} runs", flush=True)
+        print(f"Search budget: {args.time_limit:g}s/run, {total * args.time_limit / 3600:g} hours total; build time is additional. "
+              f"Workers: {args.workers}; seed: {args.seed}", flush=True)
+        if args.dry_run:
+            ids = set()
+            for path in paths:
+                graph = load_graph(path)
+                if graph.id in ids:
+                    raise ValueError(f"Duplicate instance IDs in dataset: {graph.id}")
+                ids.add(graph.id)
+                print(f"{graph.id}: {path.resolve()}")
+            return 0
         for row in run_benchmark(
-            args.data, args.output, methods=None if args.methods == ["all"] else args.methods,
+            args.data, args.output, methods=methods,
             repeats=args.repeats, time_limit_s=args.time_limit, seed=args.seed,
             num_workers=args.workers, append=args.append,
         ):

@@ -6,7 +6,11 @@
 nguyên dương; mỗi cạnh `(u,v,w)` yêu cầu `abs(c[u]-c[v]) >= w`. Mục tiêu là
 màu lớn nhất. Nghiệm được kiểm tra độc lập với engine trước khi công nhận.
 
-Bộ thực nghiệm hiện có 33 đồ thị GEOM của COLOR02, từ 20 đến 120 đỉnh.
+Bộ thực nghiệm hiện có **52 đồ thị**: 33 GEOM, 5 MS-CAP thực tế và 14
+Erdős–Rényi ngẫu nhiên. Sáu ví dụ nhỏ chỉ dùng kiểm tra đúng/sai và chọn chạy
+riêng. Danh sách bộ dữ liệu tại [data/README.md](../data/README.md).
+
+Phần GEOM có 33 đồ thị của COLOR02, từ 20 đến 120 đỉnh.
 Nguồn tải gốc là [COLOR02](https://mat.tepper.cmu.edu/COLOR02/INSTANCES/).
 [Manifest](../data/benchmark/manifest.json) lưu URL từng `.col`, checksum
 SHA-256 của nguồn và JSON đã chuyển đổi, số đỉnh/cạnh, mật độ và thống kê
@@ -45,14 +49,19 @@ kiểm tra đúng/sai, không tham gia bộ thực nghiệm lớn.
 Lệnh chạy trọn quy trình, có kiểm tra môi trường và xuất CSV:
 
 ```powershell
-python scripts/run_all.py --repeats 3 --time-limit 60 --seed 42 --output results/raw/all-methods.jsonl
+python scripts/run_all.py --dry-run --repeats 3 --time-limit 60 --seed 42
+python scripts/run_all.py --data all --repeats 3 --time-limit 60 --seed 42 --output results/raw/all-methods.jsonl
 ```
 
 Thông số 3 lần lặp/60 giây trên là cấu hình khởi đầu có thể tái lập, chưa
 được tuyên bố là thiết kế thực nghiệm cuối cùng của nhóm. Chưa đo peak RSS
 của solver; `ram_bytes` trong metadata là dung lượng RAM của máy.
 
-Với ma trận hiện tại, 33 × 20 × 3 = 1.980 lượt, tối đa danh nghĩa 33 giờ
+`--data all` là mặc định, đọc JSON trong mọi thư mục `data/benchmark*`, bỏ
+qua manifest và ví dụ nhỏ. Một JSONL chung và hai CSV bao phủ tất cả các bộ.
+`--dry-run` kiểm tra dữ liệu và in danh sách/số lượt mà không setup hoặc giải.
+
+Với ma trận hiện tại, 52 × 20 × 3 = 3.120 lượt, tối đa danh nghĩa 52 giờ
 tìm kiếm ở ngân sách 60 giây nếu không có lượt dừng sớm; cộng riêng build
 time. JSONL ghi `sat_configuration`, `num_sat_calls`; CSV thêm trung bình
 số lần gọi SAT. Các kết quả 264 lượt bên dưới chỉ thuộc 8 cấu hình ban đầu,
@@ -75,7 +84,7 @@ cận giữa các solver và sáu CSV được tạo. Kết quả mới nằm �
 `results/summary/sat16-smoke-validation.json`. Metadata gốc giữ nguyên
 `git_dirty=true` do artifact local chưa commit khi chạy. Lượt GEOM120b có
 ngân sách rất ngắn để kiểm tra mô hình lớn và timeout; không dùng để xếp
-hạng. Thực nghiệm dài đủ 33 GEOM × 20 cấu hình vẫn cần chạy riêng.
+hạng. Thực nghiệm dài đủ 52 đồ thị hiện tại × 20 cấu hình vẫn cần chạy riêng.
 
 ## Kiểm tra CP-SAT trước khi hoàn thiện đủ 8 cấu hình
 

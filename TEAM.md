@@ -13,7 +13,7 @@ Thành viên: **Tiến**, **Nghĩa**, **Thắng**. Mọi lượt chạy benchmar
 | `src/bcp_bench/benchmark.py` | Điều phối chạy, ghi JSONL |
 | `scripts/run_benchmark.py`, `scripts/check_environment.py` | CLI chạy, kiểm tra package/executable/license |
 | `tests/test_graph_and_validator.py`, `tests/test_benchmark.py` | Test tương ứng |
-| `data/examples/`, `data/benchmark/` | Ví dụ nhỏ, tập instance thật, nguồn, license, manifest |
+| `data/examples/`, `data/benchmark*/` | 6 ví dụ nhỏ; 52 benchmark gồm GEOM, MS-CAP và random; nguồn, license, manifest |
 | Môi trường | Cài và kích hoạt license CPLEX, CP Optimizer, Gurobi sớm; chạy toàn bộ benchmark |
 
 ## Nghĩa: SAT (4 cấu hình) và tổng hợp kết quả
@@ -51,7 +51,8 @@ Thành viên: **Tiến**, **Nghĩa**, **Thắng**. Mọi lượt chạy benchmar
 
 Tình trạng triển khai trên `kmt`: nền tảng, 16 cấu hình SAT (4 encoding ×
 repeated/incremental × descending/binary), 4 cấu hình CP/MIP, test và tổng
-hợp CSV. Ma trận trong `report/sat_expansion_plan.md`. Kiểm tra lịch sử
+hợp CSV. `run_all.py` mặc định chọn toàn bộ 52 đồ thị benchmark; dùng
+`--dry-run` để xem danh sách/số lượt. Ma trận trong `report/sat_expansion_plan.md`. Kiểm tra lịch sử
 33 instance x 8 cấu hình, một lần lặp và 1 giây tìm kiếm/lượt đã hoàn tất:
 264 kết quả có nghiệm hợp lệ, không có lỗi. Quy trình và bảng đếm trạng thái
 nằm trong `report/experiment_protocol.md`. Checklist dưới đây vẫn áp dụng

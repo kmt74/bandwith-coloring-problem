@@ -47,7 +47,13 @@ def load_records(paths):
 
 def instance_class(instance_id):
     match = re.fullmatch(r"GEOM\d+([ab]?)", instance_id)
-    return "GEOM" + match.group(1) if match else "other"
+    if match:
+        return "GEOM" + match.group(1)
+    if re.fullmatch(r"ER_n\d+_p[\d.]+_w\d+_s\d+", instance_id):
+        return "synthetic_erdos_renyi"
+    if re.fullmatch(r"c\d+_\d+_d\d+", instance_id):
+        return "real_world_mscap"
+    return "other"
 
 
 def summarize(records, group_by="method"):

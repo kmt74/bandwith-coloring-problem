@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Callable, Iterator
 
 from .color_bounds import compute_bounds
+from .datasets import discover_instances
 from .environment import environment_metadata
 from .solution_validator import validate_coloring
 from .solvers.result_types import SolverResult, SolverStatus
@@ -46,18 +47,18 @@ METHODS.update({
 })
 
 
-def discover_instances(data: str | Path) -> list[Path]:
-    """Accept one instance or a flat directory; manifest.json is not an instance."""
-    path = Path(data)
-    if path.is_file():
-        paths = [path]
-    elif path.is_dir():
-        paths = sorted(p for p in path.glob("*.json") if p.name != "manifest.json")
-    else:
-        raise ValueError(f"Data path does not exist: {path}")
-    if not paths:
-        raise ValueError(f"No JSON instances in {path}")
-    return paths
+def validate_settings(methods, repeats, time_limit_s, seed, num_workers) -> list[str]:
+    """Validate shared settings before a dry run or any output is created."""
+    chosen = list(METHODS) if methods is None else list(methods)
+    if not chosen or len(chosen) != len(set(chosen)) or any(m not in METHODS for m in chosen):
+        raise ValueError(f"Choose unique methods from: {', '.join(METHODS)}")
+    if type(repeats) is not int or repeats < 1 or type(num_workers) is not int or num_workers < 1:
+        raise ValueError("repeats and num_workers must be positive integers")
+    if type(seed) is not int or not 0 <= seed <= 2**31 - repeats:
+        raise ValueError("seed+repeat must fit a nonnegative signed 32-bit integer")
+    if isinstance(time_limit_s, bool) or not math.isfinite(time_limit_s) or time_limit_s <= 0:
+        raise ValueError("time_limit_s must be finite and positive")
+    return chosen
 
 
 def _invoke(method: str, graph: WeightedGraph, **kwargs) -> SolverResult:
@@ -83,15 +84,7 @@ def run_benchmark(
     are recorded separately. Repeats use seed+repeat for every configuration.
     Existing output is protected unless append is explicitly requested.
     """
-    chosen = list(METHODS) if methods is None else list(methods)
-    if not chosen or len(chosen) != len(set(chosen)) or any(m not in METHODS for m in chosen):
-        raise ValueError(f"Choose unique methods from: {', '.join(METHODS)}")
-    if type(repeats) is not int or repeats < 1 or type(num_workers) is not int or num_workers < 1:
-        raise ValueError("repeats and num_workers must be positive integers")
-    if type(seed) is not int or not 0 <= seed <= 2**31 - repeats:
-        raise ValueError("seed+repeat must fit a nonnegative signed 32-bit integer")
-    if isinstance(time_limit_s, bool) or not math.isfinite(time_limit_s) or time_limit_s <= 0:
-        raise ValueError("time_limit_s must be finite and positive")
+    chosen = validate_settings(methods, repeats, time_limit_s, seed, num_workers)
     paths = discover_instances(data)
     # Parse every input before creating output, so input errors cannot look like
     # an incomplete but otherwise successful experimental run.

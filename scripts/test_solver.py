@@ -1,46 +1,33 @@
 """Script tiện ích để chạy thử nghiệm và đối chiếu các solver CP/MIP trên từng đồ thị."""
 
 import argparse
-import json
 import sys
-import time
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Tuple
+from typing import Callable, Dict, Tuple
 
 # Thêm thư mục src vào đường dẫn import package
 repo_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(repo_root / "src"))
+from bcp_bench.datasets import discover_instances
+from bcp_bench.weighted_graph import WeightedGraph, load_graph
 
 
-@dataclass
-class SimpleGraph:
-    num_vertices: int
-    edges: List[Tuple[int, int, int]]
-
-
-def load_instance(map_name: str) -> Tuple[str, SimpleGraph]:
+def load_instance(map_name: str) -> Tuple[str, WeightedGraph]:
     """Tự động tìm và đọc file JSON của đồ thị."""
     if not map_name.endswith(".json"):
         map_name += ".json"
 
-    # Tìm trong data/benchmark hoặc data/examples
-    search_paths = [
-        repo_root / "data" / "benchmark" / map_name,
-        repo_root / "data" / "examples" / map_name,
+    direct = Path(map_name)
+    matches = [direct] if direct.is_file() else [
+        path for path in discover_instances("all") + discover_instances(repo_root / "data/examples")
+        if path.name == direct.name
     ]
-
-    for p in search_paths:
-        if p.exists():
-            with open(p, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            graph = SimpleGraph(
-                num_vertices=data["vertices"],
-                edges=[tuple(e) for e in data["edges"]]
-            )
-            return data.get("id", p.stem), graph
-
-    raise FileNotFoundError(f"Không tìm thấy đồ thị '{map_name}' trong data/benchmark hay data/examples!")
+    if len(matches) > 1:
+        raise ValueError(f"Tên đồ thị không duy nhất: {map_name}; hãy truyền đường dẫn đầy đủ")
+    if matches:
+        graph = load_graph(matches[0])
+        return graph.id, graph
+    raise FileNotFoundError(f"Không tìm thấy đồ thị '{map_name}' trong các bộ benchmark hoặc data/examples!")
 
 
 def get_available_solvers() -> Dict[str, Callable]:
@@ -105,7 +92,7 @@ def main():
     # Tải đồ thị
     try:
         instance_id, graph = load_instance(args.map)
-    except FileNotFoundError as e:
+    except (OSError, ValueError) as e:
         print(f"Lỗi: {e}")
         return
 
