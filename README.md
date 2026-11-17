@@ -18,9 +18,10 @@ Phân công chi tiết nằm trong [TEAM.md](TEAM.md).
   Hai engine MIP dùng chung đặc tả toán học, miền màu và cách dựng ràng buộc.
 - Ma trận mới đã qua 233 test và 160 lượt smoke: 120 lượt trên 6 ví dụ,
   20 lượt GEOM20b cùng optimum 13, 20 lượt GEOM120b đều có nghiệm hợp lệ;
-  0 ERROR. Chưa có thực nghiệm dài đủ 33 instance × 20 cấu hình.
+  0 ERROR. Chưa có thực nghiệm dài đủ 52 instance hiện tại × 20 cấu hình.
 - Có công cụ tổng hợp JSONL thành CSV theo method, instance hoặc họ instance.
-- Có 6 ví dụ nhỏ và 33 instance GEOM, kèm manifest và công cụ đối chiếu nguồn.
+- Có 52 instance benchmark: 33 GEOM, 5 MS-CAP thực tế và 14 Erdős–Rényi
+  ngẫu nhiên, cùng 6 ví dụ nhỏ để kiểm tra đúng/sai. Xem [data/README.md](data/README.md).
 - Bộ 8 cấu hình ban đầu đã chạy đúng trên bộ ví dụ và GEOM20b. Runtime của máy hiện
   tại đã được nối với CPLEX Studio 22.2, vượt qua kiểm tra 1100 biến. Máy mới
   chỉ cài từ PyPI có thể vẫn bị giới hạn của Community Edition.
@@ -178,28 +179,57 @@ Một lệnh chuẩn bị môi trường, chạy đủ 20 cấu hình và xuất
 python scripts/run_all.py --data data/benchmark/GEOM20b.json --time-limit 5
 ```
 
-Chạy cả 33 instance với 3 lần lặp và ngân sách tìm kiếm 60 giây/lượt:
+Kiểm tra danh sách, parser, ID duy nhất và số lượt trước khi chạy. `--dry-run`
+không setup môi trường, không gọi solver và không tạo file kết quả:
 
 ```powershell
-python scripts/run_all.py --time-limit 60 --repeats 3
+python scripts/run_all.py --dry-run --time-limit 60 --repeats 3
 ```
 
-Mặc định runner tạo tên JSONL mới và in đường dẫn kết quả cùng CSV theo
+Chạy cả 52 instance hiện tại với 3 lần lặp và ngân sách tìm kiếm 60 giây/lượt:
+
+```powershell
+python scripts/run_all.py --data all --time-limit 60 --repeats 3 --seed 42
+```
+
+`--data all` là mặc định của cả `run_all.py` và `run_benchmark.py`: tự tìm
+mọi JSON trong các thư mục `data/benchmark*`, kể cả thư mục con, bỏ qua
+`manifest.json`. Hiện tại gồm `benchmark`, `benchmark_real`, `benchmark_random`;
+các bộ benchmark mới theo cùng quy ước tên sẽ được nhận tự động. Sáu ví dụ
+trong `data/examples` chỉ chạy khi chọn rõ thư mục đó.
+
+Runner tạo một JSONL chung cho tất cả các bộ đã chọn và in đường dẫn CSV theo
 method/instance. Dùng `--skip-setup` nếu môi trường đã được cấu hình, và
-`--output results/raw/TEN_MOI.jsonl` để đặt tên. Lệnh không chạy benchmark
-nếu kiểm tra môi trường chưa đạt. Dựng mô hình không nằm trong ngân sách
+`--output results/raw/TEN_MOI.jsonl` để đặt tên. Khi không dùng `--skip-setup`,
+lệnh setup và kiểm tra môi trường trước khi chạy benchmark. Dựng mô hình không nằm trong ngân sách
 tìm kiếm, nên tổng thời gian thực tế có thể dài hơn nhiều, đặc biệt với SAT
 pairwise repeated. Ngân sách 60 giây x 3 lần lặp cho cả bộ có thể chạy lâu.
+
+| Tham số | Mặc định | Ý nghĩa |
+| --- | --- | --- |
+| `--data` | `all` | Toàn bộ benchmark, hoặc đường dẫn một JSON/thư mục |
+| `--time-limit` | `60` | Giây tìm kiếm mỗi method/instance/repeat, chưa gồm dựng mô hình |
+| `--repeats` | `1` | Số lần lặp |
+| `--seed` | `42` | Seed ban đầu; lần lặp `r` dùng `seed+r` |
+| `--dry-run` | Tắt | Kiểm tra dữ liệu, in danh sách và kế hoạch rồi thoát |
+| `--output` | Tự sinh ở `run_all.py` | Tên JSONL mới; bắt buộc ở `run_benchmark.py` khi chạy thật |
+| `--skip-setup` | Tắt | Chỉ có ở `run_all.py`; dùng lại `.venv` đã cấu hình |
+
+`run_all.py` chạy đủ 20 method, cố định 1 worker, xuất JSONL và hai CSV.
+`run_benchmark.py` cho chọn `--methods` và `--workers` (mặc định 1), xuất JSONL;
+dùng `summarize_results.py` nếu cần CSV sau đó.
 
 CLI chi tiết cho một hoặc nhiều cấu hình:
 
 ```powershell
 .venv/Scripts/python.exe scripts/run_benchmark.py --data data/examples --methods cp-sat --time-limit 5 --output results/raw/examples.jsonl
-.venv/Scripts/python.exe scripts/run_benchmark.py --data data/benchmark --methods cp-sat --repeats 3 --time-limit 60 --seed 42 --workers 1 --output results/raw/cp-sat.jsonl
+.venv/Scripts/python.exe scripts/run_benchmark.py --data all --methods cp-sat --repeats 3 --time-limit 60 --seed 42 --workers 1 --output results/raw/cp-sat-all.jsonl
 ```
 
-`--data` nhận một file hoặc thư mục JSON; tự bỏ qua `manifest.json`.
-`--methods all` yêu cầu đủ 20 cấu hình, hoặc truyền danh sách method cách nhau
+Để chạy riêng từng bộ, dùng `--data data/benchmark`, `--data data/benchmark_real`
+hoặc `--data data/benchmark_random`. Đường dẫn thư mục được đọc đệ quy;
+`--data data` sẽ chọn cả ví dụ nhỏ, nên dùng `--data all` cho bộ benchmark.
+`--methods all` (mặc định) yêu cầu đủ 20 cấu hình, hoặc truyền danh sách method cách nhau
 bằng dấu cách. CLI trả exit code 1 nếu có bất kỳ record ERROR, 2 nếu sai
 tham số/đầu vào. File kết quả có sẵn được bảo vệ; dùng `--append` để thêm lượt
 chạy mới, được phân biệt bằng `run_id`.
@@ -211,8 +241,10 @@ Liệt kê method và chạy riêng hai biến thể mới:
 .venv/Scripts/python.exe scripts/run_benchmark.py --data data/benchmark/GEOM20b.json --methods sat-sequential-incremental-binary sat-hybrid-incremental-binary --time-limit 60 --output results/raw/new-sat-methods.jsonl
 ```
 
-Với 33 instance, 20 cấu hình, 3 lần lặp và 60 giây, có 1.980 lượt và
-33 giờ ngân sách tìm kiếm nếu mọi lượt dùng hết giờ; cộng riêng chi phí dựng.
+Với 52 instance, 20 cấu hình, 3 lần lặp và 60 giây, có 3.120 lượt và
+52 giờ ngân sách tìm kiếm nếu mọi lượt dùng hết giờ; cộng riêng chi phí dựng.
+Đây là cấu hình khởi đầu có thể tái lập; nhóm cần chốt ngân sách thực nghiệm
+trước khi lấy số liệu chính thức.
 
 Chạy tuần tự theo đường dẫn instance, repeat rồi method. Repeat thứ `r` dùng
 seed `seed+r` giống nhau cho mọi method. Cận màu và dữ liệu đầu vào giống
@@ -237,9 +269,13 @@ biệt runtime Studio đã nâng với Community có cùng phiên bản package 
 ## Tổng hợp kết quả
 
 ```powershell
-.venv/Scripts/python.exe scripts/summarize_results.py --input results/raw/all-configs-geoms-verified.jsonl --output results/summary/comparison-methods.csv
-.venv/Scripts/python.exe scripts/summarize_results.py --input results/raw/all-configs-geoms-verified.jsonl --group-by instance --output results/summary/comparison-instances.csv
+.venv/Scripts/python.exe scripts/summarize_results.py --input results/raw/TEN_MOI.jsonl --output results/summary/comparison-methods.csv
+.venv/Scripts/python.exe scripts/summarize_results.py --input results/raw/TEN_MOI.jsonl --group-by instance --output results/summary/comparison-instances.csv
+.venv/Scripts/python.exe scripts/summarize_results.py --input results/raw/TEN_MOI.jsonl --group-by class --output results/summary/comparison-families.csv
 ```
+
+Thay `TEN_MOI.jsonl` bằng file vừa chạy. `--group-by class` giữ riêng các họ
+GEOM/GEOMa/GEOMb, `real_world_mscap` và `synthetic_erdos_renyi`.
 
 Mẫu số của `proof_rate` gồm mọi lượt chạy, bao gồm timeout và lỗi license.
 CSV giữ số lượng từng trạng thái, số lượt có incumbent, thời gian của tất
@@ -254,13 +290,28 @@ File CSV có sẵn được bảo vệ, cần chọn tên mới cho lượt tổ
 
 ```powershell
 .venv/Scripts/python.exe scripts/verify_dataset.py
-.venv/Scripts/python.exe scripts/verify_dataset.py --verify-source
+.venv/Scripts/python.exe scripts/verify_dataset.py --data data/benchmark --verify-source
 ```
 
-Lệnh đầu kiểm tra checksum/thống kê JSON đã commit. Lệnh thứ hai tải các
-`.col` từ COLOR02, chuyển đổi và đối chiếu cạnh cùng checksum nguồn. Chỉ dùng
-`--update --verify-source` khi chủ động cập nhật manifest. Chi tiết chuyển
-đổi và tình trạng license nằm trong [data/benchmark/README.md](data/benchmark/README.md).
+Lệnh đầu kiểm tra parser, danh sách file và thống kê manifest của cả 52 đồ thị;
+đối chiếu checksum ở các manifest có lưu checksum (hiện là GEOM). Manifest
+MS-CAP và random hiện chưa có checksum nguồn/JSON. Có thể chọn một bộ bằng
+`--data THU_MUC`. Lệnh thứ hai chỉ áp dụng cho GEOM: tải `.col` từ COLOR02,
+chuyển đổi và đối chiếu cạnh cùng checksum nguồn. `--update` và `--verify-source`
+yêu cầu `--data data/benchmark`; chỉ dùng `--update --verify-source` khi chủ
+động cập nhật manifest GEOM. Chi tiết tại [data/README.md](data/README.md) và
+[data/benchmark/README.md](data/benchmark/README.md).
+
+Chạy thử riêng một đồ thị với các engine CP/MIP, hỗ trợ tên trong cả ba bộ
+benchmark và ví dụ nhỏ, hoặc truyền đường dẫn JSON trực tiếp:
+
+```powershell
+.venv/Scripts/python.exe scripts/test_solver.py all c25_1_d3 --timeout 5
+```
+
+Các script `generate_random_bcp.py` và `convert_mscap_to_bcp.py` là công cụ
+tạo/import bộ mở rộng, không phải bước setup. Phạm vi tạo dữ liệu của chúng
+được mô tả ở [data/README.md](data/README.md).
 
 Kết quả thực nghiệm trong `results/raw/` và `results/summary/` được lưu trên
 Git để nhóm tải về làm thống kê. Xem [results/README.md](results/README.md)

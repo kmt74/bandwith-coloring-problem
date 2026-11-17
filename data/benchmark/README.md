@@ -1,6 +1,8 @@
 # Benchmark instances: COLOR02 GEOM
 
 Bộ dữ liệu có 33 đồ thị, từ 20 đến 120 đỉnh, thuộc ba họ GEOMn/GEOMna/GEOMnb.
+Đây là bộ GEOM trong tổng [52 đồ thị benchmark hiện tại](../README.md).
+Chọn riêng GEOM bằng `--data data/benchmark`; `--data all` chạy cả MS-CAP và random.
 Nguồn: [COLOR02 instance index](https://mat.tepper.cmu.edu/COLOR02/INSTANCES/).
 Từng URL tải `.col`, checksum nguồn/JSON và thống kê nằm trong
 [manifest.json](manifest.json). Toàn bộ 33 JSON đã được đối chiếu với tệp gốc.
@@ -21,8 +23,8 @@ Các tệp `.col` gốc chưa được lưu trong repository; script xác minh t
 vào thư mục tạm, so sánh bản chuyển đổi và kiểm tra checksum rồi dọn thư mục.
 
 ```powershell
-.venv/Scripts/python.exe scripts/verify_dataset.py
-.venv/Scripts/python.exe scripts/verify_dataset.py --verify-source
+.venv/Scripts/python.exe scripts/verify_dataset.py --data data/benchmark
+.venv/Scripts/python.exe scripts/verify_dataset.py --data data/benchmark --verify-source
 ```
 
 Lệnh mặc định không dùng mạng, kiểm tra parser, danh sách file, checksum và

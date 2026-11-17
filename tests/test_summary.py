@@ -46,3 +46,12 @@ def test_bad_records_rejected_with_location(tmp_path, records):
     path.write_text("\n".join(json.dumps(r) for r in records), encoding="utf-8")
     with pytest.raises(ValueError, match="bad.jsonl:"):
         load_records([path])
+
+
+def test_new_dataset_families_are_separate_in_class_summary():
+    records = [row("TIMEOUT", instance_id=instance_id)
+               for instance_id in ("GEOM20a", "ER_n100_p0.1_w9_s42", "c25_1_d3")]
+    summaries = summarize(records, "class")
+    assert {r["instance_class"] for r in summaries} == {
+        "GEOMa", "synthetic_erdos_renyi", "real_world_mscap"}
+    assert all(r["total"] == 1 for r in summaries)
