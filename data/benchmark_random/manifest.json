@@ -154,17 +154,5 @@
     "p": 0.1,
     "weight_max": 9,
     "seed": 42
-  },
-  {
-    "id": "ER_n400_p0.5_w30_s42",
-    "filename": "ER_n400_p0.5_w30_s42.json",
-    "family": "synthetic_erdos_renyi",
-    "vertices": 400,
-    "edges": 39830,
-    "density": 0.4991,
-    "n": 400,
-    "p": 0.5,
-    "weight_max": 30,
-    "seed": 42
   }
 ]

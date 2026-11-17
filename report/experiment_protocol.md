@@ -6,7 +6,7 @@
 nguyên dương; mỗi cạnh `(u,v,w)` yêu cầu `abs(c[u]-c[v]) >= w`. Mục tiêu là
 màu lớn nhất. Nghiệm được kiểm tra độc lập với engine trước khi công nhận.
 
-Bộ thực nghiệm hiện có **52 đồ thị**: 33 GEOM, 5 MS-CAP thực tế và 14
+Bộ thực nghiệm hiện có **51 đồ thị**: 33 GEOM, 5 MS-CAP thực tế và 13
 Erdős–Rényi ngẫu nhiên. Sáu ví dụ nhỏ chỉ dùng kiểm tra đúng/sai và chọn chạy
 riêng. Danh sách bộ dữ liệu tại [data/README.md](../data/README.md).
 
@@ -61,7 +61,7 @@ của solver; `ram_bytes` trong metadata là dung lượng RAM của máy.
 qua manifest và ví dụ nhỏ. Một JSONL chung và hai CSV bao phủ tất cả các bộ.
 `--dry-run` kiểm tra dữ liệu và in danh sách/số lượt mà không setup hoặc giải.
 
-Với ma trận hiện tại, 52 × 20 × 3 = 3.120 lượt, tối đa danh nghĩa 52 giờ
+Với ma trận hiện tại, 51 × 20 × 3 = 3.060 lượt, tối đa danh nghĩa 51 giờ
 tìm kiếm ở ngân sách 60 giây nếu không có lượt dừng sớm; cộng riêng build
 time. JSONL ghi `sat_configuration`, `num_sat_calls`; CSV thêm trung bình
 số lần gọi SAT. Các kết quả 264 lượt bên dưới chỉ thuộc 8 cấu hình ban đầu,
@@ -84,7 +84,7 @@ cận giữa các solver và sáu CSV được tạo. Kết quả mới nằm �
 `results/summary/sat16-smoke-validation.json`. Metadata gốc giữ nguyên
 `git_dirty=true` do artifact local chưa commit khi chạy. Lượt GEOM120b có
 ngân sách rất ngắn để kiểm tra mô hình lớn và timeout; không dùng để xếp
-hạng. Thực nghiệm dài đủ 52 đồ thị hiện tại × 20 cấu hình vẫn cần chạy riêng.
+hạng. Thực nghiệm dài đủ 51 đồ thị hiện tại × 20 cấu hình vẫn cần chạy riêng.
 
 ## Kiểm tra CP-SAT trước khi hoàn thiện đủ 8 cấu hình
 

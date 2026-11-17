@@ -18,9 +18,9 @@ Phân công chi tiết nằm trong [TEAM.md](TEAM.md).
   Hai engine MIP dùng chung đặc tả toán học, miền màu và cách dựng ràng buộc.
 - Ma trận mới đã qua 233 test và 160 lượt smoke: 120 lượt trên 6 ví dụ,
   20 lượt GEOM20b cùng optimum 13, 20 lượt GEOM120b đều có nghiệm hợp lệ;
-  0 ERROR. Chưa có thực nghiệm dài đủ 52 instance hiện tại × 20 cấu hình.
+  0 ERROR. Chưa có thực nghiệm dài đủ 51 instance hiện tại × 20 cấu hình.
 - Có công cụ tổng hợp JSONL thành CSV theo method, instance hoặc họ instance.
-- Có 52 instance benchmark: 33 GEOM, 5 MS-CAP thực tế và 14 Erdős–Rényi
+- Có 51 instance benchmark: 33 GEOM, 5 MS-CAP thực tế và 13 Erdős–Rényi
   ngẫu nhiên, cùng 6 ví dụ nhỏ để kiểm tra đúng/sai. Xem [data/README.md](data/README.md).
 - Bộ 8 cấu hình ban đầu đã chạy đúng trên bộ ví dụ và GEOM20b. Runtime của máy hiện
   tại đã được nối với CPLEX Studio 22.2, vượt qua kiểm tra 1100 biến. Máy mới
@@ -186,7 +186,7 @@ không setup môi trường, không gọi solver và không tạo file kết qu�
 python scripts/run_all.py --dry-run --time-limit 60 --repeats 3
 ```
 
-Chạy cả 52 instance hiện tại với 3 lần lặp và ngân sách tìm kiếm 60 giây/lượt:
+Chạy cả 51 instance hiện tại với 3 lần lặp và ngân sách tìm kiếm 60 giây/lượt:
 
 ```powershell
 python scripts/run_all.py --data all --time-limit 60 --repeats 3 --seed 42
@@ -241,8 +241,8 @@ Liệt kê method và chạy riêng hai biến thể mới:
 .venv/Scripts/python.exe scripts/run_benchmark.py --data data/benchmark/GEOM20b.json --methods sat-sequential-incremental-binary sat-hybrid-incremental-binary --time-limit 60 --output results/raw/new-sat-methods.jsonl
 ```
 
-Với 52 instance, 20 cấu hình, 3 lần lặp và 60 giây, có 3.120 lượt và
-52 giờ ngân sách tìm kiếm nếu mọi lượt dùng hết giờ; cộng riêng chi phí dựng.
+Với 51 instance, 20 cấu hình, 3 lần lặp và 60 giây, có 3.060 lượt và
+51 giờ ngân sách tìm kiếm nếu mọi lượt dùng hết giờ; cộng riêng chi phí dựng.
 Đây là cấu hình khởi đầu có thể tái lập; nhóm cần chốt ngân sách thực nghiệm
 trước khi lấy số liệu chính thức.
 
@@ -293,7 +293,7 @@ File CSV có sẵn được bảo vệ, cần chọn tên mới cho lượt tổ
 .venv/Scripts/python.exe scripts/verify_dataset.py --data data/benchmark --verify-source
 ```
 
-Lệnh đầu kiểm tra parser, danh sách file và thống kê manifest của cả 52 đồ thị;
+Lệnh đầu kiểm tra parser, danh sách file và thống kê manifest của cả 51 đồ thị;
 đối chiếu checksum ở các manifest có lưu checksum (hiện là GEOM). Manifest
 MS-CAP và random hiện chưa có checksum nguồn/JSON. Có thể chọn một bộ bằng
 `--data THU_MUC`. Lệnh thứ hai chỉ áp dụng cho GEOM: tải `.col` từ COLOR02,

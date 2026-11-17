@@ -1,7 +1,7 @@
 # Benchmark instances: COLOR02 GEOM
 
 Bộ dữ liệu có 33 đồ thị, từ 20 đến 120 đỉnh, thuộc ba họ GEOMn/GEOMna/GEOMnb.
-Đây là bộ GEOM trong tổng [52 đồ thị benchmark hiện tại](../README.md).
+Đây là bộ GEOM trong tổng [51 đồ thị benchmark hiện tại](../README.md).
 Chọn riêng GEOM bằng `--data data/benchmark`; `--data all` chạy cả MS-CAP và random.
 Nguồn: [COLOR02 instance index](https://mat.tepper.cmu.edu/COLOR02/INSTANCES/).
 Từng URL tải `.col`, checksum nguồn/JSON và thống kê nằm trong
