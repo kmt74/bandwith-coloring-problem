@@ -1,29 +1,20 @@
 # Scientific report
 
-Data provenance, the reproducible experiment protocol and the scope of the
-full eight-configuration integration run are documented in
-[experiment_protocol.md](experiment_protocol.md).
+The current experiment compares **9 SAT + 4 CP/MIP configurations** on
+**33 GEOM graphs**. SAT uses pairwise/order/hybrid with repeated descending,
+incremental descending and incremental binary.
 
-The current matrix contains **16 SAT + 4 CP/MIP configurations**. The
-implementation plan and method IDs are in [sat_expansion_plan.md](sat_expansion_plan.md).
-The historical 264-run dataset covers the original eight configurations only.
+- [Experiment protocol](experiment_protocol.md): settings and reproducible commands.
+- [Model details](model_details.md): SAT, CP and assignment MIP formulations.
+- [Result index](../results/README.md): the verified 429-run experiment and provenance.
+- [Dataset index](../data/README.md): current GEOM data and source checksums.
 
-The Vietnamese [dataset assessment and expansion summary](tom_tat_de_xuat_dataset_BCP.docx)
-describes the existing GEOM dataset, suggested sources and the proposed import
-and generation workflow. The later [dataset expansion report](mo_rong_dataset_BCP.docx)
-describes the expansion work. The current curated dataset contains **51 graphs**
-(33 GEOM + 5 MS-CAP + 13 random), reduced from the earlier 107-graph collection;
-see [the dataset index](../data/README.md). This does not imply a completed
-long-run experiment on all 51 graphs.
+Run `scripts/run_coursework_13.py` for the full selected matrix. All 297
+selected SAT results use MiniSat22. Four recovered jobs were measured on
+Linux; exclude those graphs from every method for the paired Windows
+runtime comparison, as documented in the generated report.
 
-The implemented SAT, CP and shared assignment MIP models are explained in
-[model_details.md](model_details.md). Raw JSONL and generated CSVs are tracked
-under `results/`; see [the result index](../results/README.md) to select the
-verified dataset. `scripts/run_all.py` produces both automatically and defaults
-to all current benchmark collections. Use `--dry-run` to inspect the selection.
-
-These files document the executable experiment and model definitions. The
-course paper can use them as source material; its required template, figures
-and final long-run experiment design are separate from the short integration
-checks recorded here. Include the repository and raw results in Data
-Availability when preparing that paper.
+The older [SAT expansion proposal](sat_expansion_plan.md) describes an
+exploratory matrix, not the current selection. Historical short checks
+are separate from the full 429-run experiment. Include the repository
+and raw JSONL in Data Availability when preparing the paper.

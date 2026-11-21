@@ -34,7 +34,7 @@ assert s.value(x) == 1
 """),
     "sat": ("pysat", """
 from pysat.solvers import Solver
-with Solver(name='cadical195', bootstrap_with=[[1]]) as s:
+with Solver(name='m22', bootstrap_with=[[1]]) as s:
     assert s.solve() and 1 in s.get_model()
 """),
     "cplex-mip": ("cplex", """

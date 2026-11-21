@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+results/raw/*.resume.lock
 *.egg-info/
 build/
 dist/
