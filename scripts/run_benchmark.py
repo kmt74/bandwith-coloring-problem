@@ -20,13 +20,14 @@ def main(argv=None) -> int:
     parser.add_argument("--data", default="all", help="all (default), a JSON file, or a recursive directory")
     parser.add_argument("--methods", nargs="+", choices=["all", *METHODS], default=["all"])
     parser.add_argument("--repeats", type=int, default=1)
-    parser.add_argument("--time-limit", type=float, default=60.0, help="Search budget per solve, seconds")
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--time-limit", type=float, default=90.0, help="Search budget per solve, seconds; build unlimited")
+    parser.add_argument("--seed", type=int, default=47)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--append", action="store_true", help="Append with a new run_id")
     parser.add_argument("--dry-run", action="store_true", help="Validate inputs and print the plan without solving or writing results")
-    parser.add_argument("--list-methods", action="store_true", help="List the 16 SAT and 4 CP/MIP configurations")
+    parser.add_argument("--list-methods", action="store_true", help="List the 9 SAT and 4 CP/MIP configurations")
+    parser.add_argument("--isolated", action="store_true", help="Run each solver in a child process; native crashes become ERROR records")
     args = parser.parse_args(argv)
     if args.list_methods:
         for method, spec in METHODS.items():
@@ -60,6 +61,7 @@ def main(argv=None) -> int:
             args.data, args.output, methods=methods,
             repeats=args.repeats, time_limit_s=args.time_limit, seed=args.seed,
             num_workers=args.workers, append=args.append,
+            isolate_solvers=args.isolated,
         ):
             print(f"{row['instance_id']} {row['method']} repeat={row['repeat']} "
                   f"{row['status']} objective={row['objective']} wall={row['wall_time_s']:.4f}s "

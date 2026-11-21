@@ -1,107 +1,129 @@
-# Kết quả cho thống kê
+# Kết quả full gần nhất
 
-Các kết quả trong thư mục này được commit để mọi người có thể lấy từ nhánh
-`main`. **Bộ `all-configs-geoms-verified` chỉ bao phủ 8 cấu hình ban đầu.**
-Ma trận hiện tại là 16 SAT + 4 CP/MIP; không dùng bộ 264 lượt cũ làm số liệu
-đầy đủ cho cả 20 cấu hình. Các lượt smoke mới được ghi và mô tả riêng.
+Chỉ giữ một file dữ liệu:
+[coursework-5a3319bb699b-full.jsonl](raw/coursework-5a3319bb699b-full.jsonl).
 
-Runner hiện mặc định chọn [51 đồ thị benchmark](../data/README.md) qua
-`--data all` (33 GEOM + 5 MS-CAP + 13 random), ghi một JSONL chung và hai CSV.
-Các artifact lịch sử bên dưới không tự mở rộng thành kết quả cho bộ dữ liệu mới.
-Chạy `scripts/run_all.py --dry-run` để kiểm tra phạm vi trước thực nghiệm.
+Đợt thực nghiệm hoàn tất và được kiểm tra lại ngày 21/11/2026:
+**33 GEOM × 13 cấu hình × 1 lần lặp = 429 lượt duy nhất**.
+Seed **47**, **1 worker**, timeout **tìm kiếm 90 giây/lượt**; dựng mô hình
+không có timeout. Ma trận gồm pairwise/order/hybrid × repeated descending,
+incremental descending, incremental binary, cộng CP Optimizer, CPLEX MIP,
+Gurobi MIP và CP-SAT. Mỗi cấu hình có đúng 33 kết quả.
 
-## Kiểm tra runtime và license trên máy Tiến
+| Trạng thái kết quả sau khôi phục | Số lượt |
+| --- | ---: |
+| OPTIMAL | 268 |
+| FEASIBLE | 65 |
+| TIMEOUT có incumbent hợp lệ | 96 |
+| ERROR chưa xử lý | 0 |
+| Tổng | 429 |
 
-[Báo cáo ngày 16 tháng 11 năm 2026](diagnostics/license-check-20261116-5137fcb5/readiness-summary.json)
-lưu kiểm tra môi trường và 11 lượt benchmark: 8 cấu hình ban đầu trên
-GEOM20b đều OPTIMAL với objective 13; Gurobi, CPLEX MIP và CP Optimizer
-chạy GEOM120b và trả nghiệm hợp lệ. CP Optimizer còn giải được mô hình
-kiểm tra 1.100 biến. Không có lỗi engine hoặc license trong các lượt này.
-Các file gốc nằm cùng thư mục diagnostics. Đây là chẩn đoán trước khi mở
-rộng lên 16 SAT, không dùng làm số liệu so sánh hiệu năng hay bằng chứng
-xác định nhãn Academic/Student của license.
+Mọi coloring đều được kiểm tra độc lập trên đồ thị gốc. Đã đối chiếu
+checksum, đúng ma trận, seed/timeout/worker và tính nhất quán của objective
+tối ưu/cận giữa các engine; không có lượt thiếu, thừa hoặc trùng.
 
-## Kiểm tra tích hợp cho 20 cấu hình
+## Lượt chạy lại và nguồn dữ liệu
 
-Các file mới chạy mã commit `12f2383` trên máy Tiến, 1 worker, seed 42,
-1 lần lặp, tuần tự qua `scripts/run_all.py --skip-setup`. Đây là kiểm tra
-tích hợp ngắn, chưa phải thực nghiệm dài trên toàn bộ GEOM.
+Bốn lượt ban đầu bị native access violation `0xC0000005` khi dùng MiniSat22
+trên Windows từng được khôi phục bằng MiniSatGH. Theo yêu cầu dùng đúng
+MiniSat22, cả bốn đã được chạy lại thành công trên **Docker Linux**, giữ
+PySAT **1.9.dev21** và cùng encoding/search/seed/ngân sách:
 
-| File JSONL trong raw | Số lượt | Kết quả và ngân sách tìm kiếm |
-| --- | ---: | --- |
-| [sat16-examples-smoke.jsonl](raw/sat16-examples-smoke.jsonl) | 120 | 6 ví dụ × 20 cấu hình; tất cả OPTIMAL; 2 giây/lượt |
-| [sat16-geom20b-smoke.jsonl](raw/sat16-geom20b-smoke.jsonl) | 20 | Tất cả OPTIMAL, objective 13; 2 giây/lượt |
-| [sat16-geom120b-smoke.jsonl](raw/sat16-geom120b-smoke.jsonl) | 20 | 17 TIMEOUT, 3 FEASIBLE, tất cả có nghiệm; 0,1 giây/lượt |
+- GEOM90b / sat-order-repeated.
+- GEOM100a / sat-hybrid-incremental.
+- GEOM80b / sat-hybrid-incremental-binary.
+- GEOM90a / sat-hybrid-incremental-binary.
 
-Tất cả 160 lượt đều có nghiệm hợp lệ, 0 ERROR. Mỗi file có CSV tương ứng
-`summary/<tên-file>-methods.csv` và `summary/<tên-file>-instances.csv`.
-[sat16-smoke-validation.json](summary/sat16-smoke-validation.json) xác nhận
-kiểm tra nghiệm, checksum, đủ ma trận và so sánh CSV với JSONL. Toàn bộ
-233 test đã đạt. JSONL giữ metadata nguyên gốc, gồm `git_dirty=true` vì có
-các artifact local chưa commit khi chạy. Không trộn smoke 0,1 giây với lượt
-2 giây hoặc với bộ 264 lượt cũ để xếp hạng hiệu năng.
+| Đồ thị / cấu hình | Kết quả MiniSat22 Linux | Objective | Solve (s) | Wall (s) |
+| --- | --- | ---: | ---: | ---: |
+| GEOM90b / order repeated | OPTIMAL | 69 | 25.869 | 28.140 |
+| GEOM100a / hybrid incremental | TIMEOUT | 67 | 90.001 | 91.010 |
+| GEOM80b / hybrid incremental binary | OPTIMAL | 60 | 5.243 | 6.040 |
+| GEOM90a / hybrid incremental binary | OPTIMAL | 63 | 6.268 | 7.022 |
 
-## Bộ 8 cấu hình ban đầu đã xác minh
+Toàn bộ **297 lượt SAT được chọn hiện dùng `backend=m22`**. Bốn lượt Linux
+có `recovery_environment_change`; môi trường OS/Python/package thực tế
+được ghi trong từng dòng. Giữ chúng riêng khi so sánh runtime với Windows.
+Chúng không tạo thêm cấu hình trong ma trận 13. Nghiệm và thời gian dùng
+MiniSatGH trước đó nằm trong `recovery_history`, cùng các trace lỗi native.
 
-| File | Nội dung |
-| --- | --- |
-| [raw/all-configs-geoms-verified.jsonl](raw/all-configs-geoms-verified.jsonl) | 264 lượt = 33 instance GEOM x 8 cấu hình; mỗi dòng là một lượt |
-| [summary/all-configs-geoms-verified-methods.csv](summary/all-configs-geoms-verified-methods.csv) | 8 dòng tổng hợp theo cấu hình |
-| [summary/all-configs-geoms-verified-instances.csv](summary/all-configs-geoms-verified-instances.csv) | 264 dòng theo instance và cấu hình |
-| [summary/all-configs-validation.json](summary/all-configs-validation.json) | Xác nhận kiểm tra nghiệm, checksum và cận giữa các solver |
-| [raw/environment-full-runtime.json](raw/environment-full-runtime.json) | Máy, phiên bản package, trạng thái engine và checksum runtime IBM |
+Thử bỏ timer và gọi `solve()` trực tiếp trên Windows vẫn tái hiện access
+violation; chưa xác định được nguyên nhân ở mã native. Một bản thử
+checkpoint trên Windows còn gặp khóa file đọc/ghi đồng thời; các lỗi đó
+cũng được giữ trong lịch sử. Mã thử đã được gỡ, adapter tiếp tục dùng
+cơ chế `thread-interrupt` ban đầu trên cả Windows và Linux.
 
-Thông số: **1 lần lặp, 1 giây tìm kiếm/lượt, seed 42, 1 worker**, chạy tuần
-tự trên máy Tiến. Dựng mô hình nằm ngoài ngân sách tìm kiếm; xem riêng
-`build_time_s`, `solve_time_s` và `wall_time_s`. Tổng wall time các adapter
-là 886.842 giây. Đây là lượt kiểm tra tích hợp ngắn, chưa phải thực nghiệm
-dài nhiều lần lặp để đưa ra kết luận xếp hạng cuối cùng.
+GEOM110b / sat-hybrid-incremental được đo lại bằng MiniSat22 vì số đo cũ
+chứa thời gian Windows Modern Standby, hơn 6 giờ. Kết quả mới là TIMEOUT
+với nghiệm hợp lệ, tổng thời gian khoảng 90,6 giây. Không dùng số đo sleep
+cũ để tổng hợp runtime.
 
-Kết quả: **93 OPTIMAL, 97 FEASIBLE, 74 TIMEOUT, 0 ERROR**. Cả 264 lượt đều
-có nghiệm qua validator. TIMEOUT ở bộ này vẫn có incumbent hợp lệ; không
-được tính TIMEOUT thành OPTIMAL. Giữ mọi lượt trong mẫu số proof rate.
+Năm dòng được thay thế giữ toàn bộ kết quả trước đó trong
+`recovery_history`, gồm nội dung trace native ở `native_diagnostic_text`
+nếu có. `recovery_reason` ghi lý do đo lại. Các lần crash không bị đổi nhãn
+thành TIMEOUT hoặc OPTIMAL. Số ERROR bằng 0 trong bảng là **kết quả sau
+khôi phục**, không có nghĩa lần chạy ban đầu không gặp lỗi.
 
-Mỗi JSONL lưu coloring, objective, best bound, trạng thái, thời gian, kích
-thước mô hình, seed, limit, checksum instance và môi trường. Các đường dẫn
-`instance_path`/runtime là thông tin máy gốc; trên máy khác, tìm instance
-bằng `instance_id` trong `data/benchmark/`. Màu đánh số từ 1, đỉnh từ 0;
-khóa đỉnh trong JSON coloring là chuỗi do định dạng JSON.
+Các dòng còn lại giữ kết quả và metadata đo gốc. `run_id` vẫn là ID thật của
+từng đợt/process; `experiment_id=coursework-5a3319bb699b` liên kết toàn bộ
+429 dòng cùng thiết kế thí nghiệm.
 
-Metadata ghi `git_commit=b190fc4...`, `git_dirty=true` vì thực nghiệm diễn
-ra trước khi tạo commit triển khai. Mã triển khai sau đó được lưu tại
-commit `662c9e6`. Metadata gốc được giữ nguyên, không đổi thành commit mới.
+## Kiểm tra lại
 
-## Tái tạo bảng thống kê
+Báo cáo của chính đợt full này đã được tạo từ file gộp:
 
-Sau khi cài môi trường theo README gốc:
+- [Log kết quả đã kiểm tra](diagnostics/coursework-5a3319bb699b-full-verified.log): 429 lượt được chọn, cả 297 lượt SAT đều dùng MiniSat22; có SHA-256 của file gốc. Đây là bản xuất từ JSONL, không phải transcript terminal trực tiếp.
+- [Tổng hợp và chẩn đoán](diagnostics/coursework-5a3319bb699b-full-report.md): bảng chất lượng nghiệm, runtime và lịch sử khôi phục.
+- [Summary theo cấu hình](summary/coursework-5a3319bb699b-full-methods.csv), [theo đồ thị](summary/coursework-5a3319bb699b-full-instances.csv), [theo nhóm GEOM](summary/coursework-5a3319bb699b-full-classes.csv).
+- [Tách backend thực tế](summary/coursework-5a3319bb699b-full-backends.csv), [các lượt khôi phục](summary/coursework-5a3319bb699b-full-recoveries.csv), [chẩn đoán JSON](diagnostics/coursework-5a3319bb699b-full-diagnostics.json).
+
+Chất lượng nghiệm dùng đủ 33 đồ thị. Các cột `paired_*` về runtime dùng
+cùng 29 đồ thị cho cả 13 cấu hình, loại bốn đồ thị có lượt đo lại trên Linux
+để giữ môi trường Windows chung cho so sánh. Gap là khoảng cách tới
+nghiệm tốt nhất ghi nhận trên từng đồ thị; chỉ coi là gap tối ưu khi đồ
+thị đó đã được chứng minh tối ưu. Chỉ có một lần lặp/seed.
+
+Tạo lại toàn bộ summary và chẩn đoán (có kiểm tra dữ liệu trước khi xuất):
 
 ```powershell
-.venv/Scripts/python.exe scripts/summarize_results.py --input results/raw/all-configs-geoms-verified.jsonl --output results/summary/recomputed-methods.csv
-.venv/Scripts/python.exe scripts/summarize_results.py --input results/raw/all-configs-geoms-verified.jsonl --group-by instance --output results/summary/recomputed-instances.csv
+.venv/Scripts/python.exe scripts/build_full_report.py
 ```
 
-CSV giữ riêng từng trạng thái, số lượt có incumbent và loại lỗi. Peak RSS
-để trống vì chưa đo; `ram_bytes` trong metadata là dung lượng RAM máy.
-Chọn tên CSV mới vì script bảo vệ file đã tồn tại.
+Từ thư mục gốc repo:
 
-## Lịch sử kiểm tra bổ sung
+```powershell
+.venv/Scripts/python.exe scripts/check_full_results.py
+```
 
-Không gộp tất cả `raw/*.jsonl` thành một tập thống kê: các file sau là những
-lượt chạy thử riêng, có instance/cấu hình trùng nhau và có lượt chưa đầy đủ.
+Lệnh chỉ đọc file, xác nhận lại nghiệm/checksum/ma trận và thông số, kiểm
+tra rõ các lượt đổi backend/môi trường. Không tạo thêm artifact.
 
-| File JSONL trong `raw/` | Số lượt | Phạm vi và tình trạng |
-| --- | ---: | --- |
-| `all-configs-default-setup.jsonl` | 8 | Kiểm tra lệnh đầy đủ có setup trên GEOM20b; cả 8 OPTIMAL |
-| `all-geom20b-integration.jsonl` | 8 | Kiểm tra tích hợp GEOM20b; cả 8 OPTIMAL |
-| `all-examples-integration.jsonl` | 48 | 6 ví dụ viết tay x 8 cấu hình; cả 48 OPTIMAL |
-| `all-pipeline-smoke.jsonl` | 48 | Kiểm tra pipeline trên 6 ví dụ; cả 48 OPTIMAL |
-| `cp-sat-kmt-verified.jsonl` | 33 | Lượt CP-SAT trước đó, 3 giây; 18 OPTIMAL, 15 FEASIBLE |
-| `cp-sat-kmt.jsonl` | 33 | Lượt CP-SAT ban đầu, 3 giây; 20 OPTIMAL, 13 FEASIBLE; trước khi chuẩn hóa LF |
-| `all-geoms-kmt.jsonl` | 32 | Lượt bị dừng, chỉ có 4 instance; 4 ERROR do runtime Community trước khi nâng Studio |
-| `all-triangle-integration.jsonl` | 8 | Kiểm tra lúc đang phát triển; có 1 lỗi tham số CP Optimizer, sau đó đã sửa |
-| `check-current-all-74806449.jsonl` | 8 | Kiểm tra trước khi triển khai đủ adapter; 7 NOT_IMPLEMENTED, 1 FEASIBLE |
+## Chạy lại bốn lượt bằng MiniSat22
 
-Các CSV smoke trong `summary/` tương ứng với các lượt kiểm tra này.
-`environment-kmt.json` và `environment-all-configs.json` là các kiểm tra
-môi trường cũ; `cplex-capacity-probe.log` là log thử runtime Studio. Không
-dùng những file này thay cho bộ đầy đủ và môi trường cuối ở bảng đầu.
+Từ thư mục gốc repo trên Windows, dùng Docker Desktop ở chế độ Linux
+containers (đã kiểm tra chạy được trên máy này):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/rerun_full_minisat22_docker.ps1 -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/rerun_full_minisat22_docker.ps1 -Apply
+```
+
+Script dựng image có PySAT 1.9.dev21, chạy tuần tự đúng bốn lượt cần phục
+hồi, timeout tìm kiếm **90s/lượt**, seed **47**, **1 worker**, không timeout
+build. Chỉ cập nhật full khi cả bốn lượt thành công và toàn bộ 429 kết quả
+vượt kiểm tra; sau đó tạo lại summary/diagnostics. TIMEOUT có nghiệm hợp lệ
+được chấp nhận; crash/ERROR không được thay vào full. File nguồn đổi trong
+lúc chạy thì script từ chối ghi đè. Wrapper ngăn Windows sleep trong lúc
+chạy và khôi phục trạng thái sau khi kết thúc.
+
+Bỏ `-Apply` để xuất một file ứng viên trong diagnostics mà giữ nguyên
+file full. Có thể chạy lại lệnh `-Apply` để đo lại đúng bốn lượt Linux;
+các kết quả bị thay vẫn được giữ trong lịch sử.
+
+File JSONL chứa đầy đủ coloring, objective/bound, thời gian build/solve/wall,
+kích thước mô hình, thông tin SAT, môi trường và lịch sử khôi phục. Những
+JSONL từng giai đoạn, CSV cũ, smoke test, log thử và kết quả cũ khác đã được
+dọn theo yêu cầu sau khi file gộp vượt qua kiểm tra. Các đường dẫn log cũ
+trong lịch sử là thông tin nguồn; nội dung trace cần thiết đã được nhúng
+vào file gộp. README và các file `.gitkeep` là tài liệu/cấu trúc thư mục,
+không phải các bộ kết quả khác.

@@ -13,7 +13,7 @@ Thành viên: **Tiến**, **Nghĩa**, **Thắng**. Mọi lượt chạy benchmar
 | `src/bcp_bench/benchmark.py` | Điều phối chạy, ghi JSONL |
 | `scripts/run_benchmark.py`, `scripts/check_environment.py` | CLI chạy, kiểm tra package/executable/license |
 | `tests/test_graph_and_validator.py`, `tests/test_benchmark.py` | Test tương ứng |
-| `data/examples/`, `data/benchmark*/` | 6 ví dụ nhỏ; 51 benchmark gồm GEOM, MS-CAP và random; nguồn, license, manifest |
+| `data/examples/`, `data/benchmark*/` | 6 ví dụ nhỏ; 33 benchmark GEOM; nguồn, license, manifest |
 | Môi trường | Cài và kích hoạt license CPLEX, CP Optimizer, Gurobi sớm; chạy toàn bộ benchmark |
 
 ## Nghĩa: SAT (4 cấu hình) và tổng hợp kết quả
@@ -49,14 +49,16 @@ Thành viên: **Tiến**, **Nghĩa**, **Thắng**. Mọi lượt chạy benchmar
 
 ## Checklist chạy benchmark (máy Tiến)
 
-Tình trạng triển khai trên `kmt`: nền tảng, 16 cấu hình SAT (4 encoding ×
-repeated/incremental × descending/binary), 4 cấu hình CP/MIP, test và tổng
-hợp CSV. `run_all.py` mặc định chọn toàn bộ 51 đồ thị benchmark; dùng
-`--dry-run` để xem danh sách/số lượt. Ma trận trong `report/sat_expansion_plan.md`. Kiểm tra lịch sử
-33 instance x 8 cấu hình, một lần lặp và 1 giây tìm kiếm/lượt đã hoàn tất:
-264 kết quả có nghiệm hợp lệ, không có lỗi. Quy trình và bảng đếm trạng thái
-nằm trong `report/experiment_protocol.md`. Checklist dưới đây vẫn áp dụng
-cho lượt thực nghiệm chính thức dài hơn và báo cáo theo mẫu môn học.
+Ma trận hiện tại: **9 SAT + 4 CP/MIP = 13**. Ba encoding pairwise/order/hybrid
+với repeated descending, incremental descending và incremental binary.
+`scripts/run_coursework_13.py` hoàn tất 8 cấu hình BTL gốc trên toàn bộ
+33 GEOM trước, rồi chạy 5 SAT bổ sung. Dùng `--baseline-only` để chỉ chạy
+phần gốc; `--dry-run` xem kế hoạch. Mặc định seed 47, 90s tìm kiếm, một lần
+lặp, một worker; build không giới hạn.
+
+Đợt full gần nhất đủ 429 lượt, cả 297 lượt SAT đều dùng MiniSat22.
+Xem [kết quả và lịch sử khôi phục](results/README.md); bốn lượt Linux cần
+được tách khỏi so sánh runtime với Windows.
 
 - [ ] Ghi cấu hình máy (CPU, RAM, OS) và phiên bản solver vào JSONL và báo cáo
 - [ ] Dùng cùng số luồng cho mọi cấu hình (giới hạn Gurobi/CPLEX cho công bằng với SAT)

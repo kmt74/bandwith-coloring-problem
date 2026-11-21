@@ -13,6 +13,7 @@ from ._common import prepare, trivial_result
 from .result_types import SolverResult
 
 SAT_BACKEND = "m22"
+SAT_TIMEOUT_POLICY = "thread-interrupt"
 ENCODERS = {"pairwise": encode_pairwise, "sequential": encode_sequential,
             "order": encode_order_threshold, "hybrid": encode_hybrid}
 SEARCH_STRATEGIES = ("descending", "binary")
@@ -32,7 +33,7 @@ def timed_solve(solver, assumptions, seconds):
 
 
 def solve_sat(graph, *, incremental, encoding="pairwise", time_limit_s=60.0,
-              num_workers=1, random_seed=42, upper_bound=None, search_strategy="descending"):
+              num_workers=1, random_seed=42, upper_bound=None, search_strategy="descending", backend=SAT_BACKEND):
     start = time.perf_counter()
     from pysat.solvers import Solver
 
@@ -41,6 +42,8 @@ def solve_sat(graph, *, incremental, encoding="pairwise", time_limit_s=60.0,
         raise ValueError(f"encoding must be one of {tuple(ENCODERS)}")
     if search_strategy not in SEARCH_STRATEGIES:
         raise ValueError(f"search_strategy must be one of {SEARCH_STRATEGIES}")
+    if backend not in ("m22", "mgh"):
+        raise ValueError("backend must be m22 or mgh")
     if num_workers != 1:
         raise ValueError("SAT configurations support exactly one worker")
     build_time = time.perf_counter() - start
@@ -65,7 +68,7 @@ def solve_sat(graph, *, incremental, encoding="pairwise", time_limit_s=60.0,
                             num_constraints=max_clauses,
                             num_sat_calls=attempts,
                             wall_time_s=time.perf_counter() - start,
-                            message=f"MiniSat22; {search_strategy}; {attempts} decision calls. {message}")
+                            message=f"{'MiniSat22' if backend == 'm22' else 'MiniSatGH'}; {search_strategy}; {attempts} decision calls. {message}")
 
     try:
         while objective > lower:
@@ -80,7 +83,7 @@ def solve_sat(graph, *, incremental, encoding="pairwise", time_limit_s=60.0,
                     solver.delete()
                     solver = None
                 enc = ENCODERS[encoding](graph, domain if incremental else limit)
-                solver = Solver(name=SAT_BACKEND, bootstrap_with=enc.clauses)
+                solver = Solver(name=backend, bootstrap_with=enc.clauses)
                 # Seed controls initial polarities; no random seed API is assumed.
                 solver.set_phases([v if rng.getrandbits(1) else -v
                                    for v in range(1, enc.num_variables + 1)])

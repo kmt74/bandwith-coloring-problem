@@ -145,3 +145,12 @@ def test_binary_search_budget_is_shared_between_calls(monkeypatch):
     assert remaining_budgets == [.25]
     assert result.status == "TIMEOUT" and result.best_bound == 4 and result.objective == 5
     assert result.num_sat_calls == 1
+
+@pytest.mark.parametrize("solve", SEARCHES)
+@pytest.mark.parametrize("encoding", ["pairwise", "order", "hybrid"])
+@pytest.mark.parametrize("strategy", STRATEGIES)
+def test_explicit_minisatgh_backend_matches_brute_force(solve, encoding, strategy):
+    result = solve(IMPROVEMENT, encoding=encoding, search_strategy=strategy, backend="mgh", time_limit_s=2)
+    assert result.status == "OPTIMAL" and result.objective == result.best_bound == brute_optimum(IMPROVEMENT)
+    assert result.message.startswith("MiniSatGH;")
+    validate_coloring(IMPROVEMENT, result.coloring, result.objective)

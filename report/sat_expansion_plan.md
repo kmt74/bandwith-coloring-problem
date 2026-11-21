@@ -1,5 +1,9 @@
 # Kế hoạch triển khai 16 cấu hình SAT
 
+> Tài liệu lịch sử của đợt mở rộng ban đầu. Bộ benchmark hiện tại chỉ đăng
+> ký **9 SAT + 4 CP/MIP trên 33 GEOM**; các số liệu và ma trận bên dưới
+> không còn là cấu hình chạy mặc định. Xem [quy trình hiện tại](experiment_protocol.md).
+
 Phạm vi đã chốt: 4 encoding × 2 cách sử dụng solver × 2 cách tìm mức màu
 = 16 SAT, cộng 4 engine CP/MIP thành 20 cấu hình. Backend chung là MiniSat22;
 phản chiếu được dành cho công việc tiếp theo. Dataset hiện đã mở rộng và tinh
