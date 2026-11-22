@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-21T06:41:36.757669+00:00",
+  "generated_at_utc": "2026-11-22T13:25:34.711963+00:00",
   "input": "results\\raw\\coursework-5a3319bb699b-full.jsonl",
   "input_sha256": "4bd4700e1af45f6272e3c81cc0d7fd4d493a10f273878b31a89063c5c5bf10de",
   "validation": {
@@ -9,7 +9,7 @@
     "validated_incumbents": 429,
     "checks": [
       "complete graph/method/repeat matrix",
-      "seed=47, search=90s, workers=1",
+      "seed=47, search=90.0s, workers=1",
       "dataset checksums",
       "independent coloring validation",
       "solver result contracts",
@@ -23,7 +23,7 @@
     "methods": 13,
     "repeats": 1,
     "seed": 47,
-    "search_limit_s": 90,
+    "search_limit_s": 90.0,
     "workers": 1,
     "model_build_timeout_s": null,
     "run_ids": 8
@@ -43,6 +43,8 @@
   "recovery": {
     "jobs": [
       {
+        "experiment_id": "coursework-5a3319bb699b",
+        "seed": 47,
         "instance_id": "GEOM90b",
         "method": "sat-order-repeated",
         "reason": "minisat22_linux_rerun",
@@ -64,6 +66,8 @@
         "retained_history_entries": 6
       },
       {
+        "experiment_id": "coursework-5a3319bb699b",
+        "seed": 47,
         "instance_id": "GEOM100a",
         "method": "sat-hybrid-incremental",
         "reason": "minisat22_linux_rerun",
@@ -85,6 +89,8 @@
         "retained_history_entries": 3
       },
       {
+        "experiment_id": "coursework-5a3319bb699b",
+        "seed": 47,
         "instance_id": "GEOM110b",
         "method": "sat-hybrid-incremental",
         "reason": "system_standby_contaminated_timing",
@@ -106,6 +112,8 @@
         "retained_history_entries": 1
       },
       {
+        "experiment_id": "coursework-5a3319bb699b",
+        "seed": 47,
         "instance_id": "GEOM80b",
         "method": "sat-hybrid-incremental-binary",
         "reason": "minisat22_linux_rerun",
@@ -127,6 +135,8 @@
         "retained_history_entries": 3
       },
       {
+        "experiment_id": "coursework-5a3319bb699b",
+        "seed": 47,
         "instance_id": "GEOM90a",
         "method": "sat-hybrid-incremental-binary",
         "reason": "minisat22_linux_rerun",

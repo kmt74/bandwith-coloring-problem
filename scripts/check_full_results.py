@@ -10,17 +10,20 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from bcp_bench.result_audit import verify
-from bcp_bench.benchmark import BASELINE_METHODS, COURSEWORK_13_EXTENSIONS, METHODS
+from bcp_bench.benchmark import BASELINE_METHODS, COURSEWORK_13_EXTENSIONS, METHODS, validate_settings
 from bcp_bench.datasets import discover_instances
 from bcp_bench.summary import load_records
 from bcp_bench.weighted_graph import load_graph
 
 
-def check(path):
+def check(path, *, seed=None, time_limit_s=None):
     rows = load_records([path])
     graph_paths = {load_graph(p).id: p for p in discover_instances("all")}
     ids = set(graph_paths)
     methods = (*BASELINE_METHODS, *COURSEWORK_13_EXTENSIONS)
+    seed = rows[0]["seed"] if seed is None else seed
+    time_limit_s = rows[0]["time_limit_s"] if time_limit_s is None else time_limit_s
+    validate_settings(methods, 1, time_limit_s, seed, 1)
     expected = {(identity, method, 0) for identity in ids for method in methods}
     actual = {(r["instance_id"], r["method"], r["repeat"]) for r in rows}
     if actual != expected or len(rows) != len(expected):
@@ -28,7 +31,7 @@ def check(path):
     originals = []
     portable_rows = []
     for row in rows:
-        if (row["seed"], row["time_limit_s"], row["num_workers"]) != (47, 90, 1):
+        if (row["seed"], row["time_limit_s"], row["num_workers"]) != (seed, time_limit_s, 1):
             raise ValueError("Unexpected seed, search budget, or worker count")
         if row["solve_time_s"] > row["time_limit_s"] + 30:
             raise ValueError("Timing exceeds the expected search budget tolerance")
@@ -68,9 +71,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", nargs="?", type=Path,
                         default=ROOT / "results/raw/coursework-5a3319bb699b-full.jsonl")
+    parser.add_argument("--seed", type=int, help="Require this seed; otherwise infer one uniform seed")
+    parser.add_argument("--time-limit", type=float, help="Require this search budget; otherwise infer it")
     args = parser.parse_args()
     try:
-        rows = check(args.input)
+        rows = check(args.input, seed=args.seed, time_limit_s=args.time_limit)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.error(str(exc))
     print(f"VERIFIED {len(rows)} unique jobs; all incumbents independently validated.")

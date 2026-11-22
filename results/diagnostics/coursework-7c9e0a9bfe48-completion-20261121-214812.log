@@ -1,0 +1,249 @@
+Phase 1/2: baseline; skip 264 completed, run 0 missing
+Phase 2/2: extended; skip 0 completed, run 165 missing
+Settings preserved: seed=74, repeats=1, time-limit=90s, workers=1
+Each solver runs in a separate process; model building has no timeout.
+Solver failures remain ERROR records; other jobs and the extension phase will still be attempted.
+REPAIR PLAN coursework-7c9e0a9bfe48-baseline.jsonl: 18 affected jobs; all other 246 records retained.
+  REPAIR GEOM100a sat-order-repeated reasons=solver_error standby_overlap=0.000s
+  REPAIR GEOM120a cplex-mip reasons=system_standby_contaminated_timing,search_budget_outlier standby_overlap=3324.515s
+  REPAIR GEOM80 gurobi-mip reasons=system_standby_contaminated_timing standby_overlap=6.383s
+  REPAIR GEOM80a sat-pairwise-incremental reasons=system_standby_contaminated_timing standby_overlap=83.626s
+  REPAIR GEOM80a sat-order-repeated reasons=system_standby_contaminated_timing standby_overlap=4.573s
+  REPAIR GEOM80a sat-order-incremental reasons=system_standby_contaminated_timing standby_overlap=8.043s
+  REPAIR GEOM80a cplex-cp reasons=system_standby_contaminated_timing standby_overlap=107.975s
+  REPAIR GEOM80a cplex-mip reasons=system_standby_contaminated_timing,search_budget_outlier standby_overlap=780.982s
+  REPAIR GEOM80a gurobi-mip reasons=system_standby_contaminated_timing standby_overlap=0.327s
+  REPAIR GEOM80b cplex-mip reasons=system_standby_contaminated_timing standby_overlap=72.909s
+  REPAIR GEOM90 sat-pairwise-repeated reasons=system_standby_contaminated_timing standby_overlap=3.178s
+  REPAIR GEOM90 cplex-mip reasons=system_standby_contaminated_timing,search_budget_outlier standby_overlap=152.079s
+  REPAIR GEOM90a sat-pairwise-incremental reasons=system_standby_contaminated_timing standby_overlap=6.420s
+  REPAIR GEOM90a sat-order-repeated reasons=system_standby_contaminated_timing,search_budget_outlier standby_overlap=179.680s
+  REPAIR GEOM90a gurobi-mip reasons=system_standby_contaminated_timing,search_budget_outlier standby_overlap=66.737s
+  REPAIR GEOM90b sat-pairwise-repeated reasons=system_standby_contaminated_timing,search_budget_outlier standby_overlap=64.652s
+  REPAIR GEOM90b sat-order-repeated reasons=system_standby_contaminated_timing standby_overlap=19.372s
+  REPAIR GEOM90b sat-order-incremental reasons=system_standby_contaminated_timing standby_overlap=40.479s
+REPAIR START GEOM100a sat-order-repeated attempt=1 runtime=Linux
+GEOM100a sat-order-repeated TIMEOUT 67
+REPAIR RESULT GEOM100a sat-order-repeated TIMEOUT objective=67 build=2.179s solve=90.001s wall=92.835s
+REPAIR START GEOM120a cplex-mip attempt=1 runtime=Windows
+REPAIR RESULT GEOM120a cplex-mip FEASIBLE objective=112 build=0.555s solve=94.571s wall=95.428s
+REPAIR START GEOM80 gurobi-mip attempt=1 runtime=Windows
+REPAIR RESULT GEOM80 gurobi-mip OPTIMAL objective=41 build=0.184s solve=81.606s wall=82.125s
+REPAIR START GEOM80a sat-pairwise-incremental attempt=1 runtime=Windows
+REPAIR RESULT GEOM80a sat-pairwise-incremental TIMEOUT objective=66 build=0.390s solve=90.054s wall=90.872s
+REPAIR START GEOM80a sat-order-repeated attempt=1 runtime=Windows
+REPAIR RESULT GEOM80a sat-order-repeated OPTIMAL objective=63 build=0.764s solve=3.194s wall=4.244s
+REPAIR START GEOM80a sat-order-incremental attempt=1 runtime=Windows
+REPAIR RESULT GEOM80a sat-order-incremental OPTIMAL objective=63 build=0.046s solve=9.204s wall=9.479s
+REPAIR START GEOM80a cplex-cp attempt=1 runtime=Windows
+REPAIR RESULT GEOM80a cplex-cp FEASIBLE objective=63 build=0.665s solve=90.461s wall=91.410s
+REPAIR START GEOM80a cplex-mip attempt=1 runtime=Windows
+REPAIR RESULT GEOM80a cplex-mip FEASIBLE objective=82 build=0.157s solve=91.658s wall=92.023s
+REPAIR START GEOM80a gurobi-mip attempt=1 runtime=Windows
+REPAIR RESULT GEOM80a gurobi-mip FEASIBLE objective=73 build=0.420s solve=90.027s wall=90.744s
+REPAIR START GEOM80b cplex-mip attempt=1 runtime=Windows
+REPAIR RESULT GEOM80b cplex-mip FEASIBLE objective=71 build=0.160s solve=91.794s wall=92.226s
+REPAIR START GEOM90 sat-pairwise-repeated attempt=1 runtime=Windows
+REPAIR RESULT GEOM90 sat-pairwise-repeated TIMEOUT objective=46 build=1.074s solve=90.009s wall=91.456s
+REPAIR START GEOM90 cplex-mip attempt=1 runtime=Windows
+REPAIR RESULT GEOM90 cplex-mip FEASIBLE objective=52 build=0.093s solve=90.101s wall=90.460s
+REPAIR START GEOM90a sat-pairwise-incremental attempt=1 runtime=Windows
+REPAIR RESULT GEOM90a sat-pairwise-incremental TIMEOUT objective=64 build=0.632s solve=90.021s wall=91.081s
+REPAIR START GEOM90a sat-order-repeated attempt=1 runtime=Windows
+REPAIR RESULT GEOM90a sat-order-repeated OPTIMAL objective=63 build=1.186s solve=8.177s wall=9.683s
+REPAIR START GEOM90a gurobi-mip attempt=1 runtime=Windows
+REPAIR RESULT GEOM90a gurobi-mip FEASIBLE objective=83 build=0.503s solve=90.034s wall=90.941s
+REPAIR START GEOM90b sat-pairwise-repeated attempt=1 runtime=Windows
+REPAIR RESULT GEOM90b sat-pairwise-repeated TIMEOUT objective=73 build=29.288s solve=90.003s wall=119.688s
+REPAIR START GEOM90b sat-order-repeated attempt=1 runtime=Windows
+REPAIR RESULT GEOM90b sat-order-repeated TIMEOUT objective=69 build=1.745s solve=90.009s wall=92.074s
+REPAIR START GEOM90b sat-order-incremental attempt=1 runtime=Windows
+REPAIR RESULT GEOM90b sat-order-incremental TIMEOUT objective=69 build=0.084s solve=90.014s wall=90.379s
+REPAIRED 18 jobs in coursework-7c9e0a9bfe48-baseline.jsonl; prior results retained in recovery_history.
+Summary: D:\Workspace\BCP\results\summary\coursework-7c9e0a9bfe48-baseline-methods.csv
+Summary: D:\Workspace\BCP\results\summary\coursework-7c9e0a9bfe48-baseline-instances.csv
+Completed baseline: 264 records in D:\Workspace\BCP\results\raw\coursework-7c9e0a9bfe48-baseline.jsonl
+GEOM100 sat-hybrid-repeated repeat=0 OPTIMAL objective=50 wall=1.3969s MiniSat22; descending; 14 decision calls. Validated incumbent meets the certified lower bound.
+GEOM100 sat-hybrid-incremental repeat=0 OPTIMAL objective=50 wall=0.4834s MiniSat22; descending; 14 decision calls. Validated incumbent meets the certified lower bound.
+GEOM100 sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=63 wall=90.5160s MiniSat22; binary; 2 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM100 sat-order-incremental-binary repeat=0 OPTIMAL objective=50 wall=0.3573s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM100 sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=50 wall=0.5257s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM100a sat-hybrid-repeated repeat=0 TIMEOUT objective=67 wall=94.3754s MiniSat22; descending; 27 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM100a sat-hybrid-incremental repeat=0 TIMEOUT objective=68 wall=90.6463s MiniSat22; descending; 26 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM100a sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=93 wall=91.3296s MiniSat22; binary; 1 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM100a sat-order-incremental-binary repeat=0 TIMEOUT objective=72 wall=90.3787s MiniSat22; binary; 3 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM100a sat-hybrid-incremental-binary repeat=0 TIMEOUT objective=72 wall=90.4280s MiniSat22; binary; 4 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM100b sat-hybrid-repeated repeat=0 TIMEOUT objective=72 wall=97.7412s MiniSat22; descending; 24 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM100b sat-hybrid-incremental repeat=0 TIMEOUT objective=72 wall=90.4841s MiniSat22; descending; 24 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM100b sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=95 wall=91.2223s MiniSat22; binary; 1 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM100b sat-order-incremental-binary repeat=0 TIMEOUT objective=73 wall=90.5137s MiniSat22; binary; 5 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM100b sat-hybrid-incremental-binary repeat=0 TIMEOUT objective=73 wall=90.4880s MiniSat22; binary; 5 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM110 sat-hybrid-repeated repeat=0 OPTIMAL objective=50 wall=1.7050s MiniSat22; descending; 15 decision calls. Validated incumbent meets the certified lower bound.
+GEOM110 sat-hybrid-incremental repeat=0 OPTIMAL objective=50 wall=0.6293s MiniSat22; descending; 15 decision calls. Validated incumbent meets the certified lower bound.
+GEOM110 sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=50 wall=90.6141s MiniSat22; binary; 3 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM110 sat-order-incremental-binary repeat=0 OPTIMAL objective=50 wall=0.5432s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM110 sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=50 wall=0.7001s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM110a sat-hybrid-repeated repeat=0 TIMEOUT objective=70 wall=95.5248s MiniSat22; descending; 27 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM110a sat-hybrid-incremental repeat=0 TIMEOUT objective=70 wall=90.5755s MiniSat22; descending; 27 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM110a sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=96 wall=91.3403s MiniSat22; binary; 1 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM110a sat-order-incremental-binary repeat=0 TIMEOUT objective=74 wall=90.3802s MiniSat22; binary; 4 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM110a sat-hybrid-incremental-binary repeat=0 TIMEOUT objective=74 wall=90.5070s MiniSat22; binary; 4 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM110b sat-hybrid-repeated repeat=0 TIMEOUT objective=78 wall=99.7607s MiniSat22; descending; 20 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM110b sat-hybrid-incremental repeat=0 TIMEOUT objective=78 wall=90.6056s MiniSat22; descending; 20 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM110b sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=97 wall=91.4683s MiniSat22; binary; 1 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM110b sat-order-incremental-binary repeat=0 TIMEOUT objective=97 wall=90.4792s MiniSat22; binary; 2 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM110b sat-hybrid-incremental-binary repeat=0 TIMEOUT objective=97 wall=90.7436s MiniSat22; binary; 2 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM120 sat-hybrid-repeated repeat=0 OPTIMAL objective=59 wall=5.5660s MiniSat22; descending; 12 decision calls. Validated incumbent meets the certified lower bound.
+GEOM120 sat-hybrid-incremental repeat=0 OPTIMAL objective=59 wall=1.7534s MiniSat22; descending; 12 decision calls. Validated incumbent meets the certified lower bound.
+GEOM120 sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=70 wall=91.2619s MiniSat22; binary; 2 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM120 sat-order-incremental-binary repeat=0 OPTIMAL objective=59 wall=1.2588s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM120 sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=59 wall=1.7043s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM120a sat-hybrid-repeated repeat=0 TIMEOUT objective=83 wall=113.4952s MiniSat22; descending; 30 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM120a sat-hybrid-incremental repeat=0 TIMEOUT objective=83 wall=90.6562s MiniSat22; descending; 30 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM120a sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=112 wall=92.0388s MiniSat22; binary; 1 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM120a sat-order-incremental-binary repeat=0 TIMEOUT objective=86 wall=90.4387s MiniSat22; binary; 4 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM120a sat-hybrid-incremental-binary repeat=0 TIMEOUT objective=86 wall=90.5328s MiniSat22; binary; 4 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM120b sat-hybrid-repeated repeat=0 TIMEOUT objective=84 wall=98.1263s MiniSat22; descending; 27 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM120b sat-hybrid-incremental repeat=0 TIMEOUT objective=86 wall=90.6610s MiniSat22; descending; 25 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM120b sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=110 wall=91.9076s MiniSat22; binary; 1 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM120b sat-order-incremental-binary repeat=0 TIMEOUT objective=110 wall=90.4898s MiniSat22; binary; 2 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM120b sat-hybrid-incremental-binary repeat=0 TIMEOUT objective=110 wall=90.5726s MiniSat22; binary; 2 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM20 sat-hybrid-repeated repeat=0 OPTIMAL objective=21 wall=0.2240s MiniSat22; descending; 3 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20 sat-hybrid-incremental repeat=0 OPTIMAL objective=21 wall=0.1983s MiniSat22; descending; 3 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20 sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=21 wall=0.3274s MiniSat22; binary; 4 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20 sat-order-incremental-binary repeat=0 OPTIMAL objective=21 wall=0.3294s MiniSat22; binary; 4 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20 sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=21 wall=0.2247s MiniSat22; binary; 4 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20a sat-hybrid-repeated repeat=0 OPTIMAL objective=20 wall=0.2718s MiniSat22; descending; 8 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20a sat-hybrid-incremental repeat=0 OPTIMAL objective=20 wall=0.3716s MiniSat22; descending; 8 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20a sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=20 wall=0.1859s MiniSat22; binary; 4 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20a sat-order-incremental-binary repeat=0 OPTIMAL objective=20 wall=0.2031s MiniSat22; binary; 4 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20a sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=20 wall=0.2271s MiniSat22; binary; 4 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20b sat-hybrid-repeated repeat=0 OPTIMAL objective=13 wall=0.2386s MiniSat22; descending; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20b sat-hybrid-incremental repeat=0 OPTIMAL objective=13 wall=0.2397s MiniSat22; descending; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20b sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=13 wall=0.2561s MiniSat22; binary; 3 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20b sat-order-incremental-binary repeat=0 OPTIMAL objective=13 wall=0.2124s MiniSat22; binary; 3 decision calls. Validated incumbent meets the certified lower bound.
+GEOM20b sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=13 wall=0.2817s MiniSat22; binary; 3 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30 sat-hybrid-repeated repeat=0 OPTIMAL objective=28 wall=0.3196s MiniSat22; descending; 9 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30 sat-hybrid-incremental repeat=0 OPTIMAL objective=28 wall=0.3899s MiniSat22; descending; 9 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30 sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=28 wall=0.2862s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30 sat-order-incremental-binary repeat=0 OPTIMAL objective=28 wall=0.2558s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30 sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=28 wall=0.2317s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30a sat-hybrid-repeated repeat=0 OPTIMAL objective=27 wall=0.2477s MiniSat22; descending; 8 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30a sat-hybrid-incremental repeat=0 OPTIMAL objective=27 wall=0.2445s MiniSat22; descending; 8 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30a sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=27 wall=0.2537s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30a sat-order-incremental-binary repeat=0 OPTIMAL objective=27 wall=0.3150s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30a sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=27 wall=0.2433s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30b sat-hybrid-repeated repeat=0 OPTIMAL objective=26 wall=0.4654s MiniSat22; descending; 2 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30b sat-hybrid-incremental repeat=0 OPTIMAL objective=26 wall=0.2790s MiniSat22; descending; 2 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30b sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=26 wall=0.2355s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30b sat-order-incremental-binary repeat=0 OPTIMAL objective=26 wall=0.2946s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM30b sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=26 wall=0.2225s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40 sat-hybrid-repeated repeat=0 OPTIMAL objective=28 wall=0.2802s MiniSat22; descending; 9 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40 sat-hybrid-incremental repeat=0 OPTIMAL objective=28 wall=0.2162s MiniSat22; descending; 9 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40 sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=28 wall=0.2686s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40 sat-order-incremental-binary repeat=0 OPTIMAL objective=28 wall=0.2515s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40 sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=28 wall=0.2348s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40a sat-hybrid-repeated repeat=0 OPTIMAL objective=37 wall=0.2787s MiniSat22; descending; 4 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40a sat-hybrid-incremental repeat=0 OPTIMAL objective=37 wall=0.2997s MiniSat22; descending; 4 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40a sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=37 wall=1.0393s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40a sat-order-incremental-binary repeat=0 OPTIMAL objective=37 wall=0.2340s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40a sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=37 wall=0.2430s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40b sat-hybrid-repeated repeat=0 OPTIMAL objective=33 wall=0.4045s MiniSat22; descending; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40b sat-hybrid-incremental repeat=0 OPTIMAL objective=33 wall=0.2979s MiniSat22; descending; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40b sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=33 wall=0.4837s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40b sat-order-incremental-binary repeat=0 OPTIMAL objective=33 wall=0.2047s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM40b sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=33 wall=0.2410s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50 sat-hybrid-repeated repeat=0 OPTIMAL objective=28 wall=0.3721s MiniSat22; descending; 9 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50 sat-hybrid-incremental repeat=0 OPTIMAL objective=28 wall=0.2607s MiniSat22; descending; 9 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50 sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=28 wall=0.2925s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50 sat-order-incremental-binary repeat=0 OPTIMAL objective=28 wall=0.2285s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50 sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=28 wall=0.2139s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50a sat-hybrid-repeated repeat=0 OPTIMAL objective=50 wall=0.7532s MiniSat22; descending; 9 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50a sat-hybrid-incremental repeat=0 OPTIMAL objective=50 wall=0.3756s MiniSat22; descending; 9 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50a sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=58 wall=90.4054s MiniSat22; binary; 2 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM50a sat-order-incremental-binary repeat=0 OPTIMAL objective=50 wall=0.4111s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50a sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=50 wall=0.4685s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50b sat-hybrid-repeated repeat=0 OPTIMAL objective=35 wall=0.4142s MiniSat22; descending; 7 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50b sat-hybrid-incremental repeat=0 OPTIMAL objective=35 wall=0.2836s MiniSat22; descending; 7 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50b sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=35 wall=23.7759s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50b sat-order-incremental-binary repeat=0 OPTIMAL objective=35 wall=0.3138s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM50b sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=35 wall=0.2638s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60 sat-hybrid-repeated repeat=0 OPTIMAL objective=33 wall=0.2585s MiniSat22; descending; 4 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60 sat-hybrid-incremental repeat=0 OPTIMAL objective=33 wall=0.2349s MiniSat22; descending; 4 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60 sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=33 wall=0.3129s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60 sat-order-incremental-binary repeat=0 OPTIMAL objective=33 wall=0.2438s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60 sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=33 wall=0.2670s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60a sat-hybrid-repeated repeat=0 OPTIMAL objective=50 wall=0.7062s MiniSat22; descending; 10 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60a sat-hybrid-incremental repeat=0 OPTIMAL objective=50 wall=0.3663s MiniSat22; descending; 10 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60a sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=59 wall=90.4401s MiniSat22; binary; 2 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM60a sat-order-incremental-binary repeat=0 OPTIMAL objective=50 wall=0.4389s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60a sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=50 wall=0.4784s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60b sat-hybrid-repeated repeat=0 OPTIMAL objective=41 wall=0.9547s MiniSat22; descending; 11 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60b sat-hybrid-incremental repeat=0 OPTIMAL objective=41 wall=0.5294s MiniSat22; descending; 11 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60b sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=51 wall=90.3971s MiniSat22; binary; 2 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM60b sat-order-incremental-binary repeat=0 OPTIMAL objective=41 wall=0.5438s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM60b sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=41 wall=0.4690s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70 sat-hybrid-repeated repeat=0 OPTIMAL objective=38 wall=0.4561s MiniSat22; descending; 7 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70 sat-hybrid-incremental repeat=0 OPTIMAL objective=38 wall=0.3073s MiniSat22; descending; 7 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70 sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=38 wall=1.3743s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70 sat-order-incremental-binary repeat=0 OPTIMAL objective=38 wall=0.2143s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70 sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=38 wall=0.2389s MiniSat22; binary; 5 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70a sat-hybrid-repeated repeat=0 OPTIMAL objective=61 wall=2.0798s MiniSat22; descending; 7 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70a sat-hybrid-incremental repeat=0 OPTIMAL objective=61 wall=1.7703s MiniSat22; descending; 7 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70a sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=67 wall=90.5266s MiniSat22; binary; 2 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM70a sat-order-incremental-binary repeat=0 OPTIMAL objective=61 wall=1.9921s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70a sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=61 wall=2.4737s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70b sat-hybrid-repeated repeat=0 OPTIMAL objective=47 wall=2.4958s MiniSat22; descending; 16 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70b sat-hybrid-incremental repeat=0 OPTIMAL objective=47 wall=1.8988s MiniSat22; descending; 16 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70b sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=48 wall=90.5055s MiniSat22; binary; 3 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM70b sat-order-incremental-binary repeat=0 OPTIMAL objective=47 wall=1.4769s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM70b sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=47 wall=1.0985s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM80 sat-hybrid-repeated repeat=0 OPTIMAL objective=41 wall=0.6917s MiniSat22; descending; 13 decision calls. Validated incumbent meets the certified lower bound.
+GEOM80 sat-hybrid-incremental repeat=0 OPTIMAL objective=41 wall=0.2741s MiniSat22; descending; 13 decision calls. Validated incumbent meets the certified lower bound.
+GEOM80 sat-pairwise-incremental-binary repeat=0 OPTIMAL objective=41 wall=12.2217s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM80 sat-order-incremental-binary repeat=0 OPTIMAL objective=41 wall=0.3084s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM80 sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=41 wall=0.2902s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM80a sat-hybrid-repeated repeat=0 OPTIMAL objective=63 wall=10.6343s MiniSat22; descending; 20 decision calls. Validated incumbent meets the certified lower bound.
+GEOM80a sat-hybrid-incremental repeat=0 OPTIMAL objective=63 wall=10.0155s MiniSat22; descending; 20 decision calls. Validated incumbent meets the certified lower bound.
+GEOM80a sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=82 wall=90.7191s MiniSat22; binary; 1 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM80a sat-order-incremental-binary repeat=0 OPTIMAL objective=63 wall=17.9992s MiniSat22; binary; 7 decision calls. Validated incumbent meets the certified lower bound.
+GEOM80a sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=63 wall=10.9968s MiniSat22; binary; 7 decision calls. Validated incumbent meets the certified lower bound.
+GEOM80b sat-hybrid-repeated repeat=0 OPTIMAL objective=60 wall=7.4345s MiniSat22; descending; 12 decision calls. Validated incumbent meets the certified lower bound.
+GEOM80b sat-hybrid-incremental repeat=0 OPTIMAL objective=60 wall=3.4261s MiniSat22; descending; 12 decision calls. Validated incumbent meets the certified lower bound.
+GEOM80b sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=71 wall=90.6625s MiniSat22; binary; 2 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM80b sat-order-incremental-binary repeat=0 ERROR objective=None wall=2.5048s IsolatedSolverError: Solver process exited with code 3221225477 (0xC0000005); diagnostic log: D:\Workspace\BCP\results\diagnostics\isolated\sat-order-incremental-binary-aa8ee0aa2806.log
+GEOM80b sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=60 wall=6.1438s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM90 sat-hybrid-repeated repeat=0 OPTIMAL objective=46 wall=0.5883s MiniSat22; descending; 7 decision calls. Validated incumbent meets the certified lower bound.
+GEOM90 sat-hybrid-incremental repeat=0 OPTIMAL objective=46 wall=0.3370s MiniSat22; descending; 7 decision calls. Validated incumbent meets the certified lower bound.
+GEOM90 sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=46 wall=90.5058s MiniSat22; binary; 4 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM90 sat-order-incremental-binary repeat=0 OPTIMAL objective=46 wall=0.3421s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM90 sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=46 wall=0.3811s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM90a sat-hybrid-repeated repeat=0 OPTIMAL objective=63 wall=13.7081s MiniSat22; descending; 22 decision calls. Validated incumbent meets the certified lower bound.
+GEOM90a sat-hybrid-incremental repeat=0 OPTIMAL objective=63 wall=11.5636s MiniSat22; descending; 22 decision calls. Validated incumbent meets the certified lower bound.
+GEOM90a sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=84 wall=90.9224s MiniSat22; binary; 1 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM90a sat-order-incremental-binary repeat=0 OPTIMAL objective=63 wall=12.3368s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM90a sat-hybrid-incremental-binary repeat=0 OPTIMAL objective=63 wall=8.7093s MiniSat22; binary; 6 decision calls. Validated incumbent meets the certified lower bound.
+GEOM90b sat-hybrid-repeated repeat=0 OPTIMAL objective=69 wall=79.8695s MiniSat22; descending; 23 decision calls. Validated incumbent meets the certified lower bound.
+GEOM90b sat-hybrid-incremental repeat=0 TIMEOUT objective=69 wall=90.4014s MiniSat22; descending; 23 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM90b sat-pairwise-incremental-binary repeat=0 TIMEOUT objective=91 wall=90.8339s MiniSat22; binary; 1 decision calls. Interrupted without a proof; keeping validated incumbent.
+GEOM90b sat-order-incremental-binary repeat=0 OPTIMAL objective=69 wall=56.0782s MiniSat22; binary; 7 decision calls. Validated incumbent meets the certified lower bound.
+GEOM90b sat-hybrid-incremental-binary repeat=0 TIMEOUT objective=70 wall=90.4834s MiniSat22; binary; 7 decision calls. Interrupted without a proof; keeping validated incumbent.
+REPAIR PLAN coursework-7c9e0a9bfe48-extended.jsonl: 1 affected jobs; all other 164 records retained.
+  REPAIR GEOM80b sat-order-incremental-binary reasons=solver_error standby_overlap=0.000s
+REPAIR START GEOM80b sat-order-incremental-binary attempt=1 runtime=Linux
+GEOM80b sat-order-incremental-binary OPTIMAL 60
+REPAIR RESULT GEOM80b sat-order-incremental-binary OPTIMAL objective=60 build=0.070s solve=3.206s wall=3.996s
+REPAIRED 1 jobs in coursework-7c9e0a9bfe48-extended.jsonl; prior results retained in recovery_history.
+Summary: D:\Workspace\BCP\results\summary\coursework-7c9e0a9bfe48-extended-methods.csv
+Summary: D:\Workspace\BCP\results\summary\coursework-7c9e0a9bfe48-extended-instances.csv
+Completed extended: 165 records in D:\Workspace\BCP\results\raw\coursework-7c9e0a9bfe48-extended.jsonl
+Wrote D:\Workspace\BCP\results\summary\coursework-7c9e0a9bfe48-full-methods.csv
+Wrote D:\Workspace\BCP\results\summary\coursework-7c9e0a9bfe48-full-instances.csv
+Wrote D:\Workspace\BCP\results\summary\coursework-7c9e0a9bfe48-full-classes.csv
+Wrote D:\Workspace\BCP\results\summary\coursework-7c9e0a9bfe48-full-backends.csv
+Wrote D:\Workspace\BCP\results\summary\coursework-7c9e0a9bfe48-full-recoveries.csv
+Wrote D:\Workspace\BCP\results\diagnostics\coursework-7c9e0a9bfe48-full-diagnostics.json
+Wrote D:\Workspace\BCP\results\diagnostics\coursework-7c9e0a9bfe48-full-report.md
+Wrote D:\Workspace\BCP\results\diagnostics\coursework-7c9e0a9bfe48-full-verified.log
+Verified 429 jobs. Paired runtime: 31 graphs; excluded: GEOM100a, GEOM80b.
+FULL COMPLETE: D:\Workspace\BCP\results\raw\coursework-7c9e0a9bfe48-full.jsonl; all 429 jobs validated; summaries/diagnostics/log saved.

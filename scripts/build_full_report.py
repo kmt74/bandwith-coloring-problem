@@ -89,7 +89,7 @@ def build_tables(rows):
             **statuses(group), "best_known_objective": best_known[identity],
             "proven_optimum": next(iter(optima)) if optima else None,
             "strongest_reported_lower_bound": max(r.get("best_bound") or 0 for r in group),
-            "best_known_methods": ";".join(sorted(r["method"] for r in group if r["objective"] == best_known[identity])),
+            "best_known_methods": ";".join(sorted({r["method"] for r in group if r["objective"] == best_known[identity]})),
             "backend_recovery_jobs": sum(bool(r.get("recovery_backend_change")) for r in group),
             "environment_recovery_jobs": sum(bool(r.get("recovery_environment_change")) for r in group),
             "in_paired_runtime_cohort": identity in cohort,
@@ -104,7 +104,8 @@ def build_tables(rows):
         if not history:
             continue
         old = history[0]
-        recoveries.append({"instance_id": row["instance_id"], "method": row["method"],
+        recoveries.append({"experiment_id": row.get("experiment_id", ""), "seed": row.get("seed"),
+            "instance_id": row["instance_id"], "method": row["method"],
             "reason": row["recovery_reason"], "old_status": old["status"], "new_status": row["status"],
             "old_backend": backend(old), "new_backend": backend(row), "objective": row["objective"],
             "old_build_time_s": old["build_time_s"], "new_build_time_s": row["build_time_s"],
@@ -122,15 +123,16 @@ def build_tables(rows):
 def diagnostic_report(rows, tables, cohort, excluded, raw_path):
     history = [old for row in rows for old in row.get("recovery_history", [])]
     initial = [row.get("recovery_history", [row])[0] for row in rows]
+    settings = {"seed": rows[0]["seed"], "search_limit_s": rows[0]["time_limit_s"], "workers": rows[0]["num_workers"]}
     return {"schema_version": 1, "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "input": str(raw_path.relative_to(ROOT)) if raw_path.is_relative_to(ROOT) else str(raw_path),
         "input_sha256": hashlib.sha256(raw_path.read_bytes()).hexdigest(),
         "validation": {"passed": True, "unique_jobs": len(rows), "validated_incumbents": len(rows),
-            "checks": ["complete graph/method/repeat matrix", "seed=47, search=90s, workers=1", "dataset checksums",
+            "checks": ["complete graph/method/repeat matrix", f"seed={settings['seed']}, search={settings['search_limit_s']}s, workers={settings['workers']}", "dataset checksums",
                        "independent coloring validation", "solver result contracts", "cross-method optimum and bound consistency",
                        "documented backend/environment recovery", "no remaining excessive search-time outliers"]},
         "experiment": {"instances": len(tables["instances"]), "methods": len(tables["methods"]),
-            "repeats": 1, "seed": 47, "search_limit_s": 90, "workers": 1,
+            "repeats": 1, **settings,
             "model_build_timeout_s": None, "run_ids": len({r["run_id"] for r in rows})},
         "selected_statuses": statuses(rows), "initial_statuses": statuses(initial),
         "recovery": {"jobs": tables["recoveries"], "retained_native_crash_attempts": sum(r.get("error_kind") == "NATIVE_CRASH" for r in history),
@@ -218,7 +220,7 @@ def verified_log(rows, report):
         "Selected statuses: " + json.dumps(report["selected_statuses"], sort_keys=True),
         "Selected SAT backends: " + json.dumps(report["recovery"]["selected_sat_backend_counts"], sort_keys=True),
         f"Linux recovery jobs: {report['recovery']['selected_environment_recovery_jobs']}",
-        "Build unlimited; cumulative search budget 90s/job; seed 47; 1 worker.",
+        f"Build unlimited; cumulative search budget {report['experiment']['search_limit_s']}s/job; seed {report['experiment']['seed']}; {report['experiment']['workers']} worker(s).",
         "Historical failures and superseded results are preserved in recovery_history in the source JSONL.", ""]
     for row in rows:
         engine = backend(row)
@@ -232,10 +234,134 @@ def verified_log(rows, report):
     return "\n".join(lines) + "\n"
 
 
+def comparison_tables(experiments):
+    """Retain experiment identity even when separate measured runs share a seed."""
+    labels = [label for label, _ in experiments]
+    if len(labels) < 2 or len(labels) != len(set(labels)):
+        raise ValueError("Comparison requires at least two distinct experiments")
+    combined, expected = [], None
+    for label, rows in experiments:
+        keys = {(r["instance_id"], r["method"], r.get("repeat", 0)) for r in rows}
+        if not rows or len(keys) != len(rows) or (expected is not None and keys != expected):
+            raise ValueError("Experiments must contain the same complete job matrix without duplicates")
+        expected = keys
+        if len({r["seed"] for r in rows}) != 1:
+            raise ValueError("An experiment mixes seeds")
+        combined.extend({**row, "experiment_id": label} for row in rows)
+    if len({(r["time_limit_s"], r["num_workers"]) for r in combined}) != 1:
+        raise ValueError("Experiments use different search budgets or worker counts")
+    sat = [r for r in combined if r["method"].startswith("sat-")]
+    if any(backend(r) != "m22" for r in sat):
+        raise ValueError("Comparison requires MiniSat22 for every selected SAT result")
+    if len({r.get("environment", {}).get("packages", {}).get("python-sat") for r in sat}) > 1:
+        raise ValueError("Experiments use different PySAT versions")
+    by_graph = defaultdict(list)
+    for row in combined:
+        by_graph[row["instance_id"]].append(row)
+    for graph, rows in by_graph.items():
+        optima = {r["objective"] for r in rows if r["status"] == "OPTIMAL"}
+        best = min(r["objective"] for r in rows)
+        if (len({r["instance_sha256"] for r in rows}) != 1 or len(optima) > 1
+                or any(r.get("best_bound") is not None and r["best_bound"] > best for r in rows)):
+            raise ValueError(f"Cross-experiment checksum, optimum or bound conflict: {graph}")
+    tables, cohort, excluded = build_tables(combined)
+    if len({r.get("environment", {}).get("os") for r in combined if r["instance_id"] in cohort}) > 1:
+        raise ValueError("Runtime cohort mixes operating systems across experiments")
+    best_known = {graph: min(r["objective"] for r in rows) for graph, rows in by_graph.items()}
+    tables["experiments"], tables["experiment-methods"] = [], []
+    for label, _ in experiments:
+        rows = [r for r in combined if r["experiment_id"] == label]
+        for method in [None, *sorted({r["method"] for r in rows})]:
+            group = rows if method is None else [r for r in rows if r["method"] == method]
+            value = {"experiment_id": label, "seed": rows[0]["seed"], **quality(group, best_known),
+                     **runtime_stats([r for r in group if r["instance_id"] in cohort], "paired_")}
+            if method is None:
+                tables["experiments"].append(value)
+            else:
+                tables["experiment-methods"].append({"method": method, **value})
+    return tables, cohort, excluded
+
+
+def compare_reports(paths):
+    paths = [Path(p).resolve() for p in paths]
+    digests = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    if len(digests) != len(paths) or len(set(digests.values())) != len(paths):
+        raise ValueError("Do not count the same source file or a byte-identical copy twice")
+    experiments = [(p.stem.removesuffix("-full"), check(p)) for p in paths]
+    tables, cohort, excluded = comparison_tables(experiments)
+    report = {"generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "inputs": [{"path": p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p),
+                    "sha256": digests[p]} for p in paths],
+        "experiments": tables["experiments"], "selected_runs": sum(len(rows) for _, rows in experiments),
+        "seeds_in_run_order": [rows[0]["seed"] for _, rows in experiments],
+        "runtime_cohort": sorted(cohort), "excluded_instances": sorted(excluded),
+        "paired_rows": sum(r["paired_runs"] for r in tables["methods"]),
+        "checks": ["independent full validation for every input", "same graph/method/repeat matrix",
+                   "matching graph checksums", "cross-experiment optimum and bound consistency",
+                   "same search budget, workers, MiniSat22 backend and PySAT version"],
+        "limitations": ["Separate measured experiments may share a seed; do not label them three independent seeds.",
+            "Runtime uses the same graph subset for every method and experiment; quality retains all graphs.",
+            "Isolation modes differ across historical runs; adapter wall includes worker startup, so compare solve/build separately too.",
+            "Pooled means describe these measured runs; they are not confidence intervals or a universal ranking.",
+            "Best-known objective gaps are not optimality gaps unless an optimum was proved.",
+            "Sleep-event auditing is documented separately in three-experiments-audit.json."]}
+    lines = ["# Tổng hợp các lần chạy full", "",
+        f"**{len(experiments)} lần chạy, {report['selected_runs']} lượt hợp lệ.** Mỗi file full giữ riêng một đợt.",
+        "Seed theo thứ tự: " + ", ".join(map(str, report["seeds_in_run_order"])) + ". Các lần cùng seed vẫn là hai đợt đo riêng; không đổi seed hay gộp mất dòng.", "",
+        "| Lần chạy | Seed | Tổng | OPTIMAL | FEASIBLE | TIMEOUT | ERROR |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for row in tables["experiments"]:
+        lines.append(f"| [{row['experiment_id']}](../raw/{row['experiment_id']}-full.jsonl) | {row['seed']} | {row['total']} | {row['optimal']} | {row['feasible']} | {row['timeout']} | {row['error']} |")
+    lines += ["", "## Chất lượng nghiệm và runtime chung", "",
+        f"Chất lượng dùng đủ {len(tables['instances'])} đồ thị của mỗi lần; gap tính theo nghiệm tốt nhất trên từng đồ thị trong tất cả các lần.",
+        f"Runtime dùng cùng **{len(cohort)} đồ thị × {len(experiments)} lần × {len(tables['methods'])} cấu hình = {report['paired_rows']} lượt cùng môi trường**.",
+        "Loại khỏi mọi lần và mọi cấu hình các đồ thị có lượt khôi phục khác môi trường/backend: " + ", ".join(sorted(excluded)) + ".", "",
+        "| Cấu hình | Tổng | OPTIMAL | FEASIBLE | TIMEOUT | Khớp nghiệm tốt nhất | Gap TB (%) | Lượt runtime | Solve TB (s) | Build TB (s) | Wall TB (s) |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for row in tables["methods"]:
+        lines.append(f"| {row['method']} | {row['total']} | {row['optimal']} | {row['feasible']} | {row['timeout']} | {row['best_known_matches']} | {row['mean_gap_to_best_known_percent']:.3f} | {row['paired_runs']} | {row['paired_mean_solve_time_s']:.3f} | {row['paired_mean_build_time_s']:.3f} | {row['paired_mean_wall_time_s']:.3f} |")
+    lines += ["", f"Có {len(set(report['seeds_in_run_order']))} seed khác nhau trong {len(experiments)} đợt; không xem các đợt trùng seed là các seed độc lập.",
+        "Một số lượt ở đợt đầu chạy trực tiếp, các đợt sau dùng tiến trình riêng. Wall gồm chi phí khởi động worker; xem solve/build riêng và cột `paired_isolated_process_runs` khi so sánh.",
+        "TIMEOUT/FEASIBLE vẫn có nghiệm hợp lệ nhưng chưa chứng minh tối ưu. Không cộng thời gian sleep hoặc lần đo bị thay vào runtime.", "",
+        "## File tổng hợp", ""]
+    for suffix, values in tables.items():
+        lines.append(f"- [{suffix}.csv](../summary/coursework-comparison-{suffix}.csv): {len(values)} dòng.")
+    lines += ["- [Metadata và checksum](coursework-comparison-diagnostics.json).",
+              "- [Biên bản kiểm tra sleep và gộp nguồn](three-experiments-audit.json).", ""]
+    outputs = [(ROOT / "results/summary" / f"coursework-comparison-{suffix}.csv", values)
+               for suffix, values in tables.items()]
+    outputs += [(ROOT / "results/diagnostics/coursework-comparison-report.md", "\n".join(lines)),
+                (ROOT / "results/diagnostics/coursework-comparison-diagnostics.json", json.dumps(report, ensure_ascii=False, indent=2) + "\n")]
+    staged = []
+    try:
+        for target, content in outputs:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            temporary = target.with_name("." + target.name + "." + uuid.uuid4().hex[:8] + ".tmp")
+            staged.append((temporary, target))
+            if isinstance(content, str):
+                temporary.write_text(content, encoding="utf-8")
+            else:
+                write_summary(content, temporary)
+        if any(hashlib.sha256(p.read_bytes()).hexdigest() != digest for p, digest in digests.items()):
+            raise RuntimeError("Input changed while comparison was being built")
+        for temporary, target in staged:
+            temporary.replace(target)
+            print(f"Wrote {target}")
+    finally:
+        for temporary, _ in staged:
+            if temporary.exists():
+                temporary.unlink()
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=ROOT / "results/raw/coursework-5a3319bb699b-full.jsonl")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--input", type=Path, default=ROOT / "results/raw/coursework-5a3319bb699b-full.jsonl")
+    source.add_argument("--compare", nargs="+", type=Path, help="Compare complete full files, retaining each experiment and its seed")
     args = parser.parse_args(argv)
+    if args.compare:
+        return compare_reports(args.compare)
     raw = args.input.resolve()
     digest = hashlib.sha256(raw.read_bytes()).hexdigest()
     rows = check(raw)

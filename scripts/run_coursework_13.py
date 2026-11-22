@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from bcp_bench.benchmark import BASELINE_METHODS, COURSEWORK_13_EXTENSIONS
+from bcp_bench.result_audit import keep_awake
 
 
 def main(argv=None):
@@ -98,4 +99,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    with keep_awake():
+        raise SystemExit(main())

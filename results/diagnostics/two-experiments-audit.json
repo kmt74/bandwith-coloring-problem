@@ -1,0 +1,772 @@
+{
+  "experiments": [
+    {
+      "path": "results/raw/coursework-5a3319bb699b-full.jsonl",
+      "sha256": "4bd4700e1af45f6272e3c81cc0d7fd4d493a10f273878b31a89063c5c5bf10de",
+      "seed": 47,
+      "rows": 429,
+      "statuses": {
+        "TIMEOUT": 96,
+        "OPTIMAL": 268,
+        "FEASIBLE": 65
+      },
+      "recoveries": 5,
+      "selected_issues": [],
+      "standby_intervals_checked": [
+        [
+          "2026-11-19T18:24:14.444169+00:00",
+          "2026-11-19T19:16:51.422089+00:00"
+        ],
+        [
+          "2026-11-19T19:16:51.424789+00:00",
+          "2026-11-19T22:01:22.958310+00:00"
+        ],
+        [
+          "2026-11-19T22:01:52.970595+00:00",
+          "2026-11-19T22:28:49.214234+00:00"
+        ],
+        [
+          "2026-11-19T22:28:49.218549+00:00",
+          "2026-11-20T06:04:22.287706+00:00"
+        ],
+        [
+          "2026-11-20T07:47:16.338146+00:00",
+          "2026-11-20T07:50:27.489912+00:00"
+        ],
+        [
+          "2026-11-20T08:33:35.280807+00:00",
+          "2026-11-20T08:53:01.876083+00:00"
+        ],
+        [
+          "2026-11-20T08:53:01.878215+00:00",
+          "2026-11-20T11:40:43.644784+00:00"
+        ],
+        [
+          "2026-11-20T17:09:01.695102+00:00",
+          "2026-11-20T17:09:04.564954+00:00"
+        ],
+        [
+          "2026-11-20T17:09:04.567834+00:00",
+          "2026-11-20T17:38:46.774144+00:00"
+        ],
+        [
+          "2026-11-20T22:24:08.564386+00:00",
+          "2026-11-20T22:32:45.744873+00:00"
+        ],
+        [
+          "2026-11-20T22:32:45.753391+00:00",
+          "2026-11-21T04:50:47.004545+00:00"
+        ],
+        [
+          "2026-11-21T08:42:47.810013+00:00",
+          "2026-11-21T08:58:00.950411+00:00"
+        ],
+        [
+          "2026-11-21T08:58:00.954807+00:00",
+          "2026-11-21T09:38:12.329662+00:00"
+        ],
+        [
+          "2026-11-21T10:49:43.310330+00:00",
+          "2026-11-21T10:49:43.520759+00:00"
+        ],
+        [
+          "2026-11-21T10:49:43.521440+00:00",
+          "2026-11-21T10:49:49.694436+00:00"
+        ],
+        [
+          "2026-11-21T10:52:11.164477+00:00",
+          "2026-11-21T10:52:11.591435+00:00"
+        ],
+        [
+          "2026-11-21T10:52:11.593625+00:00",
+          "2026-11-21T10:52:55.093041+00:00"
+        ],
+        [
+          "2026-11-21T10:52:55.094394+00:00",
+          "2026-11-21T10:53:41.731045+00:00"
+        ],
+        [
+          "2026-11-21T10:53:41.732598+00:00",
+          "2026-11-21T10:55:34.241063+00:00"
+        ],
+        [
+          "2026-11-21T10:55:34.245032+00:00",
+          "2026-11-21T11:08:36.708009+00:00"
+        ],
+        [
+          "2026-11-21T11:16:48.107604+00:00",
+          "2026-11-21T11:18:01.016243+00:00"
+        ],
+        [
+          "2026-11-21T11:22:25.606191+00:00",
+          "2026-11-21T11:22:28.783780+00:00"
+        ],
+        [
+          "2026-11-21T11:25:31.464830+00:00",
+          "2026-11-21T11:28:03.543665+00:00"
+        ],
+        [
+          "2026-11-21T11:33:06.748309+00:00",
+          "2026-11-21T11:36:12.850610+00:00"
+        ],
+        [
+          "2026-11-21T11:40:48.507456+00:00",
+          "2026-11-21T11:41:55.244344+00:00"
+        ],
+        [
+          "2026-11-21T11:44:57.661041+00:00",
+          "2026-11-21T11:46:02.312930+00:00"
+        ],
+        [
+          "2026-11-21T11:49:03.774465+00:00",
+          "2026-11-21T11:50:03.627999+00:00"
+        ],
+        [
+          "2026-11-21T11:57:42.986444+00:00",
+          "2026-11-21T11:58:36.281126+00:00"
+        ],
+        [
+          "2026-11-21T12:01:46.855391+00:00",
+          "2026-11-21T12:01:51.130551+00:00"
+        ],
+        [
+          "2026-11-21T12:04:53.795518+00:00",
+          "2026-11-21T12:06:50.113411+00:00"
+        ],
+        [
+          "2026-11-21T12:09:53.041474+00:00",
+          "2026-11-21T12:13:00.627372+00:00"
+        ],
+        [
+          "2026-11-21T12:20:01.021532+00:00",
+          "2026-11-21T12:38:00.331829+00:00"
+        ],
+        [
+          "2026-11-21T12:38:00.334186+00:00",
+          "2026-11-21T12:38:38.693671+00:00"
+        ],
+        [
+          "2026-11-21T12:48:17.073870+00:00",
+          "2026-11-21T12:53:06.604009+00:00"
+        ],
+        [
+          "2026-11-21T12:56:10.293286+00:00",
+          "2026-11-21T13:04:55.050190+00:00"
+        ],
+        [
+          "2026-11-21T13:04:55.052525+00:00",
+          "2026-11-21T13:10:16.983237+00:00"
+        ],
+        [
+          "2026-11-21T13:13:22.894195+00:00",
+          "2026-11-21T13:22:39.114525+00:00"
+        ],
+        [
+          "2026-11-21T13:25:41.549458+00:00",
+          "2026-11-21T13:46:35.959117+00:00"
+        ],
+        [
+          "2026-11-21T13:46:35.962480+00:00",
+          "2026-11-21T13:51:21.121234+00:00"
+        ],
+        [
+          "2026-11-21T14:06:31.538349+00:00",
+          "2026-11-21T14:08:13.570878+00:00"
+        ],
+        [
+          "2026-11-21T14:11:15.988348+00:00",
+          "2026-11-21T14:20:57.988354+00:00"
+        ],
+        [
+          "2026-11-21T14:20:57.991458+00:00",
+          "2026-11-21T14:34:02.750617+00:00"
+        ],
+        [
+          "2026-11-21T14:34:02.758155+00:00",
+          "2026-11-21T14:36:04.955763+00:00"
+        ],
+        [
+          "2026-11-21T17:29:29.967657+00:00",
+          "2026-11-21T18:09:03.125274+00:00"
+        ],
+        [
+          "2026-11-21T18:09:03.127857+00:00",
+          "2026-11-21T22:36:18.220885+00:00"
+        ],
+        [
+          "2026-11-21T22:36:18.224526+00:00",
+          "2026-11-22T00:35:47.243844+00:00"
+        ],
+        [
+          "2026-11-22T00:35:55.071960+00:00",
+          "2026-11-22T00:36:10.584449+00:00"
+        ],
+        [
+          "2026-11-22T04:14:35.320540+00:00",
+          "2026-11-22T04:14:35.363761+00:00"
+        ],
+        [
+          "2026-11-22T04:15:18.408738+00:00",
+          "2026-11-22T04:46:33.225892+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "results/raw/coursework-7c9e0a9bfe48-full.jsonl",
+      "sha256": "c462fea1811b086544500feb035fbe118de5714fd60df15f98526f50f7c54429",
+      "seed": 74,
+      "rows": 429,
+      "statuses": {
+        "TIMEOUT": 97,
+        "OPTIMAL": 262,
+        "FEASIBLE": 70
+      },
+      "recoveries": 19,
+      "selected_issues": [],
+      "standby_intervals_checked": [
+        [
+          "2026-11-20T07:47:16.338146+00:00",
+          "2026-11-20T07:50:27.489912+00:00"
+        ],
+        [
+          "2026-11-20T08:33:35.280807+00:00",
+          "2026-11-20T08:53:01.876083+00:00"
+        ],
+        [
+          "2026-11-20T08:53:01.878215+00:00",
+          "2026-11-20T11:40:43.644784+00:00"
+        ],
+        [
+          "2026-11-20T17:09:01.695102+00:00",
+          "2026-11-20T17:09:04.564954+00:00"
+        ],
+        [
+          "2026-11-20T17:09:04.567834+00:00",
+          "2026-11-20T17:38:46.774144+00:00"
+        ],
+        [
+          "2026-11-20T22:24:08.564386+00:00",
+          "2026-11-20T22:32:45.744873+00:00"
+        ],
+        [
+          "2026-11-20T22:32:45.753391+00:00",
+          "2026-11-21T04:50:47.004545+00:00"
+        ],
+        [
+          "2026-11-21T08:42:47.810013+00:00",
+          "2026-11-21T08:58:00.950411+00:00"
+        ],
+        [
+          "2026-11-21T08:58:00.954807+00:00",
+          "2026-11-21T09:38:12.329662+00:00"
+        ],
+        [
+          "2026-11-21T10:49:43.310330+00:00",
+          "2026-11-21T10:49:43.520759+00:00"
+        ],
+        [
+          "2026-11-21T10:49:43.521440+00:00",
+          "2026-11-21T10:49:49.694436+00:00"
+        ],
+        [
+          "2026-11-21T10:52:11.164477+00:00",
+          "2026-11-21T10:52:11.591435+00:00"
+        ],
+        [
+          "2026-11-21T10:52:11.593625+00:00",
+          "2026-11-21T10:52:55.093041+00:00"
+        ],
+        [
+          "2026-11-21T10:52:55.094394+00:00",
+          "2026-11-21T10:53:41.731045+00:00"
+        ],
+        [
+          "2026-11-21T10:53:41.732598+00:00",
+          "2026-11-21T10:55:34.241063+00:00"
+        ],
+        [
+          "2026-11-21T10:55:34.245032+00:00",
+          "2026-11-21T11:08:36.708009+00:00"
+        ],
+        [
+          "2026-11-21T11:16:48.107604+00:00",
+          "2026-11-21T11:18:01.016243+00:00"
+        ],
+        [
+          "2026-11-21T11:22:25.606191+00:00",
+          "2026-11-21T11:22:28.783780+00:00"
+        ],
+        [
+          "2026-11-21T11:25:31.464830+00:00",
+          "2026-11-21T11:28:03.543665+00:00"
+        ],
+        [
+          "2026-11-21T11:33:06.748309+00:00",
+          "2026-11-21T11:36:12.850610+00:00"
+        ],
+        [
+          "2026-11-21T11:40:48.507456+00:00",
+          "2026-11-21T11:41:55.244344+00:00"
+        ],
+        [
+          "2026-11-21T11:44:57.661041+00:00",
+          "2026-11-21T11:46:02.312930+00:00"
+        ],
+        [
+          "2026-11-21T11:49:03.774465+00:00",
+          "2026-11-21T11:50:03.627999+00:00"
+        ],
+        [
+          "2026-11-21T11:57:42.986444+00:00",
+          "2026-11-21T11:58:36.281126+00:00"
+        ],
+        [
+          "2026-11-21T12:01:46.855391+00:00",
+          "2026-11-21T12:01:51.130551+00:00"
+        ],
+        [
+          "2026-11-21T12:04:53.795518+00:00",
+          "2026-11-21T12:06:50.113411+00:00"
+        ],
+        [
+          "2026-11-21T12:09:53.041474+00:00",
+          "2026-11-21T12:13:00.627372+00:00"
+        ],
+        [
+          "2026-11-21T12:20:01.021532+00:00",
+          "2026-11-21T12:38:00.331829+00:00"
+        ],
+        [
+          "2026-11-21T12:38:00.334186+00:00",
+          "2026-11-21T12:38:38.693671+00:00"
+        ],
+        [
+          "2026-11-21T12:48:17.073870+00:00",
+          "2026-11-21T12:53:06.604009+00:00"
+        ],
+        [
+          "2026-11-21T12:56:10.293286+00:00",
+          "2026-11-21T13:04:55.050190+00:00"
+        ],
+        [
+          "2026-11-21T13:04:55.052525+00:00",
+          "2026-11-21T13:10:16.983237+00:00"
+        ],
+        [
+          "2026-11-21T13:13:22.894195+00:00",
+          "2026-11-21T13:22:39.114525+00:00"
+        ],
+        [
+          "2026-11-21T13:25:41.549458+00:00",
+          "2026-11-21T13:46:35.959117+00:00"
+        ],
+        [
+          "2026-11-21T13:46:35.962480+00:00",
+          "2026-11-21T13:51:21.121234+00:00"
+        ],
+        [
+          "2026-11-21T14:06:31.538349+00:00",
+          "2026-11-21T14:08:13.570878+00:00"
+        ],
+        [
+          "2026-11-21T14:11:15.988348+00:00",
+          "2026-11-21T14:20:57.988354+00:00"
+        ],
+        [
+          "2026-11-21T14:20:57.991458+00:00",
+          "2026-11-21T14:34:02.750617+00:00"
+        ],
+        [
+          "2026-11-21T14:34:02.758155+00:00",
+          "2026-11-21T14:36:04.955763+00:00"
+        ],
+        [
+          "2026-11-21T17:29:29.967657+00:00",
+          "2026-11-21T18:09:03.125274+00:00"
+        ],
+        [
+          "2026-11-21T18:09:03.127857+00:00",
+          "2026-11-21T22:36:18.220885+00:00"
+        ],
+        [
+          "2026-11-21T22:36:18.224526+00:00",
+          "2026-11-22T00:35:47.243844+00:00"
+        ],
+        [
+          "2026-11-22T00:35:55.071960+00:00",
+          "2026-11-22T00:36:10.584449+00:00"
+        ],
+        [
+          "2026-11-22T04:14:35.320540+00:00",
+          "2026-11-22T04:14:35.363761+00:00"
+        ],
+        [
+          "2026-11-22T04:15:18.408738+00:00",
+          "2026-11-22T04:46:33.225892+00:00"
+        ]
+      ]
+    }
+  ],
+  "source_coverage": [
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM100a-sat-order-repeated-da01a074.jsonl",
+      "rows": 1,
+      "sha256": "b249d2703c3917346f3e5e005c635f2f262dd1eb52280de3f729ebf3e0db1565",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM120a-cplex-mip-98a50b0b.jsonl",
+      "rows": 1,
+      "sha256": "a0d35bb23249d7c4c5f572e42f2ddd3794129d6b02c38c22db13a3b7a8ff69d0",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80-gurobi-mip-dec690b0.jsonl",
+      "rows": 1,
+      "sha256": "2bdb7cf29e73e6acce6d988ef69bdebc6620f9ff6eb9680242060c74ab83c917",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80a-cplex-cp-ebe3a3a5.jsonl",
+      "rows": 1,
+      "sha256": "0e6c04354a3c3377b4e8c478667013968489213ae0b87f20c5f22f9c9bab5475",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80a-cplex-mip-9387d2d3.jsonl",
+      "rows": 1,
+      "sha256": "9512ea9321b64d2f8363edfca752de4e7ac1ba9d0fadbbe3a91f60aa573f47da",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80a-gurobi-mip-6e38a668.jsonl",
+      "rows": 1,
+      "sha256": "f66eeb660159009ff9a40bbb9416f68484e6b7bca16f6db46e7755bfe2a03ef1",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80a-sat-order-incremental-d5b097e8.jsonl",
+      "rows": 1,
+      "sha256": "0266c7d0d6b1b48dc5288d3259ddfcbbe9369a24260ade61fc8aba14a3517785",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80a-sat-order-repeated-3b30d392.jsonl",
+      "rows": 1,
+      "sha256": "3ee13e403bce831eac9926b2dcd3ff82c073df903c2c83ab7f3276e83fb39cee",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80a-sat-pairwise-incremental-f4d059bb.jsonl",
+      "rows": 1,
+      "sha256": "f2fc9f72e9533214244bacfc2cf81b67e1b3dc1e2e024437bf9546bd3e003f30",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80b-cplex-mip-ad740e50.jsonl",
+      "rows": 1,
+      "sha256": "c5b19691a0baf8fbac474e356cf7c790564a5ae816d635ea8b5c3cc496c1bd70",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90-cplex-mip-de8e52ae.jsonl",
+      "rows": 1,
+      "sha256": "5ccfa9691eaa20ee62acf62774ff0c623e9a1e077942378ced03afb9d9b652ac",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90-sat-pairwise-repeated-9ea427f0.jsonl",
+      "rows": 1,
+      "sha256": "6483444672de638a2e5f0853fc94bb672f0ba2af733a2c9b8399ad2b1ba758b3",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90a-gurobi-mip-489b1b69.jsonl",
+      "rows": 1,
+      "sha256": "0a50fdf8e92b7356d326921f4033e2cd4578df26568eb2d0dd7db5db4cbb03d4",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90a-sat-order-repeated-8d6c0082.jsonl",
+      "rows": 1,
+      "sha256": "fdc07d84bd072c05bc2c87c22a71a4ba1696ec53959083c4e07749aa9ab1f197",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90a-sat-pairwise-incremental-66911cfa.jsonl",
+      "rows": 1,
+      "sha256": "4c90517f2af4ae43dec14c7363f1a17fa3249b6d2d7c238d13a77051754eda4d",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90b-sat-order-incremental-9615db9c.jsonl",
+      "rows": 1,
+      "sha256": "cebca5af80c95277406d7c6d9fc44b470bef55fd49faffb31adb138acab30cd7",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90b-sat-order-repeated-c84d331c.jsonl",
+      "rows": 1,
+      "sha256": "f2ac10c93139872c71a670aed3055a9248823108366340b177a92268a0ebd589",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90b-sat-pairwise-repeated-69583d33.jsonl",
+      "rows": 1,
+      "sha256": "ef463d19c16cf87f6dce76634fde40f4e52301a99009f87d6d24b6c73ea828e6",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/original-checkpoint.jsonl",
+      "rows": 264,
+      "sha256": "34fe71c72fcdd7be7946020a56c34025871eda78aa09792cfaa812655cd8f9c1",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-extended-repairs/GEOM80b-sat-order-incremental-binary-4ebcbf39.jsonl",
+      "rows": 1,
+      "sha256": "222b188d6db1c1991f3fd936e750079b4f7ae5519a51bf549fb660c78212352e",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-7c9e0a9bfe48-extended-repairs/original-checkpoint.jsonl",
+      "rows": 165,
+      "sha256": "1c4fc7b8ec1cbbf671f52662e1b44db4ac2e7c0fadc1a90ffccf68c324bd27f7",
+      "unrepresented": []
+    },
+    {
+      "path": "results/raw/coursework-7c9e0a9bfe48-baseline.jsonl",
+      "rows": 264,
+      "sha256": "f2175409ead366e1364c794c4f1730c2cef1a904da5b5229366b0fa3e26dff6c",
+      "unrepresented": []
+    },
+    {
+      "path": "results/raw/coursework-7c9e0a9bfe48-extended.jsonl",
+      "rows": 165,
+      "sha256": "c4063fe453805b7709296c324f56e1373e8f007a3b8c8dd50fd3899158e6ac49",
+      "unrepresented": []
+    }
+  ],
+  "cross_seed_objectives_and_bounds_consistent": true,
+  "audited_at_utc": "2026-11-22T05:45:31.684333+00:00",
+  "design": {
+    "graphs": 33,
+    "methods": 13,
+    "repeats_per_experiment": 1,
+    "seeds": [
+      47,
+      74
+    ],
+    "search_limit_s": 90,
+    "build_limit_s": null,
+    "workers": 1,
+    "sat_backend": "m22"
+  },
+  "total_selected_runs": 858,
+  "pending_reruns": 0,
+  "verification_tests": {
+    "passed": 329,
+    "duration_s": 57.14
+  },
+  "measurement_note": "No current record overlaps retained Windows standby events or exceeds search-budget tolerance; historical bad measurements are retained, not truncated.",
+  "cleanup": {
+    "method": "Windows Recycle Bin; individual files; canonical full files unchanged",
+    "files": [
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM100a-sat-order-repeated-da01a074.jsonl",
+        "sha256": "b249d2703c3917346f3e5e005c635f2f262dd1eb52280de3f729ebf3e0db1565",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM120a-cplex-mip-98a50b0b.jsonl",
+        "sha256": "a0d35bb23249d7c4c5f572e42f2ddd3794129d6b02c38c22db13a3b7a8ff69d0",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80-gurobi-mip-dec690b0.jsonl",
+        "sha256": "2bdb7cf29e73e6acce6d988ef69bdebc6620f9ff6eb9680242060c74ab83c917",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80a-cplex-cp-ebe3a3a5.jsonl",
+        "sha256": "0e6c04354a3c3377b4e8c478667013968489213ae0b87f20c5f22f9c9bab5475",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80a-cplex-mip-9387d2d3.jsonl",
+        "sha256": "9512ea9321b64d2f8363edfca752de4e7ac1ba9d0fadbbe3a91f60aa573f47da",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80a-gurobi-mip-6e38a668.jsonl",
+        "sha256": "f66eeb660159009ff9a40bbb9416f68484e6b7bca16f6db46e7755bfe2a03ef1",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80a-sat-order-incremental-d5b097e8.jsonl",
+        "sha256": "0266c7d0d6b1b48dc5288d3259ddfcbbe9369a24260ade61fc8aba14a3517785",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80a-sat-order-repeated-3b30d392.jsonl",
+        "sha256": "3ee13e403bce831eac9926b2dcd3ff82c073df903c2c83ab7f3276e83fb39cee",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80a-sat-pairwise-incremental-f4d059bb.jsonl",
+        "sha256": "f2fc9f72e9533214244bacfc2cf81b67e1b3dc1e2e024437bf9546bd3e003f30",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM80b-cplex-mip-ad740e50.jsonl",
+        "sha256": "c5b19691a0baf8fbac474e356cf7c790564a5ae816d635ea8b5c3cc496c1bd70",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90-cplex-mip-de8e52ae.jsonl",
+        "sha256": "5ccfa9691eaa20ee62acf62774ff0c623e9a1e077942378ced03afb9d9b652ac",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90-sat-pairwise-repeated-9ea427f0.jsonl",
+        "sha256": "6483444672de638a2e5f0853fc94bb672f0ba2af733a2c9b8399ad2b1ba758b3",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90a-gurobi-mip-489b1b69.jsonl",
+        "sha256": "0a50fdf8e92b7356d326921f4033e2cd4578df26568eb2d0dd7db5db4cbb03d4",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90a-sat-order-repeated-8d6c0082.jsonl",
+        "sha256": "fdc07d84bd072c05bc2c87c22a71a4ba1696ec53959083c4e07749aa9ab1f197",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90a-sat-pairwise-incremental-66911cfa.jsonl",
+        "sha256": "4c90517f2af4ae43dec14c7363f1a17fa3249b6d2d7c238d13a77051754eda4d",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90b-sat-order-incremental-9615db9c.jsonl",
+        "sha256": "cebca5af80c95277406d7c6d9fc44b470bef55fd49faffb31adb138acab30cd7",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90b-sat-order-repeated-c84d331c.jsonl",
+        "sha256": "f2ac10c93139872c71a670aed3055a9248823108366340b177a92268a0ebd589",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/GEOM90b-sat-pairwise-repeated-69583d33.jsonl",
+        "sha256": "ef463d19c16cf87f6dce76634fde40f4e52301a99009f87d6d24b6c73ea828e6",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-baseline-repairs/original-checkpoint.jsonl",
+        "sha256": "34fe71c72fcdd7be7946020a56c34025871eda78aa09792cfaa812655cd8f9c1",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 264
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-extended-repairs/GEOM80b-sat-order-incremental-binary-4ebcbf39.jsonl",
+        "sha256": "222b188d6db1c1991f3fd936e750079b4f7ae5519a51bf549fb660c78212352e",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-extended-repairs/original-checkpoint.jsonl",
+        "sha256": "1c4fc7b8ec1cbbf671f52662e1b44db4ac2e7c0fadc1a90ffccf68c324bd27f7",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 165
+      },
+      {
+        "path": "results/raw/coursework-7c9e0a9bfe48-baseline.jsonl",
+        "sha256": "f2175409ead366e1364c794c4f1730c2cef1a904da5b5229366b0fa3e26dff6c",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 264
+      },
+      {
+        "path": "results/raw/coursework-7c9e0a9bfe48-extended.jsonl",
+        "sha256": "c4063fe453805b7709296c324f56e1373e8f007a3b8c8dd50fd3899158e6ac49",
+        "reason": "Every original field retained in the full file or its recovery history",
+        "rows": 165
+      },
+      {
+        "path": "results/summary/coursework-7c9e0a9bfe48-baseline-instances.csv",
+        "sha256": "47d683b008f38d471b856cb37da39921cf7130849bdc53b4fc06d4d68c9f11d6",
+        "reason": "Redundant phase summary; both full summaries regenerated"
+      },
+      {
+        "path": "results/summary/coursework-7c9e0a9bfe48-baseline-methods.csv",
+        "sha256": "463a12605b2c3e4689b45ed51799f5da65b6ffd6e40fc36bee915fb88968123d",
+        "reason": "Redundant phase summary; both full summaries regenerated"
+      },
+      {
+        "path": "results/summary/coursework-7c9e0a9bfe48-extended-instances.csv",
+        "sha256": "9f3a7240e416644ab5800224770a5871c0b04df44f322f88f8b9a4c4572f9015",
+        "reason": "Redundant phase summary; both full summaries regenerated"
+      },
+      {
+        "path": "results/summary/coursework-7c9e0a9bfe48-extended-methods.csv",
+        "sha256": "2d10976da7412614052b23504206a92c7e91c1704432d2ee069e6140eeaff9ed",
+        "reason": "Redundant phase summary; both full summaries regenerated"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-order-incremental-binary-aa8ee0aa2806.log",
+        "sha256": "6e15efbf8adef58a35a77872cdd778495b4a20ff238d8753a31be9978c366269",
+        "reason": "Diagnostic trace already embedded in full recovery history"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-order-repeated-f91c249473bd.log",
+        "sha256": "00c3c06e02c2a2915547c2095accf921714430886f8c87cab10c8218e3592fc2",
+        "reason": "Diagnostic trace already embedded in full recovery history"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-pairwise-repeated-e1e313287443.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reason": "Empty log; no result"
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-completion-20261121-214812.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reason": "Empty stderr or ended controller/lock metadata"
+      },
+      {
+        "path": "results/diagnostics/coursework-7c9e0a9bfe48-controller.json",
+        "sha256": "4e175f2840847944f19d501506db380422b00a31cefb72d0073567707163fa7a",
+        "reason": "Empty stderr or ended controller/lock metadata"
+      },
+      {
+        "path": "results/raw/coursework-7c9e0a9bfe48-baseline.resume.lock",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "reason": "Empty stderr or ended controller/lock metadata"
+      }
+    ],
+    "completed": true,
+    "completed_at_utc": "2026-11-22T05:46:11.724160+00:00",
+    "remaining_jsonl_files": [
+      "results/raw/coursework-5a3319bb699b-full.jsonl",
+      "results/raw/coursework-7c9e0a9bfe48-full.jsonl"
+    ],
+    "full_sha256_unchanged": true
+  }
+}

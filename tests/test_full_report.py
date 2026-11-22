@@ -75,3 +75,46 @@ def test_minisat22_linux_recovery_is_excluded_despite_identical_backend(reportin
     assert tables["methods"][0]["environment_recovery_jobs"] == 1
     assert tables["methods"][0]["backend_recovery_jobs"] == 0
     assert tables["methods"][0]["total"] == 2
+
+
+def comparison_fixture():
+    return [(label, [record(graph, method, 10, seed=seed, repeat=0,
+                           instance_sha256=graph, time_limit_s=90, num_workers=1)
+                    for graph in ("GEOM20", "GEOM30")
+                    for method in ("sat-order-repeated", "cp-sat")])
+            for label, seed in (("first", 47), ("second", 74), ("third", 47))]
+
+
+def test_comparison_retains_runs_with_repeated_seed_and_uses_global_cohort(reporting):
+    experiments = comparison_fixture()
+    experiments[-1][1][0]["recovery_environment_change"] = {"original": "Windows", "actual": "Linux"}
+    tables, cohort, excluded = reporting.comparison_tables(experiments)
+    assert cohort == {"GEOM30"} and excluded == {"GEOM20"}
+    assert [r["seed"] for r in tables["experiments"]] == [47, 74, 47]
+    assert sum(r["total"] for r in tables["experiments"]) == 12
+    assert len(tables["experiment-methods"]) == 6
+    assert all(r["total"] == 6 and r["paired_runs"] == 3 for r in tables["methods"])
+    assert "experiment_id" not in experiments[0][1][0]  # Input measurements remain untouched.
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda rows: rows.pop(), "same complete job matrix"),
+    (lambda rows: rows.append(dict(rows[0])), "same complete job matrix"),
+    (lambda rows: rows[0].update(time_limit_s=120), "different search budgets"),
+    (lambda rows: rows[0].update(objective=11), "optimum or bound conflict"),
+    (lambda rows: rows[0].update(instance_sha256="wrong"), "optimum or bound conflict"),
+    (lambda rows: rows[0].update(sat_configuration={"backend": "mgh"}), "requires MiniSat22"),
+])
+def test_comparison_rejects_incomparable_or_inconsistent_data(reporting, change, message):
+    experiments = comparison_fixture()
+    change(experiments[-1][1])
+    with pytest.raises(ValueError, match=message):
+        reporting.comparison_tables(experiments)
+
+
+def test_comparison_rejects_counting_a_copied_file_twice(reporting, tmp_path):
+    files = [tmp_path / "one.jsonl", tmp_path / "copy.jsonl"]
+    for path in files:
+        path.write_text("same original measurement\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="byte-identical copy"):
+        reporting.compare_reports(files)

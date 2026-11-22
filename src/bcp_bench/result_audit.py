@@ -17,7 +17,9 @@ def keep_awake():
         return
     import ctypes
 
-    previous = ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
+    # Keep the display awake too: display-off can initiate Modern Standby.
+    # This is scoped to this thread and is restored when the run finishes.
+    previous = ctypes.windll.kernel32.SetThreadExecutionState(0x80000003)
     if not previous:
         raise OSError("Could not prevent system sleep during reruns")
     try:
