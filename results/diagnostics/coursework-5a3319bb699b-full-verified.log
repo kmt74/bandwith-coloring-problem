@@ -1,12 +1,12 @@
 VERIFIED CURRENT RESULTS (exported from JSONL; not a live terminal transcript)
-Saved at UTC: 2026-11-21T06:41:36.757669+00:00
+Saved at UTC: 2026-11-22T13:25:34.711963+00:00
 Source: results\raw\coursework-5a3319bb699b-full.jsonl
 Source SHA-256: 4bd4700e1af45f6272e3c81cc0d7fd4d493a10f273878b31a89063c5c5bf10de
 Verified unique jobs: 429; independently validated incumbents: 429
 Selected statuses: {"error": 0, "feasible": 65, "optimal": 268, "timeout": 96}
 Selected SAT backends: {"m22": 297}
 Linux recovery jobs: 4
-Build unlimited; cumulative search budget 90s/job; seed 47; 1 worker.
+Build unlimited; cumulative search budget 90.0s/job; seed 47; 1 worker(s).
 Historical failures and superseded results are preserved in recovery_history in the source JSONL.
 
 GEOM100 sat-pairwise-repeated repeat=0 TIMEOUT objective=51 bound=10 build=3.1378s solve=90.0130s wall=93.1941s backend=MiniSat22 validated=True os="Windows-10-10.0.26200-SP0" run_id=e320035a-2935-4cad-899a-ab406a254f82

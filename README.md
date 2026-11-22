@@ -105,40 +105,71 @@ Thay `ID` bằng checkpoint của đợt cần tiếp tục:
 .venv/Scripts/python.exe scripts/resume_coursework_13.py --baseline results/raw/coursework-ID-baseline.jsonl --isolated --continue-on-error
 ```
 
+Tự đo lại các lượt ERROR hoặc trùng thời gian Windows standby, chạy phần
+còn thiếu và xuất full/summary/log khi đủ 429 lượt:
+
+```powershell
+.venv/Scripts/python.exe scripts/resume_coursework_13.py --baseline results/raw/coursework-ID-baseline.jsonl --isolated --repair --finalize
+```
+
+`--repair` giữ seed, ngân sách tìm kiếm, encoding và backend MiniSat22.
+Các native SAT crash được chạy lại trên Docker Linux cùng PySAT 1.9.dev21;
+môi trường khác được đánh dấu để tách runtime. Dòng lỗi/số đo sleep cũ được
+giữ trong lịch sử, không cắt wall về 90s. Các file nguồn còn được chụp lại
+trong diagnostics trước khi sửa. `--finalize` hiện hỗ trợ bộ all/13 cấu
+hình/một lần lặp; seed được suy ra từ checkpoint, không trộn seed 47 và 74.
+
+Runner và resume ngăn máy tự sleep/tắt màn hình trong thời gian chạy và
+khôi phục trạng thái sau khi kết thúc. Tránh gập máy hoặc cho ngủ thủ công
+trong lúc đo thời gian.
+
 Resume giữ seed, timeout, checksum và nghiệm đã ghi; chỉ chạy lượt thiếu,
 baseline trước rồi mở rộng. `--continue-on-error` tiếp tục các lượt khác
 nhưng vẫn ghi ERROR và trả exit code lỗi. Không chạy hai producer cùng
 checkpoint. Dòng JSONL cuối dở phải được sửa trước khi resume.
 
-## Kết quả full gần nhất
+## Ba bộ kết quả hoàn chỉnh
 
-[coursework-5a3319bb699b-full.jsonl](results/raw/coursework-5a3319bb699b-full.jsonl)
-đủ **429 lượt**: **268 OPTIMAL, 65 FEASIBLE, 96 TIMEOUT, 0 ERROR** sau khôi
-phục. Toàn bộ **297 lượt SAT được chọn đều dùng MiniSat22**. Bốn lượt đã
-chạy lại trên Docker Linux do native crash trên Windows; metadata và lịch
-sử được giữ trong file. Runtime chung dùng 29 đồ thị Windows; chất lượng
-nghiệm dùng đủ 33.
+Mỗi đợt có một file full riêng, đủ **33 đồ thị × 13 cấu hình = 429 lượt**.
+Kiểm tra lại ngày **22/11/2026**:
 
-- [Log đã kiểm tra](results/diagnostics/coursework-5a3319bb699b-full-verified.log).
-- [Báo cáo summary/diagnostics](results/diagnostics/coursework-5a3319bb699b-full-report.md).
-- [Chi tiết và lịch sử khôi phục](results/README.md).
+| File full | Seed | OPTIMAL | FEASIBLE | TIMEOUT | ERROR |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [5a3319bb699b](results/raw/coursework-5a3319bb699b-full.jsonl) | 47 | 268 | 65 | 96 | 0 |
+| [7c9e0a9bfe48](results/raw/coursework-7c9e0a9bfe48-full.jsonl) | 74 | 262 | 70 | 97 | 0 |
+| [968c372a5ade](results/raw/coursework-968c372a5ade-full.jsonl) | 47 | 275 | 61 | 93 | 0 |
 
-Kiểm tra hoặc tạo lại summary/log:
+Đợt `968c372a5ade` hoàn tất gần nhất, lúc **18:00 ngày 22/11/2026**.
+Cả **891 lượt SAT** được chọn đều dùng
+MiniSat22; không còn lượt thiếu/trùng, ERROR hoặc thời gian trùng sự kiện
+Windows standby trong nhật ký đã kiểm tra. Các lượt crash/sleep đã được
+đo lại; kết quả trước đó nằm trong `recovery_history`. Không sửa hay cắt
+thời gian đo cũ. Ba đợt đo được giữ riêng, seed thực tế là **47, 74, 47**;
+không gọi đây là ba seed khác nhau.
+
+[Chỉ mục kết quả](results/README.md) liên kết summary, log, báo cáo của từng
+đợt và [biên bản đối chiếu ba bộ](results/diagnostics/three-experiments-audit.json).
+[Báo cáo chung ba lần chạy](results/diagnostics/coursework-comparison-report.md)
+và [CSV theo cấu hình](results/summary/coursework-comparison-methods.csv)
+dùng đủ **99 kết quả/cấu hình** cho chất lượng nghiệm, cùng **28 đồ thị
+Windows × 3 lần = 84 kết quả/cấu hình** cho runtime.
+Các file baseline/extended và retry đã được gộp, kiểm tra rồi dọn; dùng file
+full của đợt đã hoàn tất, không resume từ các đường dẫn checkpoint đã dọn.
+
+Kiểm tra và tạo lại summary/log cho cả ba:
 
 ```powershell
-.venv/Scripts/python.exe scripts/check_full_results.py
-.venv/Scripts/python.exe scripts/build_full_report.py
+foreach ($id in @('5a3319bb699b', '7c9e0a9bfe48', '968c372a5ade')) {
+    $resultFile = "results/raw/coursework-$id-full.jsonl"
+    .venv/Scripts/python.exe scripts/check_full_results.py $resultFile
+    .venv/Scripts/python.exe scripts/build_full_report.py --input $resultFile
+}
+.venv/Scripts/python.exe scripts/build_full_report.py --compare results/raw/coursework-5a3319bb699b-full.jsonl results/raw/coursework-7c9e0a9bfe48-full.jsonl results/raw/coursework-968c372a5ade-full.jsonl
 ```
 
-Chạy lại đúng bốn lượt bằng MiniSat22 Linux, kiểm tra rồi cập nhật full:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/rerun_full_minisat22_docker.ps1 -Apply
-```
-
-Cần Docker Desktop ở chế độ Linux containers. Thay `-Apply` bằng `-DryRun`
-để xem kế hoạch. Bỏ `-Apply` thì xuất ứng viên riêng trong diagnostics.
-Crash không được thay vào full; kết quả cũ vẫn nằm trong lịch sử.
+Các lệnh trên kiểm tra nghiệm, ma trận và thông số. Biên bản ngày 22/11
+còn đối chiếu sự kiện standby và kiểm tra optimum/cận giữa ba đợt đo.
+So sánh runtime phải tách các lượt Linux đã khôi phục; chi tiết trong báo cáo.
 
 ## Công cụ còn giữ
 

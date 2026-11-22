@@ -1,129 +1,78 @@
-# Kết quả full gần nhất
+# Ba lần chạy hoàn chỉnh
 
-Chỉ giữ một file dữ liệu:
-[coursework-5a3319bb699b-full.jsonl](raw/coursework-5a3319bb699b-full.jsonl).
+Kiểm tra ngày **22/11/2026**. Mỗi lần chạy giữ trong một file full riêng, đủ **33 GEOM × 13 cấu hình = 429 lượt**.
+Ba đợt đo có seed **47, 74, 47**: hai seed khác nhau, không phải ba seed độc lập.
 
-Đợt thực nghiệm hoàn tất và được kiểm tra lại ngày 21/11/2026:
-**33 GEOM × 13 cấu hình × 1 lần lặp = 429 lượt duy nhất**.
-Seed **47**, **1 worker**, timeout **tìm kiếm 90 giây/lượt**; dựng mô hình
-không có timeout. Ma trận gồm pairwise/order/hybrid × repeated descending,
-incremental descending, incremental binary, cộng CP Optimizer, CPLEX MIP,
-Gurobi MIP và CP-SAT. Mỗi cấu hình có đúng 33 kết quả.
+| Lần | File full | Seed | OPTIMAL | FEASIBLE | TIMEOUT | ERROR | Khôi phục |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | [coursework-5a3319bb699b-full.jsonl](raw/coursework-5a3319bb699b-full.jsonl) | 47 | 268 | 65 | 96 | 0 | 5 |
+| 2 | [coursework-7c9e0a9bfe48-full.jsonl](raw/coursework-7c9e0a9bfe48-full.jsonl) | 74 | 262 | 70 | 97 | 0 | 19 |
+| 3 | [coursework-968c372a5ade-full.jsonl](raw/coursework-968c372a5ade-full.jsonl) | 47 | 275 | 61 | 93 | 0 | 6 |
+| Tổng | | | 805 | 196 | 286 | 0 | 30 |
 
-| Trạng thái kết quả sau khôi phục | Số lượt |
-| --- | ---: |
-| OPTIMAL | 268 |
-| FEASIBLE | 65 |
-| TIMEOUT có incumbent hợp lệ | 96 |
-| ERROR chưa xử lý | 0 |
-| Tổng | 429 |
+Đợt thứ ba hoàn tất lúc **18:00 ngày 22/11/2026 (UTC+7)**. Tổng **1.287 lượt**, mọi lượt có nghiệm hợp lệ.
+Cả **891 lượt SAT dùng MiniSat22 (`m22`), cùng PySAT 1.9.dev21**. Bốn baseline vẫn là CP Optimizer, CPLEX MIP, Gurobi MIP và CP-SAT.
+Cả ba đợt dùng 1 worker, 90 giây tìm kiếm/lượt, không timeout dựng mô hình.
 
-Mọi coloring đều được kiểm tra độc lập trên đồ thị gốc. Đã đối chiếu
-checksum, đúng ma trận, seed/timeout/worker và tính nhất quán của objective
-tối ưu/cận giữa các engine; không có lượt thiếu, thừa hoặc trùng.
+## Báo cáo tổng hợp ba lần
 
-## Lượt chạy lại và nguồn dữ liệu
+- [Báo cáo chung](diagnostics/coursework-comparison-report.md): kết quả từng đợt, chất lượng và runtime theo 13 cấu hình.
+- [CSV theo cấu hình](summary/coursework-comparison-methods.csv): 99 kết quả chất lượng/cấu hình; 84 kết quả runtime chung/cấu hình.
+- [CSV từng đợt](summary/coursework-comparison-experiments.csv): 3 dòng, giữ seed thực tế.
+- [CSV từng cấu hình trong từng đợt](summary/coursework-comparison-experiment-methods.csv): 39 dòng.
+- [CSV theo đồ thị](summary/coursework-comparison-instances.csv), [nhóm GEOM](summary/coursework-comparison-classes.csv), [backend/OS](summary/coursework-comparison-backends.csv), [khôi phục](summary/coursework-comparison-recoveries.csv).
+- [Metadata và checksum nguồn](diagnostics/coursework-comparison-diagnostics.json).
 
-Bốn lượt ban đầu bị native access violation `0xC0000005` khi dùng MiniSat22
-trên Windows từng được khôi phục bằng MiniSatGH. Theo yêu cầu dùng đúng
-MiniSat22, cả bốn đã được chạy lại thành công trên **Docker Linux**, giữ
-PySAT **1.9.dev21** và cùng encoding/search/seed/ngân sách:
+Chất lượng nghiệm dùng đủ 33 đồ thị × 3 lần. Gap chuẩn hóa theo nghiệm tốt nhất trên từng đồ thị trong cả ba đợt; không xếp hạng bằng trung bình objective thô.
+Runtime dùng cùng **28 đồ thị Windows × 3 lần × 13 cấu hình = 1.092 lượt**. Loại cùng GEOM100a, GEOM110b, GEOM80b, GEOM90a, GEOM90b khỏi mọi cấu hình và mọi đợt vì có ít nhất một lượt được khôi phục trên Linux.
+Các báo cáo riêng lần lượt dùng 29, 31 và 28 đồ thị. Khi so sánh ba đợt, dùng báo cáo chung, không gộp trực tiếp trung bình của ba tập khác nhau.
 
-- GEOM90b / sat-order-repeated.
-- GEOM100a / sat-hybrid-incremental.
-- GEOM80b / sat-hybrid-incremental-binary.
-- GEOM90a / sat-hybrid-incremental-binary.
+## Kiểm tra và lịch sử khôi phục
 
-| Đồ thị / cấu hình | Kết quả MiniSat22 Linux | Objective | Solve (s) | Wall (s) |
-| --- | --- | ---: | ---: | ---: |
-| GEOM90b / order repeated | OPTIMAL | 69 | 25.869 | 28.140 |
-| GEOM100a / hybrid incremental | TIMEOUT | 67 | 90.001 | 91.010 |
-| GEOM80b / hybrid incremental binary | OPTIMAL | 60 | 5.243 | 6.040 |
-| GEOM90a / hybrid incremental binary | OPTIMAL | 63 | 6.268 | 7.022 |
+[Biên bản kiểm tra ba đợt](diagnostics/three-experiments-audit.json) lưu SHA-256, trạng thái, các khoảng standby đã kiểm tra và đối chiếu từng nguồn trước khi dọn.
+[Biên bản hai đợt trước](diagnostics/two-experiments-audit.json) được giữ làm bằng chứng của lần dọn trước.
 
-Toàn bộ **297 lượt SAT được chọn hiện dùng `backend=m22`**. Bốn lượt Linux
-có `recovery_environment_change`; môi trường OS/Python/package thực tế
-được ghi trong từng dòng. Giữ chúng riêng khi so sánh runtime với Windows.
-Chúng không tạo thêm cấu hình trong ma trận 13. Nghiệm và thời gian dùng
-MiniSatGH trước đó nằm trong `recovery_history`, cùng các trace lỗi native.
+- Mỗi đợt đủ ma trận, không thiếu, thừa hoặc trùng. Mọi coloring được kiểm tra độc lập; checksum, seed, ngân sách, worker và cấu hình SAT hợp lệ.
+- Optimum/cận nhất quán giữa các engine và cả ba đợt. Không còn ERROR, không có số đo đang chọn trùng sự kiện sleep/Modern Standby trong nhật ký Windows còn lưu, không có search time vượt ngưỡng 90 + 30 giây.
+- Lần 1 khôi phục 5 lượt: 4 native crash đo lại trên Linux, 1 lượt sleep đo lại trên Windows.
+- Lần 2 khôi phục 19 lượt: 2 native crash đo lại trên Linux, 17 lượt sleep đo lại trên Windows.
+- Lần 3 khôi phục 6 lượt native crash bằng MiniSat22 Linux: GEOM110b/order repeated, GEOM110b/order incremental, GEOM90b/order repeated, GEOM100a/hybrid incremental, GEOM80b/hybrid incremental binary và GEOM90a/hybrid incremental binary.
+- Tổng 12 lượt crash và 18 lượt sleep đã có lần đo thay thế hợp lệ. Không còn lượt cần chạy lại. TIMEOUT có nghiệm hợp lệ vẫn là kết quả đầy đủ, chưa chứng minh tối ưu.
 
-Thử bỏ timer và gọi `solve()` trực tiếp trên Windows vẫn tái hiện access
-violation; chưa xác định được nguyên nhân ở mã native. Một bản thử
-checkpoint trên Windows còn gặp khóa file đọc/ghi đồng thời; các lỗi đó
-cũng được giữ trong lịch sử. Mã thử đã được gỡ, adapter tiếp tục dùng
-cơ chế `thread-interrupt` ban đầu trên cả Windows và Linux.
+Kết quả bị thay, thời gian cũ, trace native và các lần từng dùng MiniSatGH được giữ trong `recovery_history`. Không sửa/cắt thời gian hay đổi nhãn backend của lịch sử. Các lượt Linux được ghi đúng môi trường thực tế trong metadata.
+`experiment_id` liên kết một đợt hoàn chỉnh; `run_id` giữ ID thật của process. Hai đợt cùng seed 47 vẫn là hai lần đo độc lập về file và ID, không đổi seed để tạo ba seed giả.
+File baseline/extended, snapshot và retry chỉ được chuyển vào Windows Recycle Bin sau khi đối chiếu mọi trường với full hoặc lịch sử. Mỗi đợt hoàn tất chỉ giữ một JSONL. Full giữ nguyên checksum trong quá trình tổng hợp/dọn.
 
-GEOM110b / sat-hybrid-incremental được đo lại bằng MiniSat22 vì số đo cũ
-chứa thời gian Windows Modern Standby, hơn 6 giờ. Kết quả mới là TIMEOUT
-với nghiệm hợp lệ, tổng thời gian khoảng 90,6 giây. Không dùng số đo sleep
-cũ để tổng hợp runtime.
+## Báo cáo riêng từng lần
 
-Năm dòng được thay thế giữ toàn bộ kết quả trước đó trong
-`recovery_history`, gồm nội dung trace native ở `native_diagnostic_text`
-nếu có. `recovery_reason` ghi lý do đo lại. Các lần crash không bị đổi nhãn
-thành TIMEOUT hoặc OPTIMAL. Số ERROR bằng 0 trong bảng là **kết quả sau
-khôi phục**, không có nghĩa lần chạy ban đầu không gặp lỗi.
+| Artifact | Lần 1, seed 47 | Lần 2, seed 74 | Lần 3, seed 47 |
+| --- | --- | --- | --- |
+| Báo cáo | [Xem](diagnostics/coursework-5a3319bb699b-full-report.md) | [Xem](diagnostics/coursework-7c9e0a9bfe48-full-report.md) | [Xem](diagnostics/coursework-968c372a5ade-full-report.md) |
+| Log đã kiểm tra | [Xem](diagnostics/coursework-5a3319bb699b-full-verified.log) | [Xem](diagnostics/coursework-7c9e0a9bfe48-full-verified.log) | [Xem](diagnostics/coursework-968c372a5ade-full-verified.log) |
+| Theo cấu hình | [Xem](summary/coursework-5a3319bb699b-full-methods.csv) | [Xem](summary/coursework-7c9e0a9bfe48-full-methods.csv) | [Xem](summary/coursework-968c372a5ade-full-methods.csv) |
+| Theo đồ thị | [Xem](summary/coursework-5a3319bb699b-full-instances.csv) | [Xem](summary/coursework-7c9e0a9bfe48-full-instances.csv) | [Xem](summary/coursework-968c372a5ade-full-instances.csv) |
+| Theo nhóm GEOM | [Xem](summary/coursework-5a3319bb699b-full-classes.csv) | [Xem](summary/coursework-7c9e0a9bfe48-full-classes.csv) | [Xem](summary/coursework-968c372a5ade-full-classes.csv) |
+| Theo backend/OS | [Xem](summary/coursework-5a3319bb699b-full-backends.csv) | [Xem](summary/coursework-7c9e0a9bfe48-full-backends.csv) | [Xem](summary/coursework-968c372a5ade-full-backends.csv) |
+| Khôi phục | [Xem](summary/coursework-5a3319bb699b-full-recoveries.csv) | [Xem](summary/coursework-7c9e0a9bfe48-full-recoveries.csv) | [Xem](summary/coursework-968c372a5ade-full-recoveries.csv) |
+| Chẩn đoán JSON | [Xem](diagnostics/coursework-5a3319bb699b-full-diagnostics.json) | [Xem](diagnostics/coursework-7c9e0a9bfe48-full-diagnostics.json) | [Xem](diagnostics/coursework-968c372a5ade-full-diagnostics.json) |
 
-Các dòng còn lại giữ kết quả và metadata đo gốc. `run_id` vẫn là ID thật của
-từng đợt/process; `experiment_id=coursework-5a3319bb699b` liên kết toàn bộ
-429 dòng cùng thiết kế thí nghiệm.
+Verified log là bản xuất 429 kết quả từ JSONL và có SHA-256 nguồn; không phải transcript terminal. CSV/báo cáo là dữ liệu dẫn xuất của ba lần chạy, không phải các đợt bổ sung.
 
-## Kiểm tra lại
-
-Báo cáo của chính đợt full này đã được tạo từ file gộp:
-
-- [Log kết quả đã kiểm tra](diagnostics/coursework-5a3319bb699b-full-verified.log): 429 lượt được chọn, cả 297 lượt SAT đều dùng MiniSat22; có SHA-256 của file gốc. Đây là bản xuất từ JSONL, không phải transcript terminal trực tiếp.
-- [Tổng hợp và chẩn đoán](diagnostics/coursework-5a3319bb699b-full-report.md): bảng chất lượng nghiệm, runtime và lịch sử khôi phục.
-- [Summary theo cấu hình](summary/coursework-5a3319bb699b-full-methods.csv), [theo đồ thị](summary/coursework-5a3319bb699b-full-instances.csv), [theo nhóm GEOM](summary/coursework-5a3319bb699b-full-classes.csv).
-- [Tách backend thực tế](summary/coursework-5a3319bb699b-full-backends.csv), [các lượt khôi phục](summary/coursework-5a3319bb699b-full-recoveries.csv), [chẩn đoán JSON](diagnostics/coursework-5a3319bb699b-full-diagnostics.json).
-
-Chất lượng nghiệm dùng đủ 33 đồ thị. Các cột `paired_*` về runtime dùng
-cùng 29 đồ thị cho cả 13 cấu hình, loại bốn đồ thị có lượt đo lại trên Linux
-để giữ môi trường Windows chung cho so sánh. Gap là khoảng cách tới
-nghiệm tốt nhất ghi nhận trên từng đồ thị; chỉ coi là gap tối ưu khi đồ
-thị đó đã được chứng minh tối ưu. Chỉ có một lần lặp/seed.
-
-Tạo lại toàn bộ summary và chẩn đoán (có kiểm tra dữ liệu trước khi xuất):
-
-```powershell
-.venv/Scripts/python.exe scripts/build_full_report.py
-```
+## Tạo lại báo cáo
 
 Từ thư mục gốc repo:
 
 ```powershell
-.venv/Scripts/python.exe scripts/check_full_results.py
+$fullFiles = @('5a3319bb699b', '7c9e0a9bfe48', '968c372a5ade') | ForEach-Object { "results/raw/coursework-$_-full.jsonl" }
+foreach ($resultFile in $fullFiles) {
+    .venv/Scripts/python.exe scripts/check_full_results.py $resultFile
+    .venv/Scripts/python.exe scripts/build_full_report.py --input $resultFile
+}
+.venv/Scripts/python.exe scripts/build_full_report.py --compare $fullFiles
 ```
 
-Lệnh chỉ đọc file, xác nhận lại nghiệm/checksum/ma trận và thông số, kiểm
-tra rõ các lượt đổi backend/môi trường. Không tạo thêm artifact.
+Checker kiểm tra nghiệm, ma trận và thông số. `--compare` đối chiếu các đợt rồi xuất bảng chung, giữ mọi lần đo kể cả trùng seed; từ chối đếm lại bản sao cùng file. Biên bản kiểm tra ngày 22/11 có thêm đối chiếu sự kiện standby và nguồn trước khi dọn.
 
-## Chạy lại bốn lượt bằng MiniSat22
+Không resume từ checkpoint của ba đợt đã hoàn tất sau khi đã dọn. Với đợt mới, giữ checkpoint đến lúc `resume_coursework_13.py --repair --finalize` xác nhận full; chỉ dọn sau khi chứng minh mọi dòng đã được giữ trong full hoặc lịch sử.
 
-Từ thư mục gốc repo trên Windows, dùng Docker Desktop ở chế độ Linux
-containers (đã kiểm tra chạy được trên máy này):
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/rerun_full_minisat22_docker.ps1 -DryRun
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/rerun_full_minisat22_docker.ps1 -Apply
-```
-
-Script dựng image có PySAT 1.9.dev21, chạy tuần tự đúng bốn lượt cần phục
-hồi, timeout tìm kiếm **90s/lượt**, seed **47**, **1 worker**, không timeout
-build. Chỉ cập nhật full khi cả bốn lượt thành công và toàn bộ 429 kết quả
-vượt kiểm tra; sau đó tạo lại summary/diagnostics. TIMEOUT có nghiệm hợp lệ
-được chấp nhận; crash/ERROR không được thay vào full. File nguồn đổi trong
-lúc chạy thì script từ chối ghi đè. Wrapper ngăn Windows sleep trong lúc
-chạy và khôi phục trạng thái sau khi kết thúc.
-
-Bỏ `-Apply` để xuất một file ứng viên trong diagnostics mà giữ nguyên
-file full. Có thể chạy lại lệnh `-Apply` để đo lại đúng bốn lượt Linux;
-các kết quả bị thay vẫn được giữ trong lịch sử.
-
-File JSONL chứa đầy đủ coloring, objective/bound, thời gian build/solve/wall,
-kích thước mô hình, thông tin SAT, môi trường và lịch sử khôi phục. Những
-JSONL từng giai đoạn, CSV cũ, smoke test, log thử và kết quả cũ khác đã được
-dọn theo yêu cầu sau khi file gộp vượt qua kiểm tra. Các đường dẫn log cũ
-trong lịch sử là thông tin nguồn; nội dung trace cần thiết đã được nhúng
-vào file gộp. README và các file `.gitkeep` là tài liệu/cấu trúc thư mục,
-không phải các bộ kết quả khác.
+Chưa đo peak RSS. Ba đợt chỉ có hai seed; số liệu tổng hợp mang tính mô tả, chưa đủ để suy ra thứ hạng tổng quát hoặc khoảng tin cậy.

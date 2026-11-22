@@ -2,7 +2,7 @@
 
 Nguồn: [JSONL gốc](../raw/coursework-5a3319bb699b-full.jsonl). SHA-256: `4bd4700e1af45f6272e3c81cc0d7fd4d493a10f273878b31a89063c5c5bf10de`.
 
-**429 lượt = 33 GEOM × 13 cấu hình × 1 lần lặp; seed 47, 1 worker, tìm kiếm 90s/lượt.**
+**429 lượt = 33 GEOM × 13 cấu hình × 1 lần lặp; seed 47, 1 worker, tìm kiếm 90.0s/lượt.**
 Không giới hạn build. Đã kiểm tra độc lập toàn bộ nghiệm, checksum, ma trận và cận/optimum giữa các engine.
 
 Kết quả sau khôi phục: **268 OPTIMAL, 65 FEASIBLE, 96 TIMEOUT, 0 ERROR**. Có 429 lượt có nghiệm hợp lệ.
