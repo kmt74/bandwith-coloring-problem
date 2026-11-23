@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 from statistics import fmean, median
 import sys
@@ -282,8 +283,11 @@ def comparison_tables(experiments):
     return tables, cohort, excluded
 
 
-def compare_reports(paths):
+def compare_reports(paths, audit_path=None):
     paths = [Path(p).resolve() for p in paths]
+    audit_path = Path(audit_path).resolve() if audit_path else None
+    if audit_path and not audit_path.is_file():
+        raise ValueError("Comparison audit file does not exist")
     digests = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     if len(digests) != len(paths) or len(set(digests.values())) != len(paths):
         raise ValueError("Do not count the same source file or a byte-identical copy twice")
@@ -299,12 +303,14 @@ def compare_reports(paths):
         "checks": ["independent full validation for every input", "same graph/method/repeat matrix",
                    "matching graph checksums", "cross-experiment optimum and bound consistency",
                    "same search budget, workers, MiniSat22 backend and PySAT version"],
-        "limitations": ["Separate measured experiments may share a seed; do not label them three independent seeds.",
+        "audit": (os.path.relpath(audit_path, ROOT / "results/diagnostics").replace(os.sep, "/")
+                  if audit_path else None),
+        "limitations": ["Separate measured experiments may share a seed; the experiment count is not the distinct-seed count.",
             "Runtime uses the same graph subset for every method and experiment; quality retains all graphs.",
             "Isolation modes differ across historical runs; adapter wall includes worker startup, so compare solve/build separately too.",
             "Pooled means describe these measured runs; they are not confidence intervals or a universal ranking.",
             "Best-known objective gaps are not optimality gaps unless an optimum was proved.",
-            "Sleep-event auditing is documented separately in three-experiments-audit.json."]}
+            "Sleep-event auditing is separate from this comparison; consult the supplied audit if present."]}
     lines = ["# Tổng hợp các lần chạy full", "",
         f"**{len(experiments)} lần chạy, {report['selected_runs']} lượt hợp lệ.** Mỗi file full giữ riêng một đợt.",
         "Seed theo thứ tự: " + ", ".join(map(str, report["seeds_in_run_order"])) + ". Các lần cùng seed vẫn là hai đợt đo riêng; không đổi seed hay gộp mất dòng.", "",
@@ -326,8 +332,10 @@ def compare_reports(paths):
         "## File tổng hợp", ""]
     for suffix, values in tables.items():
         lines.append(f"- [{suffix}.csv](../summary/coursework-comparison-{suffix}.csv): {len(values)} dòng.")
-    lines += ["- [Metadata và checksum](coursework-comparison-diagnostics.json).",
-              "- [Biên bản kiểm tra sleep và gộp nguồn](three-experiments-audit.json).", ""]
+    lines += ["- [Metadata và checksum](coursework-comparison-diagnostics.json)."]
+    if report["audit"]:
+        lines.append(f"- [Biên bản kiểm tra sleep và gộp nguồn]({report['audit']}).")
+    lines.append("")
     outputs = [(ROOT / "results/summary" / f"coursework-comparison-{suffix}.csv", values)
                for suffix, values in tables.items()]
     outputs += [(ROOT / "results/diagnostics/coursework-comparison-report.md", "\n".join(lines)),
@@ -359,9 +367,12 @@ def main(argv=None):
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--input", type=Path, default=ROOT / "results/raw/coursework-5a3319bb699b-full.jsonl")
     source.add_argument("--compare", nargs="+", type=Path, help="Compare complete full files, retaining each experiment and its seed")
+    parser.add_argument("--audit", type=Path, help="Link this audit in the combined report (requires --compare)")
     args = parser.parse_args(argv)
+    if args.audit and not args.compare:
+        parser.error("--audit requires --compare")
     if args.compare:
-        return compare_reports(args.compare)
+        return compare_reports(args.compare, audit_path=args.audit)
     raw = args.input.resolve()
     digest = hashlib.sha256(raw.read_bytes()).hexdigest()
     rows = check(raw)

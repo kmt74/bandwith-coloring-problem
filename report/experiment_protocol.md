@@ -12,9 +12,9 @@ incremental descending, incremental binary; cùng CP Optimizer, CPLEX MIP,
 Gurobi MIP và CP-SAT. SAT dùng MiniSat22, không phá đối xứng. MIP dùng
 chung đặc tả assignment; mọi engine nhận cùng cận và nghiệm tham lam.
 
-Ba đợt full dùng **seed 47, 74, 47**, mỗi đợt **1 lần lặp, 1 worker,
+Bốn đợt full dùng **seed 47, 74, 47, 36**, mỗi đợt **1 lần lặp, 1 worker,
 90s tìm kiếm/lượt**. Mỗi đợt được lưu trong một file full riêng; seed 47
-được đo hai lần, không xem đây là ba seed độc lập. Không
+được đo hai lần, bốn đợt dùng ba seed khác nhau. Không
 timeout build; lưu build, solve và wall riêng. Lặp bổ sung dùng seed +
 repeat. Chạy tuần tự trên cùng máy, ghi môi trường và phiên bản engine
 thực tế vào từng record.
@@ -48,43 +48,41 @@ Giữ thông số, checksum và nghiệm đã ghi; chỉ chạy lượt thiếu.
 
 ## Kiểm tra và tổng hợp đợt full
 
+Bốn file full giữ riêng từng đợt; số liệu và liên kết tại
+[chỉ mục kết quả](../results/README.md). Tổng **1.716 lượt hợp lệ**:
+**1.072 OPTIMAL, 262 FEASIBLE, 382 TIMEOUT, 0 ERROR** sau khôi phục.
+Cả 1.188 lượt SAT dùng MiniSat22 cùng PySAT 1.9.dev21.
+
 ```powershell
-foreach ($id in @('5a3319bb699b', '7c9e0a9bfe48', '968c372a5ade')) {
-    $resultFile = "results/raw/coursework-$id-full.jsonl"
+$fullFiles = @('5a3319bb699b', '7c9e0a9bfe48', '968c372a5ade', 'c53cff09f2bc') | ForEach-Object { "results/raw/coursework-$_-full.jsonl" }
+foreach ($resultFile in $fullFiles) {
     .venv/Scripts/python.exe scripts/check_full_results.py $resultFile
     .venv/Scripts/python.exe scripts/build_full_report.py --input $resultFile
 }
-.venv/Scripts/python.exe scripts/build_full_report.py --compare results/raw/coursework-5a3319bb699b-full.jsonl results/raw/coursework-7c9e0a9bfe48-full.jsonl results/raw/coursework-968c372a5ade-full.jsonl
+.venv/Scripts/python.exe scripts/build_full_report.py --compare $fullFiles --audit results/diagnostics/four-experiments-audit.json
 ```
 
-[Đợt seed 47](../results/raw/coursework-5a3319bb699b-full.jsonl) có
-**268 OPTIMAL, 65 FEASIBLE, 96 TIMEOUT, 0 ERROR** sau khôi phục.
-[Đợt seed 74](../results/raw/coursework-7c9e0a9bfe48-full.jsonl) có
-**262 OPTIMAL, 70 FEASIBLE, 97 TIMEOUT, 0 ERROR**.
-[Đợt thứ ba, seed 47](../results/raw/coursework-968c372a5ade-full.jsonl) có
-**275 OPTIMAL, 61 FEASIBLE, 93 TIMEOUT, 0 ERROR**. Cả 891 lượt SAT được chọn
-dùng MiniSat22. Bốn, hai và sáu lượt ở ba đợt tương ứng bị native crash
-trên Windows đã được chạy lại bằng cùng PySAT 1.9.dev21 trên Docker Linux.
-Mười tám lượt bị sleep trong hai bộ cũng đã được đo lại trên Windows.
-Môi trường mới và lịch sử lỗi/kết quả bị thay đều được giữ trong JSONL.
-Đối chiếu ngày 22/11 không phát hiện kết quả đang chọn trùng thời gian
-standby trong nhật ký Windows, không có search time vượt ngưỡng kiểm tra.
-Các file giai đoạn và retry đã được dọn sau khi đối chiếu từng trường với
-file full hoặc lịch sử của nó. Xem [biên bản](../results/diagnostics/three-experiments-audit.json).
+Mọi coloring, checksum và cấu hình được kiểm tra độc lập; optimum/cận
+nhất quán giữa các engine và cả bốn đợt. Không còn lỗi hoặc số đo đang
+chọn trùng các sự kiện standby trong nhật ký Windows được kiểm tra.
+[Biên bản](../results/diagnostics/four-experiments-audit.json) lưu checksum,
+đối chiếu mọi dòng nguồn và bằng chứng kiểm tra trước khi dọn file thành phần.
 
-Validator kiểm tra mọi đỉnh, cạnh và objective. Công cụ kiểm tra full còn
-đối chiếu ma trận, seed/timeout/worker, checksum và tính nhất quán của
-optimum/cận giữa các engine. TIMEOUT/FEASIBLE không chứng minh tối ưu;
-lỗi engine/license không chứng minh vô nghiệm.
+Tổng 16 lượt native crash đã được đo lại bằng MiniSat22 Linux, giữ cùng
+PySAT 1.9.dev21. Mười chín lượt nhiễm sleep được đo lại trên Windows.
+Kết quả cũ và trace được giữ trong `recovery_history`; không cắt thời gian
+hoặc đổi nhãn lỗi cũ. TIMEOUT/FEASIBLE vẫn có nghiệm hợp lệ nhưng chưa
+chứng minh tối ưu; lỗi engine/license không chứng minh vô nghiệm.
 
-Chất lượng nghiệm dùng đủ 33 đồ thị của mỗi đợt: **99 kết quả/cấu hình**.
-Runtime ba đợt lần lượt dùng **29, 31, 28 đồ thị chung cho mọi cấu hình**,
-loại các đồ thị có lượt đo lại trên Linux. So sánh cả ba đợt dùng giao
-**28 đồ thị × 3 = 84 kết quả/cấu hình**. Nhóm backend/OS
-có số lượng khác nhau chỉ dùng chẩn đoán. Gap tới nghiệm tốt nhất ghi nhận
-chỉ là gap tối ưu nếu optimum của đồ thị đã được chứng minh.
+Chất lượng dùng đủ **33 đồ thị × 4 lần = 132 kết quả/cấu hình**. Runtime
+chung dùng **26 đồ thị Windows × 4 lần = 104 kết quả/cấu hình**, loại cùng
+các đồ thị có ít nhất một lượt phục hồi khác OS khỏi mọi cấu hình và đợt.
+Báo cáo riêng dùng 29, 31, 28 và 29 đồ thị; không gộp trực tiếp trung bình
+của các tập khác nhau. Wall gồm chi phí khởi động worker ở lượt isolated;
+xem solve/build riêng và metadata thực thi khi so sánh.
 
-Ba đợt đo chỉ dùng hai seed, chưa đủ để kết luận xếp hạng tổng quát. Chưa đo peak
-RSS; RAM máy không phải bộ nhớ cực đại solver. Tổng adapter time được
-chọn không bao gồm lượt bị thay, sleep và thời gian nhàn rỗi. Chi tiết tại
+Bốn đợt chỉ có ba seed (47 xuất hiện hai lần). Thống kê mô tả các đợt này,
+chưa đủ để kết luận thứ hạng tổng quát hoặc khoảng tin cậy. Chưa đo peak
+RSS; tổng RAM máy không phải peak RAM solver. Tổng adapter time không
+bao gồm các lượt bị thay, sleep, idle và toàn bộ điều phối. Chi tiết tại
 [báo cáo chung](../results/diagnostics/coursework-comparison-report.md).

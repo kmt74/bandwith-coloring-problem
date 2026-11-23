@@ -118,3 +118,11 @@ def test_comparison_rejects_counting_a_copied_file_twice(reporting, tmp_path):
         path.write_text("same original measurement\n", encoding="utf-8")
     with pytest.raises(ValueError, match="byte-identical copy"):
         reporting.compare_reports(files)
+
+
+def test_comparison_audit_link_requires_an_existing_file_and_compare_mode(reporting, tmp_path):
+    with pytest.raises(ValueError, match="audit file does not exist"):
+        reporting.compare_reports([], audit_path=tmp_path / "missing.json")
+    with pytest.raises(SystemExit) as error:
+        reporting.main(["--audit", str(tmp_path / "audit.json")])
+    assert error.value.code == 2
