@@ -128,48 +128,42 @@ baseline trước rồi mở rộng. `--continue-on-error` tiếp tục các lư
 nhưng vẫn ghi ERROR và trả exit code lỗi. Không chạy hai producer cùng
 checkpoint. Dòng JSONL cuối dở phải được sửa trước khi resume.
 
-## Ba bộ kết quả hoàn chỉnh
+## Bốn bộ kết quả hoàn chỉnh
 
 Mỗi đợt có một file full riêng, đủ **33 đồ thị × 13 cấu hình = 429 lượt**.
-Kiểm tra lại ngày **22/11/2026**:
+Kiểm tra ngày **23/11/2026**:
 
 | File full | Seed | OPTIMAL | FEASIBLE | TIMEOUT | ERROR |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [5a3319bb699b](results/raw/coursework-5a3319bb699b-full.jsonl) | 47 | 268 | 65 | 96 | 0 |
 | [7c9e0a9bfe48](results/raw/coursework-7c9e0a9bfe48-full.jsonl) | 74 | 262 | 70 | 97 | 0 |
 | [968c372a5ade](results/raw/coursework-968c372a5ade-full.jsonl) | 47 | 275 | 61 | 93 | 0 |
+| [c53cff09f2bc](results/raw/coursework-c53cff09f2bc-full.jsonl) | 36 | 267 | 66 | 96 | 0 |
 
-Đợt `968c372a5ade` hoàn tất gần nhất, lúc **18:00 ngày 22/11/2026**.
-Cả **891 lượt SAT** được chọn đều dùng
-MiniSat22; không còn lượt thiếu/trùng, ERROR hoặc thời gian trùng sự kiện
-Windows standby trong nhật ký đã kiểm tra. Các lượt crash/sleep đã được
-đo lại; kết quả trước đó nằm trong `recovery_history`. Không sửa hay cắt
-thời gian đo cũ. Ba đợt đo được giữ riêng, seed thực tế là **47, 74, 47**;
-không gọi đây là ba seed khác nhau.
+Đợt seed 36 hoàn tất gần nhất, lúc **12:05 ngày 23/11/2026**. Tổng **1.716
+kết quả hợp lệ**, cả **1.188 lượt SAT dùng MiniSat22**. Không còn lượt thiếu,
+trùng, ERROR hoặc số đo nhiễm sleep được phát hiện. Crash và sleep cũ đã
+được đo lại, giữ lịch sử và metadata thực tế trong full.
 
-[Chỉ mục kết quả](results/README.md) liên kết summary, log, báo cáo của từng
-đợt và [biên bản đối chiếu ba bộ](results/diagnostics/three-experiments-audit.json).
-[Báo cáo chung ba lần chạy](results/diagnostics/coursework-comparison-report.md)
-và [CSV theo cấu hình](results/summary/coursework-comparison-methods.csv)
-dùng đủ **99 kết quả/cấu hình** cho chất lượng nghiệm, cùng **28 đồ thị
-Windows × 3 lần = 84 kết quả/cấu hình** cho runtime.
-Các file baseline/extended và retry đã được gộp, kiểm tra rồi dọn; dùng file
-full của đợt đã hoàn tất, không resume từ các đường dẫn checkpoint đã dọn.
+Bốn đợt có seed **47, 74, 47, 36**. [Chỉ mục kết quả](results/README.md),
+[báo cáo chung](results/diagnostics/coursework-comparison-report.md) và
+[CSV theo cấu hình](results/summary/coursework-comparison-methods.csv)
+dùng 132 kết quả/cấu hình cho chất lượng; runtime dùng cùng 26 đồ thị
+Windows × 4 lần = 104 kết quả/cấu hình.
+[Biên bản kiểm tra](results/diagnostics/four-experiments-audit.json) lưu
+checksum, đối chiếu dữ liệu nguồn và các sự kiện standby đã kiểm tra.
+Các file thành phần được dọn sau khi đối chiếu; mỗi lần chỉ giữ một JSONL.
 
-Kiểm tra và tạo lại summary/log cho cả ba:
+Tạo lại summary/log và báo cáo chung:
 
 ```powershell
-foreach ($id in @('5a3319bb699b', '7c9e0a9bfe48', '968c372a5ade')) {
-    $resultFile = "results/raw/coursework-$id-full.jsonl"
+$fullFiles = @('5a3319bb699b', '7c9e0a9bfe48', '968c372a5ade', 'c53cff09f2bc') | ForEach-Object { "results/raw/coursework-$_-full.jsonl" }
+foreach ($resultFile in $fullFiles) {
     .venv/Scripts/python.exe scripts/check_full_results.py $resultFile
     .venv/Scripts/python.exe scripts/build_full_report.py --input $resultFile
 }
-.venv/Scripts/python.exe scripts/build_full_report.py --compare results/raw/coursework-5a3319bb699b-full.jsonl results/raw/coursework-7c9e0a9bfe48-full.jsonl results/raw/coursework-968c372a5ade-full.jsonl
+.venv/Scripts/python.exe scripts/build_full_report.py --compare $fullFiles --audit results/diagnostics/four-experiments-audit.json
 ```
-
-Các lệnh trên kiểm tra nghiệm, ma trận và thông số. Biên bản ngày 22/11
-còn đối chiếu sự kiện standby và kiểm tra optimum/cận giữa ba đợt đo.
-So sánh runtime phải tách các lượt Linux đã khôi phục; chi tiết trong báo cáo.
 
 ## Công cụ còn giữ
 

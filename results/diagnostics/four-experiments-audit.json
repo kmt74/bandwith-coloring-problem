@@ -1,0 +1,987 @@
+{
+  "audited_at_utc": "2026-11-23T05:27:18.758006+00:00",
+  "experiments": [
+    {
+      "path": "results/raw/coursework-5a3319bb699b-full.jsonl",
+      "sha256": "4bd4700e1af45f6272e3c81cc0d7fd4d493a10f273878b31a89063c5c5bf10de",
+      "seed": 47,
+      "rows": 429,
+      "statuses": {
+        "TIMEOUT": 96,
+        "OPTIMAL": 268,
+        "FEASIBLE": 65
+      },
+      "recovered_jobs": 5,
+      "environment_recoveries": [
+        [
+          "GEOM90b",
+          "sat-order-repeated"
+        ],
+        [
+          "GEOM100a",
+          "sat-hybrid-incremental"
+        ],
+        [
+          "GEOM80b",
+          "sat-hybrid-incremental-binary"
+        ],
+        [
+          "GEOM90a",
+          "sat-hybrid-incremental-binary"
+        ]
+      ],
+      "sat_backends": {
+        "m22": 297
+      },
+      "selected_issues": [],
+      "standby_intervals_checked": [
+        [
+          "2026-11-19T18:24:14.444169+00:00",
+          "2026-11-19T19:16:51.422089+00:00"
+        ],
+        [
+          "2026-11-19T19:16:51.424789+00:00",
+          "2026-11-19T22:01:22.958310+00:00"
+        ],
+        [
+          "2026-11-19T22:01:52.970595+00:00",
+          "2026-11-19T22:28:49.214234+00:00"
+        ],
+        [
+          "2026-11-19T22:28:49.218549+00:00",
+          "2026-11-20T06:04:22.287706+00:00"
+        ],
+        [
+          "2026-11-20T07:47:16.338146+00:00",
+          "2026-11-20T07:50:27.489912+00:00"
+        ],
+        [
+          "2026-11-20T08:33:35.280807+00:00",
+          "2026-11-20T08:53:01.876083+00:00"
+        ],
+        [
+          "2026-11-20T08:53:01.878215+00:00",
+          "2026-11-20T11:40:43.644784+00:00"
+        ],
+        [
+          "2026-11-20T17:09:01.695102+00:00",
+          "2026-11-20T17:09:04.564954+00:00"
+        ],
+        [
+          "2026-11-20T17:09:04.567834+00:00",
+          "2026-11-20T17:38:46.774144+00:00"
+        ],
+        [
+          "2026-11-20T22:24:08.564386+00:00",
+          "2026-11-20T22:32:45.744873+00:00"
+        ],
+        [
+          "2026-11-20T22:32:45.753391+00:00",
+          "2026-11-21T04:50:47.004545+00:00"
+        ],
+        [
+          "2026-11-21T08:42:47.810013+00:00",
+          "2026-11-21T08:58:00.950411+00:00"
+        ],
+        [
+          "2026-11-21T08:58:00.954807+00:00",
+          "2026-11-21T09:38:12.329662+00:00"
+        ],
+        [
+          "2026-11-21T10:49:43.310330+00:00",
+          "2026-11-21T10:49:43.520759+00:00"
+        ],
+        [
+          "2026-11-21T10:49:43.521440+00:00",
+          "2026-11-21T10:49:49.694436+00:00"
+        ],
+        [
+          "2026-11-21T10:52:11.164477+00:00",
+          "2026-11-21T10:52:11.591435+00:00"
+        ],
+        [
+          "2026-11-21T10:52:11.593625+00:00",
+          "2026-11-21T10:52:55.093041+00:00"
+        ],
+        [
+          "2026-11-21T10:52:55.094394+00:00",
+          "2026-11-21T10:53:41.731045+00:00"
+        ],
+        [
+          "2026-11-21T10:53:41.732598+00:00",
+          "2026-11-21T10:55:34.241063+00:00"
+        ],
+        [
+          "2026-11-21T10:55:34.245032+00:00",
+          "2026-11-21T11:08:36.708009+00:00"
+        ],
+        [
+          "2026-11-21T11:16:48.107604+00:00",
+          "2026-11-21T11:18:01.016243+00:00"
+        ],
+        [
+          "2026-11-21T11:22:25.606191+00:00",
+          "2026-11-21T11:22:28.783780+00:00"
+        ],
+        [
+          "2026-11-21T11:25:31.464830+00:00",
+          "2026-11-21T11:28:03.543665+00:00"
+        ],
+        [
+          "2026-11-21T11:33:06.748309+00:00",
+          "2026-11-21T11:36:12.850610+00:00"
+        ],
+        [
+          "2026-11-21T11:40:48.507456+00:00",
+          "2026-11-21T11:41:55.244344+00:00"
+        ],
+        [
+          "2026-11-21T11:44:57.661041+00:00",
+          "2026-11-21T11:46:02.312930+00:00"
+        ],
+        [
+          "2026-11-21T11:49:03.774465+00:00",
+          "2026-11-21T11:50:03.627999+00:00"
+        ],
+        [
+          "2026-11-21T11:57:42.986444+00:00",
+          "2026-11-21T11:58:36.281126+00:00"
+        ],
+        [
+          "2026-11-21T12:01:46.855391+00:00",
+          "2026-11-21T12:01:51.130551+00:00"
+        ],
+        [
+          "2026-11-21T12:04:53.795518+00:00",
+          "2026-11-21T12:06:50.113411+00:00"
+        ],
+        [
+          "2026-11-21T12:09:53.041474+00:00",
+          "2026-11-21T12:13:00.627372+00:00"
+        ],
+        [
+          "2026-11-21T12:20:01.021532+00:00",
+          "2026-11-21T12:38:00.331829+00:00"
+        ],
+        [
+          "2026-11-21T12:38:00.334186+00:00",
+          "2026-11-21T12:38:38.693671+00:00"
+        ],
+        [
+          "2026-11-21T12:48:17.073870+00:00",
+          "2026-11-21T12:53:06.604009+00:00"
+        ],
+        [
+          "2026-11-21T12:56:10.293286+00:00",
+          "2026-11-21T13:04:55.050190+00:00"
+        ],
+        [
+          "2026-11-21T13:04:55.052525+00:00",
+          "2026-11-21T13:10:16.983237+00:00"
+        ],
+        [
+          "2026-11-21T13:13:22.894195+00:00",
+          "2026-11-21T13:22:39.114525+00:00"
+        ],
+        [
+          "2026-11-21T13:25:41.549458+00:00",
+          "2026-11-21T13:46:35.959117+00:00"
+        ],
+        [
+          "2026-11-21T13:46:35.962480+00:00",
+          "2026-11-21T13:51:21.121234+00:00"
+        ],
+        [
+          "2026-11-21T14:06:31.538349+00:00",
+          "2026-11-21T14:08:13.570878+00:00"
+        ],
+        [
+          "2026-11-21T14:11:15.988348+00:00",
+          "2026-11-21T14:20:57.988354+00:00"
+        ],
+        [
+          "2026-11-21T14:20:57.991458+00:00",
+          "2026-11-21T14:34:02.750617+00:00"
+        ],
+        [
+          "2026-11-21T14:34:02.758155+00:00",
+          "2026-11-21T14:36:04.955763+00:00"
+        ],
+        [
+          "2026-11-21T17:29:29.967657+00:00",
+          "2026-11-21T18:09:03.125274+00:00"
+        ],
+        [
+          "2026-11-21T18:09:03.127857+00:00",
+          "2026-11-21T22:36:18.220885+00:00"
+        ],
+        [
+          "2026-11-21T22:36:18.224526+00:00",
+          "2026-11-22T00:35:47.243844+00:00"
+        ],
+        [
+          "2026-11-22T00:35:55.071960+00:00",
+          "2026-11-22T00:36:10.584449+00:00"
+        ],
+        [
+          "2026-11-22T04:14:35.320540+00:00",
+          "2026-11-22T04:14:35.363761+00:00"
+        ],
+        [
+          "2026-11-22T04:15:18.408738+00:00",
+          "2026-11-22T04:46:33.225892+00:00"
+        ],
+        [
+          "2026-11-22T17:50:21.020380+00:00",
+          "2026-11-22T18:46:42.882972+00:00"
+        ],
+        [
+          "2026-11-22T18:46:42.885624+00:00",
+          "2026-11-23T03:05:26.926140+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "results/raw/coursework-7c9e0a9bfe48-full.jsonl",
+      "sha256": "c462fea1811b086544500feb035fbe118de5714fd60df15f98526f50f7c54429",
+      "seed": 74,
+      "rows": 429,
+      "statuses": {
+        "TIMEOUT": 97,
+        "OPTIMAL": 262,
+        "FEASIBLE": 70
+      },
+      "recovered_jobs": 19,
+      "environment_recoveries": [
+        [
+          "GEOM100a",
+          "sat-order-repeated"
+        ],
+        [
+          "GEOM80b",
+          "sat-order-incremental-binary"
+        ]
+      ],
+      "sat_backends": {
+        "m22": 297
+      },
+      "selected_issues": [],
+      "standby_intervals_checked": [
+        [
+          "2026-11-20T07:47:16.338146+00:00",
+          "2026-11-20T07:50:27.489912+00:00"
+        ],
+        [
+          "2026-11-20T08:33:35.280807+00:00",
+          "2026-11-20T08:53:01.876083+00:00"
+        ],
+        [
+          "2026-11-20T08:53:01.878215+00:00",
+          "2026-11-20T11:40:43.644784+00:00"
+        ],
+        [
+          "2026-11-20T17:09:01.695102+00:00",
+          "2026-11-20T17:09:04.564954+00:00"
+        ],
+        [
+          "2026-11-20T17:09:04.567834+00:00",
+          "2026-11-20T17:38:46.774144+00:00"
+        ],
+        [
+          "2026-11-20T22:24:08.564386+00:00",
+          "2026-11-20T22:32:45.744873+00:00"
+        ],
+        [
+          "2026-11-20T22:32:45.753391+00:00",
+          "2026-11-21T04:50:47.004545+00:00"
+        ],
+        [
+          "2026-11-21T08:42:47.810013+00:00",
+          "2026-11-21T08:58:00.950411+00:00"
+        ],
+        [
+          "2026-11-21T08:58:00.954807+00:00",
+          "2026-11-21T09:38:12.329662+00:00"
+        ],
+        [
+          "2026-11-21T10:49:43.310330+00:00",
+          "2026-11-21T10:49:43.520759+00:00"
+        ],
+        [
+          "2026-11-21T10:49:43.521440+00:00",
+          "2026-11-21T10:49:49.694436+00:00"
+        ],
+        [
+          "2026-11-21T10:52:11.164477+00:00",
+          "2026-11-21T10:52:11.591435+00:00"
+        ],
+        [
+          "2026-11-21T10:52:11.593625+00:00",
+          "2026-11-21T10:52:55.093041+00:00"
+        ],
+        [
+          "2026-11-21T10:52:55.094394+00:00",
+          "2026-11-21T10:53:41.731045+00:00"
+        ],
+        [
+          "2026-11-21T10:53:41.732598+00:00",
+          "2026-11-21T10:55:34.241063+00:00"
+        ],
+        [
+          "2026-11-21T10:55:34.245032+00:00",
+          "2026-11-21T11:08:36.708009+00:00"
+        ],
+        [
+          "2026-11-21T11:16:48.107604+00:00",
+          "2026-11-21T11:18:01.016243+00:00"
+        ],
+        [
+          "2026-11-21T11:22:25.606191+00:00",
+          "2026-11-21T11:22:28.783780+00:00"
+        ],
+        [
+          "2026-11-21T11:25:31.464830+00:00",
+          "2026-11-21T11:28:03.543665+00:00"
+        ],
+        [
+          "2026-11-21T11:33:06.748309+00:00",
+          "2026-11-21T11:36:12.850610+00:00"
+        ],
+        [
+          "2026-11-21T11:40:48.507456+00:00",
+          "2026-11-21T11:41:55.244344+00:00"
+        ],
+        [
+          "2026-11-21T11:44:57.661041+00:00",
+          "2026-11-21T11:46:02.312930+00:00"
+        ],
+        [
+          "2026-11-21T11:49:03.774465+00:00",
+          "2026-11-21T11:50:03.627999+00:00"
+        ],
+        [
+          "2026-11-21T11:57:42.986444+00:00",
+          "2026-11-21T11:58:36.281126+00:00"
+        ],
+        [
+          "2026-11-21T12:01:46.855391+00:00",
+          "2026-11-21T12:01:51.130551+00:00"
+        ],
+        [
+          "2026-11-21T12:04:53.795518+00:00",
+          "2026-11-21T12:06:50.113411+00:00"
+        ],
+        [
+          "2026-11-21T12:09:53.041474+00:00",
+          "2026-11-21T12:13:00.627372+00:00"
+        ],
+        [
+          "2026-11-21T12:20:01.021532+00:00",
+          "2026-11-21T12:38:00.331829+00:00"
+        ],
+        [
+          "2026-11-21T12:38:00.334186+00:00",
+          "2026-11-21T12:38:38.693671+00:00"
+        ],
+        [
+          "2026-11-21T12:48:17.073870+00:00",
+          "2026-11-21T12:53:06.604009+00:00"
+        ],
+        [
+          "2026-11-21T12:56:10.293286+00:00",
+          "2026-11-21T13:04:55.050190+00:00"
+        ],
+        [
+          "2026-11-21T13:04:55.052525+00:00",
+          "2026-11-21T13:10:16.983237+00:00"
+        ],
+        [
+          "2026-11-21T13:13:22.894195+00:00",
+          "2026-11-21T13:22:39.114525+00:00"
+        ],
+        [
+          "2026-11-21T13:25:41.549458+00:00",
+          "2026-11-21T13:46:35.959117+00:00"
+        ],
+        [
+          "2026-11-21T13:46:35.962480+00:00",
+          "2026-11-21T13:51:21.121234+00:00"
+        ],
+        [
+          "2026-11-21T14:06:31.538349+00:00",
+          "2026-11-21T14:08:13.570878+00:00"
+        ],
+        [
+          "2026-11-21T14:11:15.988348+00:00",
+          "2026-11-21T14:20:57.988354+00:00"
+        ],
+        [
+          "2026-11-21T14:20:57.991458+00:00",
+          "2026-11-21T14:34:02.750617+00:00"
+        ],
+        [
+          "2026-11-21T14:34:02.758155+00:00",
+          "2026-11-21T14:36:04.955763+00:00"
+        ],
+        [
+          "2026-11-21T17:29:29.967657+00:00",
+          "2026-11-21T18:09:03.125274+00:00"
+        ],
+        [
+          "2026-11-21T18:09:03.127857+00:00",
+          "2026-11-21T22:36:18.220885+00:00"
+        ],
+        [
+          "2026-11-21T22:36:18.224526+00:00",
+          "2026-11-22T00:35:47.243844+00:00"
+        ],
+        [
+          "2026-11-22T00:35:55.071960+00:00",
+          "2026-11-22T00:36:10.584449+00:00"
+        ],
+        [
+          "2026-11-22T04:14:35.320540+00:00",
+          "2026-11-22T04:14:35.363761+00:00"
+        ],
+        [
+          "2026-11-22T04:15:18.408738+00:00",
+          "2026-11-22T04:46:33.225892+00:00"
+        ],
+        [
+          "2026-11-22T17:50:21.020380+00:00",
+          "2026-11-22T18:46:42.882972+00:00"
+        ],
+        [
+          "2026-11-22T18:46:42.885624+00:00",
+          "2026-11-23T03:05:26.926140+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "results/raw/coursework-968c372a5ade-full.jsonl",
+      "sha256": "0397ce74f7ebff7aa5cfba21add5ca6398819d13bda1a5b17c2deab212856fd8",
+      "seed": 47,
+      "rows": 429,
+      "statuses": {
+        "TIMEOUT": 93,
+        "OPTIMAL": 275,
+        "FEASIBLE": 61
+      },
+      "recovered_jobs": 6,
+      "environment_recoveries": [
+        [
+          "GEOM110b",
+          "sat-order-repeated"
+        ],
+        [
+          "GEOM110b",
+          "sat-order-incremental"
+        ],
+        [
+          "GEOM90b",
+          "sat-order-repeated"
+        ],
+        [
+          "GEOM100a",
+          "sat-hybrid-incremental"
+        ],
+        [
+          "GEOM80b",
+          "sat-hybrid-incremental-binary"
+        ],
+        [
+          "GEOM90a",
+          "sat-hybrid-incremental-binary"
+        ]
+      ],
+      "sat_backends": {
+        "m22": 297
+      },
+      "selected_issues": [],
+      "standby_intervals_checked": [
+        [
+          "2026-11-21T08:42:47.810013+00:00",
+          "2026-11-21T08:58:00.950411+00:00"
+        ],
+        [
+          "2026-11-21T08:58:00.954807+00:00",
+          "2026-11-21T09:38:12.329662+00:00"
+        ],
+        [
+          "2026-11-21T10:49:43.310330+00:00",
+          "2026-11-21T10:49:43.520759+00:00"
+        ],
+        [
+          "2026-11-21T10:49:43.521440+00:00",
+          "2026-11-21T10:49:49.694436+00:00"
+        ],
+        [
+          "2026-11-21T10:52:11.164477+00:00",
+          "2026-11-21T10:52:11.591435+00:00"
+        ],
+        [
+          "2026-11-21T10:52:11.593625+00:00",
+          "2026-11-21T10:52:55.093041+00:00"
+        ],
+        [
+          "2026-11-21T10:52:55.094394+00:00",
+          "2026-11-21T10:53:41.731045+00:00"
+        ],
+        [
+          "2026-11-21T10:53:41.732598+00:00",
+          "2026-11-21T10:55:34.241063+00:00"
+        ],
+        [
+          "2026-11-21T10:55:34.245032+00:00",
+          "2026-11-21T11:08:36.708009+00:00"
+        ],
+        [
+          "2026-11-21T11:16:48.107604+00:00",
+          "2026-11-21T11:18:01.016243+00:00"
+        ],
+        [
+          "2026-11-21T11:22:25.606191+00:00",
+          "2026-11-21T11:22:28.783780+00:00"
+        ],
+        [
+          "2026-11-21T11:25:31.464830+00:00",
+          "2026-11-21T11:28:03.543665+00:00"
+        ],
+        [
+          "2026-11-21T11:33:06.748309+00:00",
+          "2026-11-21T11:36:12.850610+00:00"
+        ],
+        [
+          "2026-11-21T11:40:48.507456+00:00",
+          "2026-11-21T11:41:55.244344+00:00"
+        ],
+        [
+          "2026-11-21T11:44:57.661041+00:00",
+          "2026-11-21T11:46:02.312930+00:00"
+        ],
+        [
+          "2026-11-21T11:49:03.774465+00:00",
+          "2026-11-21T11:50:03.627999+00:00"
+        ],
+        [
+          "2026-11-21T11:57:42.986444+00:00",
+          "2026-11-21T11:58:36.281126+00:00"
+        ],
+        [
+          "2026-11-21T12:01:46.855391+00:00",
+          "2026-11-21T12:01:51.130551+00:00"
+        ],
+        [
+          "2026-11-21T12:04:53.795518+00:00",
+          "2026-11-21T12:06:50.113411+00:00"
+        ],
+        [
+          "2026-11-21T12:09:53.041474+00:00",
+          "2026-11-21T12:13:00.627372+00:00"
+        ],
+        [
+          "2026-11-21T12:20:01.021532+00:00",
+          "2026-11-21T12:38:00.331829+00:00"
+        ],
+        [
+          "2026-11-21T12:38:00.334186+00:00",
+          "2026-11-21T12:38:38.693671+00:00"
+        ],
+        [
+          "2026-11-21T12:48:17.073870+00:00",
+          "2026-11-21T12:53:06.604009+00:00"
+        ],
+        [
+          "2026-11-21T12:56:10.293286+00:00",
+          "2026-11-21T13:04:55.050190+00:00"
+        ],
+        [
+          "2026-11-21T13:04:55.052525+00:00",
+          "2026-11-21T13:10:16.983237+00:00"
+        ],
+        [
+          "2026-11-21T13:13:22.894195+00:00",
+          "2026-11-21T13:22:39.114525+00:00"
+        ],
+        [
+          "2026-11-21T13:25:41.549458+00:00",
+          "2026-11-21T13:46:35.959117+00:00"
+        ],
+        [
+          "2026-11-21T13:46:35.962480+00:00",
+          "2026-11-21T13:51:21.121234+00:00"
+        ],
+        [
+          "2026-11-21T14:06:31.538349+00:00",
+          "2026-11-21T14:08:13.570878+00:00"
+        ],
+        [
+          "2026-11-21T14:11:15.988348+00:00",
+          "2026-11-21T14:20:57.988354+00:00"
+        ],
+        [
+          "2026-11-21T14:20:57.991458+00:00",
+          "2026-11-21T14:34:02.750617+00:00"
+        ],
+        [
+          "2026-11-21T14:34:02.758155+00:00",
+          "2026-11-21T14:36:04.955763+00:00"
+        ],
+        [
+          "2026-11-21T17:29:29.967657+00:00",
+          "2026-11-21T18:09:03.125274+00:00"
+        ],
+        [
+          "2026-11-21T18:09:03.127857+00:00",
+          "2026-11-21T22:36:18.220885+00:00"
+        ],
+        [
+          "2026-11-21T22:36:18.224526+00:00",
+          "2026-11-22T00:35:47.243844+00:00"
+        ],
+        [
+          "2026-11-22T00:35:55.071960+00:00",
+          "2026-11-22T00:36:10.584449+00:00"
+        ],
+        [
+          "2026-11-22T04:14:35.320540+00:00",
+          "2026-11-22T04:14:35.363761+00:00"
+        ],
+        [
+          "2026-11-22T04:15:18.408738+00:00",
+          "2026-11-22T04:46:33.225892+00:00"
+        ],
+        [
+          "2026-11-22T17:50:21.020380+00:00",
+          "2026-11-22T18:46:42.882972+00:00"
+        ],
+        [
+          "2026-11-22T18:46:42.885624+00:00",
+          "2026-11-23T03:05:26.926140+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "results/raw/coursework-c53cff09f2bc-full.jsonl",
+      "sha256": "c69556dfa1864300c93cbdd29e3cc9e7c901c66f9a76a56389f74a90d5ea9e12",
+      "seed": 36,
+      "rows": 429,
+      "statuses": {
+        "TIMEOUT": 96,
+        "OPTIMAL": 267,
+        "FEASIBLE": 66
+      },
+      "recovered_jobs": 5,
+      "environment_recoveries": [
+        [
+          "GEOM90b",
+          "sat-order-incremental"
+        ],
+        [
+          "GEOM120b",
+          "sat-order-incremental-binary"
+        ],
+        [
+          "GEOM70a",
+          "sat-hybrid-incremental-binary"
+        ],
+        [
+          "GEOM90a",
+          "sat-hybrid-repeated"
+        ]
+      ],
+      "sat_backends": {
+        "m22": 297
+      },
+      "selected_issues": [],
+      "standby_intervals_checked": [
+        [
+          "2026-11-21T17:29:29.967657+00:00",
+          "2026-11-21T18:09:03.125274+00:00"
+        ],
+        [
+          "2026-11-21T18:09:03.127857+00:00",
+          "2026-11-21T22:36:18.220885+00:00"
+        ],
+        [
+          "2026-11-21T22:36:18.224526+00:00",
+          "2026-11-22T00:35:47.243844+00:00"
+        ],
+        [
+          "2026-11-22T00:35:55.071960+00:00",
+          "2026-11-22T00:36:10.584449+00:00"
+        ],
+        [
+          "2026-11-22T04:14:35.320540+00:00",
+          "2026-11-22T04:14:35.363761+00:00"
+        ],
+        [
+          "2026-11-22T04:15:18.408738+00:00",
+          "2026-11-22T04:46:33.225892+00:00"
+        ],
+        [
+          "2026-11-22T17:50:21.020380+00:00",
+          "2026-11-22T18:46:42.882972+00:00"
+        ],
+        [
+          "2026-11-22T18:46:42.885624+00:00",
+          "2026-11-23T03:05:26.926140+00:00"
+        ]
+      ]
+    }
+  ],
+  "source_coverage": [
+    {
+      "path": "results/diagnostics/coursework-c53cff09f2bc-baseline-repairs/GEOM80a-sat-pairwise-incremental-920cbbaf.jsonl",
+      "rows": 1,
+      "sha256": "1198705eb78820e700181f9b34025d1afdc3e815185058a87787530e72ee5d18",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-c53cff09f2bc-baseline-repairs/GEOM90b-sat-order-incremental-b54cff66.jsonl",
+      "rows": 1,
+      "sha256": "e640c765ffbd6e32ee114e80d39cf4a92d02bbb5a29143c9e316cea8b1898d64",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-c53cff09f2bc-baseline-repairs/original-checkpoint.jsonl",
+      "rows": 264,
+      "sha256": "de6abf2893e98efdb0de76e9632bb89a5d1dc390aba8c34f07caafd46f9483c8",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-c53cff09f2bc-extended-repairs/GEOM120b-sat-order-incremental-binary-c8bad863.jsonl",
+      "rows": 1,
+      "sha256": "c39b66448e56bf7d9e25f25cdc05eb8b44d300df267cf10dc93a0dfc820b7fca",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-c53cff09f2bc-extended-repairs/GEOM70a-sat-hybrid-incremental-binary-f30d5ab1.jsonl",
+      "rows": 1,
+      "sha256": "3c9ee575baa1ab342714f71ca7878cada38188f0373db3a2e0771d88ae2665f6",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-c53cff09f2bc-extended-repairs/GEOM90a-sat-hybrid-repeated-e081e2ad.jsonl",
+      "rows": 1,
+      "sha256": "476a83df98b901e963925ae6c56b0e71362991e07acf50cb44b9d6c3c79c9863",
+      "unrepresented": []
+    },
+    {
+      "path": "results/diagnostics/coursework-c53cff09f2bc-extended-repairs/original-checkpoint.jsonl",
+      "rows": 165,
+      "sha256": "4db075ab7bff442ab04f94d747e2e303d5fc0d7d080428a58d8819bfa101ee0f",
+      "unrepresented": []
+    },
+    {
+      "path": "results/raw/coursework-c53cff09f2bc-baseline.jsonl",
+      "rows": 264,
+      "sha256": "82c88c21a956810b97a08b8b27a7094b9a9e000d7f393d1bcffd94fe7fdb2b31",
+      "unrepresented": []
+    },
+    {
+      "path": "results/raw/coursework-c53cff09f2bc-extended.jsonl",
+      "rows": 165,
+      "sha256": "99cbf1cba00118e90a74e03a64584040db9fee1066f59205da748de7af4f93b0",
+      "unrepresented": []
+    }
+  ],
+  "cross_experiment_checks_passed": true,
+  "common_windows_graphs": [
+    "GEOM100",
+    "GEOM100b",
+    "GEOM110",
+    "GEOM110a",
+    "GEOM120",
+    "GEOM120a",
+    "GEOM20",
+    "GEOM20a",
+    "GEOM20b",
+    "GEOM30",
+    "GEOM30a",
+    "GEOM30b",
+    "GEOM40",
+    "GEOM40a",
+    "GEOM40b",
+    "GEOM50",
+    "GEOM50a",
+    "GEOM50b",
+    "GEOM60",
+    "GEOM60a",
+    "GEOM60b",
+    "GEOM70",
+    "GEOM70b",
+    "GEOM80",
+    "GEOM80a",
+    "GEOM90"
+  ],
+  "excluded_runtime_graphs": [
+    "GEOM100a",
+    "GEOM110b",
+    "GEOM120b",
+    "GEOM70a",
+    "GEOM80b",
+    "GEOM90a",
+    "GEOM90b"
+  ],
+  "total_selected_runs": 1716,
+  "pending_reruns": [],
+  "previous_audits": [
+    "results/diagnostics/two-experiments-audit.json",
+    "results/diagnostics/three-experiments-audit.json"
+  ],
+  "cleanup": {
+    "method": "Windows Recycle Bin, individual files, canonical full hashes retained",
+    "files": [
+      {
+        "path": "results/diagnostics/coursework-c53cff09f2bc-baseline-repairs/GEOM80a-sat-pairwise-incremental-920cbbaf.jsonl",
+        "sha256": "1198705eb78820e700181f9b34025d1afdc3e815185058a87787530e72ee5d18",
+        "reason": "Every original field retained in selected full row or recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-c53cff09f2bc-baseline-repairs/GEOM90b-sat-order-incremental-b54cff66.jsonl",
+        "sha256": "e640c765ffbd6e32ee114e80d39cf4a92d02bbb5a29143c9e316cea8b1898d64",
+        "reason": "Every original field retained in selected full row or recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-c53cff09f2bc-baseline-repairs/original-checkpoint.jsonl",
+        "sha256": "de6abf2893e98efdb0de76e9632bb89a5d1dc390aba8c34f07caafd46f9483c8",
+        "reason": "Every original field retained in selected full row or recovery history",
+        "rows": 264
+      },
+      {
+        "path": "results/diagnostics/coursework-c53cff09f2bc-extended-repairs/GEOM120b-sat-order-incremental-binary-c8bad863.jsonl",
+        "sha256": "c39b66448e56bf7d9e25f25cdc05eb8b44d300df267cf10dc93a0dfc820b7fca",
+        "reason": "Every original field retained in selected full row or recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-c53cff09f2bc-extended-repairs/GEOM70a-sat-hybrid-incremental-binary-f30d5ab1.jsonl",
+        "sha256": "3c9ee575baa1ab342714f71ca7878cada38188f0373db3a2e0771d88ae2665f6",
+        "reason": "Every original field retained in selected full row or recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-c53cff09f2bc-extended-repairs/GEOM90a-sat-hybrid-repeated-e081e2ad.jsonl",
+        "sha256": "476a83df98b901e963925ae6c56b0e71362991e07acf50cb44b9d6c3c79c9863",
+        "reason": "Every original field retained in selected full row or recovery history",
+        "rows": 1
+      },
+      {
+        "path": "results/diagnostics/coursework-c53cff09f2bc-extended-repairs/original-checkpoint.jsonl",
+        "sha256": "4db075ab7bff442ab04f94d747e2e303d5fc0d7d080428a58d8819bfa101ee0f",
+        "reason": "Every original field retained in selected full row or recovery history",
+        "rows": 165
+      },
+      {
+        "path": "results/raw/coursework-c53cff09f2bc-baseline.jsonl",
+        "sha256": "82c88c21a956810b97a08b8b27a7094b9a9e000d7f393d1bcffd94fe7fdb2b31",
+        "reason": "Every original field retained in selected full row or recovery history",
+        "rows": 264
+      },
+      {
+        "path": "results/raw/coursework-c53cff09f2bc-extended.jsonl",
+        "sha256": "99cbf1cba00118e90a74e03a64584040db9fee1066f59205da748de7af4f93b0",
+        "reason": "Every original field retained in selected full row or recovery history",
+        "rows": 165
+      },
+      {
+        "path": "results/summary/coursework-c53cff09f2bc-baseline-instances.csv",
+        "sha256": "4be96ddaaee5000154cccdcd6f15bce2eea3a4cc2df67c2da8a66d667ecc83f9",
+        "reason": "Phase summary superseded by regenerated full/comparison summaries"
+      },
+      {
+        "path": "results/summary/coursework-c53cff09f2bc-baseline-methods.csv",
+        "sha256": "327325497576dc74a862fad813b3dcc6ab737409fc1f2a1ff5481eb78d6c3e93",
+        "reason": "Phase summary superseded by regenerated full/comparison summaries"
+      },
+      {
+        "path": "results/summary/coursework-c53cff09f2bc-extended-instances.csv",
+        "sha256": "1ac3b6d8d3620cede3fe43b8e7a9e50b6c68aa142ddde10885ff48002a7f57e9",
+        "reason": "Phase summary superseded by regenerated full/comparison summaries"
+      },
+      {
+        "path": "results/summary/coursework-c53cff09f2bc-extended-methods.csv",
+        "sha256": "2d34d56e1335213e8eab65a9ff5e2b309d4a35ac3803b953fc4f6460eb61a896",
+        "reason": "Phase summary superseded by regenerated full/comparison summaries"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-hybrid-incremental-binary-6c13a96fc34d.log",
+        "sha256": "6308b8c8f1d256fa4ba37df1019f2076dd45f4b1e56183e42389afb3d4eaa6dc",
+        "reason": "Trace already embedded in full recovery history"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-hybrid-repeated-a662b436ca66.log",
+        "sha256": "3b88695fb0e2bf2aeb49b94e3c5d46e6fe01229c8b69a3400dd20d3a2ee3d54e",
+        "reason": "Trace already embedded in full recovery history"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-order-incremental-4c1bb24af9e7.log",
+        "sha256": "53acf2eec652e429678a21303ef49d15f09ddf1d3800848599df27a4dc2a105d",
+        "reason": "Trace already embedded in full recovery history"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-order-incremental-binary-cf274becfb2f.log",
+        "sha256": "c722c728adb48ae025558cf8410fbe045df1a7ba672f56ff8afb547e4eddb325",
+        "reason": "Trace already embedded in full recovery history"
+      },
+      {
+        "path": "results/diagnostics/coursework-c53cff09f2bc-controller.py",
+        "sha256": "6439cdb67c1df8d181c56cf483c3655ab97c4678a92ca008ba6d9eebb3b74b19",
+        "reason": "Completed temporary controller/lock or empty stderr; successful transcript retained"
+      },
+      {
+        "path": "results/diagnostics/coursework-c53cff09f2bc-controller.json",
+        "sha256": "13fbcc8fa06c93e1c9c060961d1f2280c9187a2200425e8b4f54c02fc9e6d357",
+        "reason": "Completed temporary controller/lock or empty stderr; successful transcript retained"
+      },
+      {
+        "path": "results/diagnostics/coursework-c53cff09f2bc-completion-20261123.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reason": "Completed temporary controller/lock or empty stderr; successful transcript retained"
+      },
+      {
+        "path": "results/raw/coursework-c53cff09f2bc-baseline.resume.lock",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "reason": "Completed temporary controller/lock or empty stderr; successful transcript retained"
+      }
+    ],
+    "completed": true,
+    "completed_at_utc": "2026-11-23T05:30:47.859542+00:00",
+    "remaining_jsonl_files": [
+      "results/raw/coursework-5a3319bb699b-full.jsonl",
+      "results/raw/coursework-7c9e0a9bfe48-full.jsonl",
+      "results/raw/coursework-968c372a5ade-full.jsonl",
+      "results/raw/coursework-c53cff09f2bc-full.jsonl"
+    ],
+    "full_sha256_unchanged": true
+  },
+  "comparison_check": {
+    "passed": true,
+    "methods": 13,
+    "quality_runs_per_method": 132,
+    "runtime_runs_per_method": 104,
+    "paired_rows": 1352,
+    "sat_backend_m22_runs": 1188
+  },
+  "design": {
+    "graphs": 33,
+    "methods": 13,
+    "runs": 4,
+    "seeds_in_run_order": [
+      47,
+      74,
+      47,
+      36
+    ],
+    "search_limit_s": 90,
+    "build_limit_s": null,
+    "workers": 1
+  },
+  "verification_tests": {
+    "passed": 338,
+    "duration_s": 32.05
+  }
+}

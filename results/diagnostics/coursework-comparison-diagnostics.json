@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-22T13:30:02.506900+00:00",
+  "generated_at_utc": "2026-11-23T05:27:53.814644+00:00",
   "inputs": [
     {
       "path": "results/raw/coursework-5a3319bb699b-full.jsonl",
@@ -12,6 +12,10 @@
     {
       "path": "results/raw/coursework-968c372a5ade-full.jsonl",
       "sha256": "0397ce74f7ebff7aa5cfba21add5ca6398819d13bda1a5b17c2deab212856fd8"
+    },
+    {
+      "path": "results/raw/coursework-c53cff09f2bc-full.jsonl",
+      "sha256": "c69556dfa1864300c93cbdd29e3cc9e7c901c66f9a76a56389f74a90d5ea9e12"
     }
   ],
   "experiments": [
@@ -31,17 +35,17 @@
       "backend_recovery_jobs": 0,
       "environment_recovery_jobs": 4,
       "backend_counts": "{\"cp-sat\": 33, \"cplex-cp\": 33, \"cplex-mip\": 33, \"gurobi-mip\": 33, \"m22\": 297}",
-      "paired_runs": 364,
-      "paired_mean_wall_time_s": 31.404735766757238,
-      "paired_median_wall_time_s": 1.3684425500105135,
+      "paired_runs": 338,
+      "paired_mean_wall_time_s": 28.186012452365983,
+      "paired_median_wall_time_s": 1.0724211999913678,
       "paired_max_wall_time_s": 195.5466987999971,
-      "paired_mean_build_time_s": 1.5106054667579643,
-      "paired_median_build_time_s": 0.0888550500094425,
+      "paired_mean_build_time_s": 1.2863264207100666,
+      "paired_median_build_time_s": 0.081196400031331,
       "paired_max_build_time_s": 105.2705187999527,
-      "paired_mean_solve_time_s": 29.752212277468143,
-      "paired_median_solve_time_s": 0.9414153999241535,
+      "paired_mean_solve_time_s": 26.76146583313137,
+      "paired_median_solve_time_s": 0.4238466499809874,
       "paired_max_solve_time_s": 95.59788009998738,
-      "paired_isolated_process_runs": 140
+      "paired_isolated_process_runs": 130
     },
     {
       "experiment_id": "coursework-7c9e0a9bfe48",
@@ -59,17 +63,17 @@
       "backend_recovery_jobs": 0,
       "environment_recovery_jobs": 2,
       "backend_counts": "{\"cp-sat\": 33, \"cplex-cp\": 33, \"cplex-mip\": 33, \"gurobi-mip\": 33, \"m22\": 297}",
-      "paired_runs": 364,
-      "paired_mean_wall_time_s": 32.83072397966948,
-      "paired_median_wall_time_s": 1.721372749976581,
+      "paired_runs": 338,
+      "paired_mean_wall_time_s": 29.602640401773822,
+      "paired_median_wall_time_s": 1.3778884999919683,
       "paired_max_wall_time_s": 256.32101790001616,
-      "paired_mean_build_time_s": 2.0091390148400725,
-      "paired_median_build_time_s": 0.14443494999432005,
+      "paired_mean_build_time_s": 1.65440220769771,
+      "paired_median_build_time_s": 0.13049969996791333,
       "paired_max_build_time_s": 165.3110675000935,
-      "paired_mean_solve_time_s": 30.37258937088232,
-      "paired_median_solve_time_s": 0.45777755000744946,
+      "paired_mean_solve_time_s": 27.501807786690307,
+      "paired_median_solve_time_s": 0.23235560007742606,
       "paired_max_solve_time_s": 95.36769029998686,
-      "paired_isolated_process_runs": 364
+      "paired_isolated_process_runs": 338
     },
     {
       "experiment_id": "coursework-968c372a5ade",
@@ -87,24 +91,53 @@
       "backend_recovery_jobs": 0,
       "environment_recovery_jobs": 6,
       "backend_counts": "{\"cp-sat\": 33, \"cplex-cp\": 33, \"cplex-mip\": 33, \"gurobi-mip\": 33, \"m22\": 297}",
-      "paired_runs": 364,
-      "paired_mean_wall_time_s": 29.569184829120825,
-      "paired_median_wall_time_s": 0.9416320500022266,
+      "paired_runs": 338,
+      "paired_mean_wall_time_s": 26.46578428343186,
+      "paired_median_wall_time_s": 0.8007321999757551,
       "paired_max_wall_time_s": 142.59681220003404,
-      "paired_mean_build_time_s": 0.8298760118111034,
-      "paired_median_build_time_s": 0.11570920000667684,
+      "paired_mean_build_time_s": 0.7465978059165121,
+      "paired_median_build_time_s": 0.10433605004800484,
       "paired_max_build_time_s": 52.18130940006813,
-      "paired_mean_solve_time_s": 28.468996976920568,
-      "paired_median_solve_time_s": 0.3852172500337474,
+      "paired_mean_solve_time_s": 25.4501101094649,
+      "paired_median_solve_time_s": 0.20125370001187548,
       "paired_max_solve_time_s": 92.86131280002883,
-      "paired_isolated_process_runs": 364
+      "paired_isolated_process_runs": 338
+    },
+    {
+      "experiment_id": "coursework-c53cff09f2bc",
+      "seed": 36,
+      "total": 429,
+      "optimal": 267,
+      "feasible": 66,
+      "timeout": 96,
+      "error": 0,
+      "with_incumbent": 429,
+      "proof_rate": 0.6223776223776224,
+      "best_known_matches": 298,
+      "mean_gap_to_best_known_percent": 4.0317884064726,
+      "recovered_jobs": 5,
+      "backend_recovery_jobs": 0,
+      "environment_recovery_jobs": 4,
+      "backend_counts": "{\"cp-sat\": 33, \"cplex-cp\": 33, \"cplex-mip\": 33, \"gurobi-mip\": 33, \"m22\": 297}",
+      "paired_runs": 338,
+      "paired_mean_wall_time_s": 29.773865026035057,
+      "paired_median_wall_time_s": 1.4414264999795705,
+      "paired_max_wall_time_s": 249.60347520001233,
+      "paired_mean_build_time_s": 1.6997362319526426,
+      "paired_median_build_time_s": 0.13601454999297857,
+      "paired_max_build_time_s": 158.3322249999619,
+      "paired_mean_solve_time_s": 27.631343057689623,
+      "paired_median_solve_time_s": 0.25822384998900816,
+      "paired_max_solve_time_s": 95.18783829995664,
+      "paired_isolated_process_runs": 338
     }
   ],
-  "selected_runs": 1287,
+  "selected_runs": 1716,
   "seeds_in_run_order": [
     47,
     74,
-    47
+    47,
+    36
   ],
   "runtime_cohort": [
     "GEOM100",
@@ -113,7 +146,6 @@
     "GEOM110a",
     "GEOM120",
     "GEOM120a",
-    "GEOM120b",
     "GEOM20",
     "GEOM20a",
     "GEOM20b",
@@ -130,7 +162,6 @@
     "GEOM60a",
     "GEOM60b",
     "GEOM70",
-    "GEOM70a",
     "GEOM70b",
     "GEOM80",
     "GEOM80a",
@@ -139,11 +170,13 @@
   "excluded_instances": [
     "GEOM100a",
     "GEOM110b",
+    "GEOM120b",
+    "GEOM70a",
     "GEOM80b",
     "GEOM90a",
     "GEOM90b"
   ],
-  "paired_rows": 1092,
+  "paired_rows": 1352,
   "checks": [
     "independent full validation for every input",
     "same graph/method/repeat matrix",
@@ -151,12 +184,13 @@
     "cross-experiment optimum and bound consistency",
     "same search budget, workers, MiniSat22 backend and PySAT version"
   ],
+  "audit": "four-experiments-audit.json",
   "limitations": [
-    "Separate measured experiments may share a seed; do not label them three independent seeds.",
+    "Separate measured experiments may share a seed; the experiment count is not the distinct-seed count.",
     "Runtime uses the same graph subset for every method and experiment; quality retains all graphs.",
     "Isolation modes differ across historical runs; adapter wall includes worker startup, so compare solve/build separately too.",
     "Pooled means describe these measured runs; they are not confidence intervals or a universal ranking.",
     "Best-known objective gaps are not optimality gaps unless an optimum was proved.",
-    "Sleep-event auditing is documented separately in three-experiments-audit.json."
+    "Sleep-event auditing is separate from this comparison; consult the supplied audit if present."
   ]
 }
