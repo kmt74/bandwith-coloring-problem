@@ -153,8 +153,9 @@ dùng 165 kết quả/cấu hình cho chất lượng; runtime dùng cùng 25 đ
 Windows × 5 lần = 125 kết quả/cấu hình.
 [Biên bản kiểm tra](results/diagnostics/five-experiments-audit.json) lưu
 checksum, đối chiếu dữ liệu nguồn và các sự kiện standby đã kiểm tra.
-Mỗi đợt công bố một JSONL full. Checkpoint và retry của đợt thứ năm
-vẫn giữ cục bộ; đã đối chiếu đủ mọi trường với full hoặc recovery history.
+`results/raw` chỉ còn đúng **5 file JSONL full**, mỗi file là một đợt.
+Checkpoint, retry, log rời và file thử rỗng đã được đối chiếu rồi chuyển
+ra thư mục lưu trữ ngoài repo; mọi record/trace được giữ trong full hoặc recovery history.
 
 Tạo lại summary/log và báo cáo chung:
 
