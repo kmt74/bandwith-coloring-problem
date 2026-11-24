@@ -12,9 +12,9 @@ incremental descending, incremental binary; cùng CP Optimizer, CPLEX MIP,
 Gurobi MIP và CP-SAT. SAT dùng MiniSat22, không phá đối xứng. MIP dùng
 chung đặc tả assignment; mọi engine nhận cùng cận và nghiệm tham lam.
 
-Bốn đợt full dùng **seed 47, 74, 47, 36**, mỗi đợt **1 lần lặp, 1 worker,
+Năm đợt full dùng **seed 47, 74, 47, 36, 113**, mỗi đợt **1 lần lặp, 1 worker,
 90s tìm kiếm/lượt**. Mỗi đợt được lưu trong một file full riêng; seed 47
-được đo hai lần, bốn đợt dùng ba seed khác nhau. Không
+được đo hai lần, năm đợt dùng bốn seed khác nhau. Không
 timeout build; lưu build, solve và wall riêng. Lặp bổ sung dùng seed +
 repeat. Chạy tuần tự trên cùng máy, ghi môi trường và phiên bản engine
 thực tế vào từng record.
@@ -48,40 +48,41 @@ Giữ thông số, checksum và nghiệm đã ghi; chỉ chạy lượt thiếu.
 
 ## Kiểm tra và tổng hợp đợt full
 
-Bốn file full giữ riêng từng đợt; số liệu và liên kết tại
-[chỉ mục kết quả](../results/README.md). Tổng **1.716 lượt hợp lệ**:
-**1.072 OPTIMAL, 262 FEASIBLE, 382 TIMEOUT, 0 ERROR** sau khôi phục.
-Cả 1.188 lượt SAT dùng MiniSat22 cùng PySAT 1.9.dev21.
+Năm file full giữ riêng từng đợt; số liệu và liên kết tại
+[chỉ mục kết quả](../results/README.md). Tổng **2.145 lượt hợp lệ**:
+**1.348 OPTIMAL, 321 FEASIBLE, 476 TIMEOUT, 0 ERROR** sau khôi phục.
+Cả 1.485 lượt SAT dùng MiniSat22 cùng PySAT 1.9.dev21.
 
 ```powershell
-$fullFiles = @('5a3319bb699b', '7c9e0a9bfe48', '968c372a5ade', 'c53cff09f2bc') | ForEach-Object { "results/raw/coursework-$_-full.jsonl" }
+$fullFiles = @('5a3319bb699b', '7c9e0a9bfe48', '968c372a5ade', 'c53cff09f2bc', '217761d0ad0d') | ForEach-Object { "results/raw/coursework-$_-full.jsonl" }
 foreach ($resultFile in $fullFiles) {
     .venv/Scripts/python.exe scripts/check_full_results.py $resultFile
     .venv/Scripts/python.exe scripts/build_full_report.py --input $resultFile
 }
-.venv/Scripts/python.exe scripts/build_full_report.py --compare $fullFiles --audit results/diagnostics/four-experiments-audit.json
+.venv/Scripts/python.exe scripts/build_full_report.py --compare $fullFiles --audit results/diagnostics/five-experiments-audit.json
 ```
 
 Mọi coloring, checksum và cấu hình được kiểm tra độc lập; optimum/cận
-nhất quán giữa các engine và cả bốn đợt. Không còn lỗi hoặc số đo đang
+nhất quán giữa các engine và cả năm đợt. Không còn lỗi hoặc số đo đang
 chọn trùng các sự kiện standby trong nhật ký Windows được kiểm tra.
-[Biên bản](../results/diagnostics/four-experiments-audit.json) lưu checksum,
-đối chiếu mọi dòng nguồn và bằng chứng kiểm tra trước khi dọn file thành phần.
+[Biên bản](../results/diagnostics/five-experiments-audit.json) lưu checksum,
+đối chiếu mọi dòng nguồn và bằng chứng kiểm tra. Checkpoint/retry đợt thứ năm
+vẫn giữ cục bộ; mỗi đợt công bố một full chứa đủ lịch sử.
 
-Tổng 16 lượt native crash đã được đo lại bằng MiniSat22 Linux, giữ cùng
+Tổng 24 lượt native crash đã được đo lại bằng MiniSat22 Linux, giữ cùng
 PySAT 1.9.dev21. Mười chín lượt nhiễm sleep được đo lại trên Windows.
 Kết quả cũ và trace được giữ trong `recovery_history`; không cắt thời gian
 hoặc đổi nhãn lỗi cũ. TIMEOUT/FEASIBLE vẫn có nghiệm hợp lệ nhưng chưa
 chứng minh tối ưu; lỗi engine/license không chứng minh vô nghiệm.
 
-Chất lượng dùng đủ **33 đồ thị × 4 lần = 132 kết quả/cấu hình**. Runtime
-chung dùng **26 đồ thị Windows × 4 lần = 104 kết quả/cấu hình**, loại cùng
+Chất lượng dùng đủ **33 đồ thị × 5 lần = 165 kết quả/cấu hình**. Runtime
+chung dùng **25 đồ thị Windows × 5 lần = 125 kết quả/cấu hình**, loại cùng
 các đồ thị có ít nhất một lượt phục hồi khác OS khỏi mọi cấu hình và đợt.
-Báo cáo riêng dùng 29, 31, 28 và 29 đồ thị; không gộp trực tiếp trung bình
+Báo cáo riêng dùng 29, 31, 28, 29 và 27 đồ thị; không gộp trực tiếp trung bình
 của các tập khác nhau. Wall gồm chi phí khởi động worker ở lượt isolated;
 xem solve/build riêng và metadata thực thi khi so sánh.
 
-Bốn đợt chỉ có ba seed (47 xuất hiện hai lần). Thống kê mô tả các đợt này,
+Năm đợt chỉ có bốn seed (47 xuất hiện hai lần). Thống kê mô tả các đợt này,
 chưa đủ để kết luận thứ hạng tổng quát hoặc khoảng tin cậy. Chưa đo peak
 RSS; tổng RAM máy không phải peak RAM solver. Tổng adapter time không
 bao gồm các lượt bị thay, sleep, idle và toàn bộ điều phối. Chi tiết tại

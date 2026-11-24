@@ -128,10 +128,10 @@ baseline trước rồi mở rộng. `--continue-on-error` tiếp tục các lư
 nhưng vẫn ghi ERROR và trả exit code lỗi. Không chạy hai producer cùng
 checkpoint. Dòng JSONL cuối dở phải được sửa trước khi resume.
 
-## Bốn bộ kết quả hoàn chỉnh
+## Năm bộ kết quả hoàn chỉnh
 
 Mỗi đợt có một file full riêng, đủ **33 đồ thị × 13 cấu hình = 429 lượt**.
-Kiểm tra ngày **23/11/2026**:
+Kiểm tra ngày **24/11/2026**:
 
 | File full | Seed | OPTIMAL | FEASIBLE | TIMEOUT | ERROR |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -139,30 +139,32 @@ Kiểm tra ngày **23/11/2026**:
 | [7c9e0a9bfe48](results/raw/coursework-7c9e0a9bfe48-full.jsonl) | 74 | 262 | 70 | 97 | 0 |
 | [968c372a5ade](results/raw/coursework-968c372a5ade-full.jsonl) | 47 | 275 | 61 | 93 | 0 |
 | [c53cff09f2bc](results/raw/coursework-c53cff09f2bc-full.jsonl) | 36 | 267 | 66 | 96 | 0 |
+| [217761d0ad0d](results/raw/coursework-217761d0ad0d-full.jsonl) | 113 | 276 | 59 | 94 | 0 |
 
-Đợt seed 36 hoàn tất gần nhất, lúc **12:05 ngày 23/11/2026**. Tổng **1.716
-kết quả hợp lệ**, cả **1.188 lượt SAT dùng MiniSat22**. Không còn lượt thiếu,
+Đợt seed 113 hoàn tất gần nhất, lúc **12:42 ngày 24/11/2026 (UTC+7)**. Tổng **2.145
+kết quả hợp lệ**, cả **1.485 lượt SAT dùng MiniSat22**. Không còn lượt thiếu,
 trùng, ERROR hoặc số đo nhiễm sleep được phát hiện. Crash và sleep cũ đã
 được đo lại, giữ lịch sử và metadata thực tế trong full.
 
-Bốn đợt có seed **47, 74, 47, 36**. [Chỉ mục kết quả](results/README.md),
+Năm đợt có seed **47, 74, 47, 36, 113** (bốn seed khác nhau). [Chỉ mục kết quả](results/README.md),
 [báo cáo chung](results/diagnostics/coursework-comparison-report.md) và
 [CSV theo cấu hình](results/summary/coursework-comparison-methods.csv)
-dùng 132 kết quả/cấu hình cho chất lượng; runtime dùng cùng 26 đồ thị
-Windows × 4 lần = 104 kết quả/cấu hình.
-[Biên bản kiểm tra](results/diagnostics/four-experiments-audit.json) lưu
+dùng 165 kết quả/cấu hình cho chất lượng; runtime dùng cùng 25 đồ thị
+Windows × 5 lần = 125 kết quả/cấu hình.
+[Biên bản kiểm tra](results/diagnostics/five-experiments-audit.json) lưu
 checksum, đối chiếu dữ liệu nguồn và các sự kiện standby đã kiểm tra.
-Các file thành phần được dọn sau khi đối chiếu; mỗi lần chỉ giữ một JSONL.
+Mỗi đợt công bố một JSONL full. Checkpoint và retry của đợt thứ năm
+vẫn giữ cục bộ; đã đối chiếu đủ mọi trường với full hoặc recovery history.
 
 Tạo lại summary/log và báo cáo chung:
 
 ```powershell
-$fullFiles = @('5a3319bb699b', '7c9e0a9bfe48', '968c372a5ade', 'c53cff09f2bc') | ForEach-Object { "results/raw/coursework-$_-full.jsonl" }
+$fullFiles = @('5a3319bb699b', '7c9e0a9bfe48', '968c372a5ade', 'c53cff09f2bc', '217761d0ad0d') | ForEach-Object { "results/raw/coursework-$_-full.jsonl" }
 foreach ($resultFile in $fullFiles) {
     .venv/Scripts/python.exe scripts/check_full_results.py $resultFile
     .venv/Scripts/python.exe scripts/build_full_report.py --input $resultFile
 }
-.venv/Scripts/python.exe scripts/build_full_report.py --compare $fullFiles --audit results/diagnostics/four-experiments-audit.json
+.venv/Scripts/python.exe scripts/build_full_report.py --compare $fullFiles --audit results/diagnostics/five-experiments-audit.json
 ```
 
 ## Công cụ còn giữ
