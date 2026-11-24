@@ -46,9 +46,11 @@ Một số lượt ở đợt đầu chạy trực tiếp, các đợt sau dùng
 
 Kết quả bị thay, thời gian cũ, trace native và các lần từng dùng MiniSatGH được giữ trong `recovery_history`. Không sửa/cắt thời gian hoặc đổi backend của lịch sử. Các lượt Linux có metadata môi trường thực tế.
 `experiment_id` liên kết một đợt hoàn chỉnh; `run_id` giữ ID thật của process. Hai đợt seed 47 vẫn là hai đợt đo riêng.
-Baseline/extended, snapshot và retry của bốn đợt trước đã chuyển vào Windows Recycle Bin sau khi đối chiếu mọi trường với full hoặc lịch sử. Đợt thứ năm đã đối chiếu đủ 12 file nguồn; checkpoint và retry vẫn giữ cục bộ. Mỗi đợt công bố một JSONL full; checksum của bốn full cũ giữ nguyên.
+`results/raw` hiện chỉ có đúng **5 file JSONL full**; toàn bộ cây `results` cũng chỉ có năm JSONL này. Mỗi full chứa đủ 429 lượt của một đợt; checksum của cả năm full giữ nguyên sau khi dọn.
 
-File `coursework-34cd7fee8c32-baseline.jsonl` là lần thử 3.600 giây đã dừng, rỗng và không tính vào năm đợt 90 giây.
+Baseline/extended, snapshot và retry của bốn đợt trước đã chuyển vào Windows Recycle Bin sau khi đối chiếu mọi trường với full hoặc lịch sử. Đợt thứ năm đã đối chiếu đủ 12 file nguồn cùng file thử rỗng; tổng 28 file dư gồm checkpoint, retry, log rời, CSV thành phần, lock và placeholder đã chuyển ra thư mục lưu trữ ngoài repo. Dữ liệu và trace lỗi vẫn có đầy đủ trong full/recovery history; chi tiết và checksum trong biên bản kiểm tra.
+
+File `coursework-34cd7fee8c32-baseline.jsonl` của lần thử 3.600 giây đã dừng, rỗng, đã được chuyển ra ngoài repo và không tính vào năm đợt 90 giây.
 
 ## Báo cáo riêng từng lần
 

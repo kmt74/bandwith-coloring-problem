@@ -66,8 +66,9 @@ Mọi coloring, checksum và cấu hình được kiểm tra độc lập; optim
 nhất quán giữa các engine và cả năm đợt. Không còn lỗi hoặc số đo đang
 chọn trùng các sự kiện standby trong nhật ký Windows được kiểm tra.
 [Biên bản](../results/diagnostics/five-experiments-audit.json) lưu checksum,
-đối chiếu mọi dòng nguồn và bằng chứng kiểm tra. Checkpoint/retry đợt thứ năm
-vẫn giữ cục bộ; mỗi đợt công bố một full chứa đủ lịch sử.
+đối chiếu mọi dòng nguồn và bằng chứng kiểm tra. Sau khi đối chiếu, file thành phần
+đã chuyển ra thư mục lưu trữ ngoài repo; `results/raw` chỉ còn đúng năm full
+chứa đủ 2.145 kết quả và lịch sử khôi phục.
 
 Tổng 24 lượt native crash đã được đo lại bằng MiniSat22 Linux, giữ cùng
 PySAT 1.9.dev21. Mười chín lượt nhiễm sleep được đo lại trên Windows.

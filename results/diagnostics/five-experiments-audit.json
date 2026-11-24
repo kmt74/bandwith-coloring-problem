@@ -1,5 +1,5 @@
 {
-  "audited_at_utc": "2026-11-24T05:51:32.187910+00:00",
+  "audited_at_utc": "2026-11-24T11:42:07.455701+00:00",
   "experiments": [
     {
       "path": "results/raw/coursework-5a3319bb699b-full.jsonl",
@@ -310,6 +310,18 @@
         [
           "2026-11-23T20:45:55.821987+00:00",
           "2026-11-24T03:56:51.687137+00:00"
+        ],
+        [
+          "2026-11-24T06:42:23.101374+00:00",
+          "2026-11-24T06:44:02.251570+00:00"
+        ],
+        [
+          "2026-11-24T07:54:50.417581+00:00",
+          "2026-11-24T08:00:44.570647+00:00"
+        ],
+        [
+          "2026-11-24T08:00:44.574706+00:00",
+          "2026-11-24T10:45:06.260922+00:00"
         ]
       ]
     },
@@ -598,6 +610,18 @@
         [
           "2026-11-23T20:45:55.821987+00:00",
           "2026-11-24T03:56:51.687137+00:00"
+        ],
+        [
+          "2026-11-24T06:42:23.101374+00:00",
+          "2026-11-24T06:44:02.251570+00:00"
+        ],
+        [
+          "2026-11-24T07:54:50.417581+00:00",
+          "2026-11-24T08:00:44.570647+00:00"
+        ],
+        [
+          "2026-11-24T08:00:44.574706+00:00",
+          "2026-11-24T10:45:06.260922+00:00"
         ]
       ]
     },
@@ -874,6 +898,18 @@
         [
           "2026-11-23T20:45:55.821987+00:00",
           "2026-11-24T03:56:51.687137+00:00"
+        ],
+        [
+          "2026-11-24T06:42:23.101374+00:00",
+          "2026-11-24T06:44:02.251570+00:00"
+        ],
+        [
+          "2026-11-24T07:54:50.417581+00:00",
+          "2026-11-24T08:00:44.570647+00:00"
+        ],
+        [
+          "2026-11-24T08:00:44.574706+00:00",
+          "2026-11-24T10:45:06.260922+00:00"
         ]
       ]
     },
@@ -1014,6 +1050,18 @@
         [
           "2026-11-23T20:45:55.821987+00:00",
           "2026-11-24T03:56:51.687137+00:00"
+        ],
+        [
+          "2026-11-24T06:42:23.101374+00:00",
+          "2026-11-24T06:44:02.251570+00:00"
+        ],
+        [
+          "2026-11-24T07:54:50.417581+00:00",
+          "2026-11-24T08:00:44.570647+00:00"
+        ],
+        [
+          "2026-11-24T08:00:44.574706+00:00",
+          "2026-11-24T10:45:06.260922+00:00"
         ]
       ]
     },
@@ -1146,81 +1194,112 @@
         [
           "2026-11-23T20:45:55.821987+00:00",
           "2026-11-24T03:56:51.687137+00:00"
+        ],
+        [
+          "2026-11-24T06:42:23.101374+00:00",
+          "2026-11-24T06:44:02.251570+00:00"
+        ],
+        [
+          "2026-11-24T07:54:50.417581+00:00",
+          "2026-11-24T08:00:44.570647+00:00"
+        ],
+        [
+          "2026-11-24T08:00:44.574706+00:00",
+          "2026-11-24T10:45:06.260922+00:00"
         ]
       ]
     }
   ],
   "source_coverage": [
     {
-      "path": "results/raw/coursework-217761d0ad0d-baseline.jsonl",
-      "rows": 264,
-      "sha256": "3162786bd4ba906f371b58d42098985d2556207b8f4db626a194345602dfb8ba",
-      "unrepresented": []
-    },
-    {
-      "path": "results/raw/coursework-217761d0ad0d-extended.jsonl",
-      "rows": 165,
-      "sha256": "2eef9a691610fb6b9212e67545e603af1034be4ea16608e457294107d72ca52f",
-      "unrepresented": []
-    },
-    {
       "path": "results/diagnostics/coursework-217761d0ad0d-baseline-repairs/GEOM100a-sat-order-repeated-2818357d.jsonl",
-      "rows": 1,
       "sha256": "823ef56b66f4463e219e5562b55006a147bd865c6777c5d7180c2be656d0f990",
+      "rows": 1,
+      "reason": "Every original field retained in full or recovery_history",
       "unrepresented": []
     },
     {
       "path": "results/diagnostics/coursework-217761d0ad0d-baseline-repairs/GEOM120b-sat-order-incremental-1a4701a6.jsonl",
-      "rows": 1,
       "sha256": "fc3ce2d65f5026e1eab55701ee36144739285edd408a65d1c1cb626c97051f67",
+      "rows": 1,
+      "reason": "Every original field retained in full or recovery_history",
       "unrepresented": []
     },
     {
       "path": "results/diagnostics/coursework-217761d0ad0d-baseline-repairs/original-checkpoint.jsonl",
-      "rows": 264,
       "sha256": "928c46c8c18b96f41f994d2d88bd711d9c7f0e74281b1e5ea7528ff41d0e7f66",
+      "rows": 264,
+      "reason": "Every original field retained in full or recovery_history",
       "unrepresented": []
     },
     {
       "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM100a-sat-hybrid-incremental-f9dd0f96.jsonl",
-      "rows": 1,
       "sha256": "245fbc262b08b5479bf0b75ba0432100ab95cc30df0274985ac4d9f3298de9c8",
+      "rows": 1,
+      "reason": "Every original field retained in full or recovery_history",
       "unrepresented": []
     },
     {
       "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM100a-sat-hybrid-repeated-ecdadceb.jsonl",
-      "rows": 1,
       "sha256": "acf54b67a5e1a6b8f6ba94e53c6924b45962a340c808d6de493391cd9a229f83",
+      "rows": 1,
+      "reason": "Every original field retained in full or recovery_history",
       "unrepresented": []
     },
     {
       "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM70b-sat-hybrid-incremental-binary-1275420d.jsonl",
-      "rows": 1,
       "sha256": "9ff31fc4cd5b400d095ce7e38fde3cd5e86ef63be8f8a4246cfb2741e8ccf17b",
+      "rows": 1,
+      "reason": "Every original field retained in full or recovery_history",
       "unrepresented": []
     },
     {
       "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM80b-sat-hybrid-incremental-binary-aa2d6891.jsonl",
-      "rows": 1,
       "sha256": "8283a03d8f2b07450832dadc290f59391414fa0bb8e76e1cad0934653c1644c1",
+      "rows": 1,
+      "reason": "Every original field retained in full or recovery_history",
       "unrepresented": []
     },
     {
       "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM90a-sat-hybrid-repeated-b7fae2f9.jsonl",
-      "rows": 1,
       "sha256": "9bf035d5af112655ec7bccc8e7ff37cbecad28779b049df38d669ca80fe4d90e",
+      "rows": 1,
+      "reason": "Every original field retained in full or recovery_history",
       "unrepresented": []
     },
     {
       "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM90b-sat-hybrid-incremental-binary-2ded42ef.jsonl",
-      "rows": 1,
       "sha256": "742b955fcd990ddd5db74d7c91ad58ae83c53f295698ac1380a36b21387f9b28",
+      "rows": 1,
+      "reason": "Every original field retained in full or recovery_history",
       "unrepresented": []
     },
     {
       "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/original-checkpoint.jsonl",
-      "rows": 165,
       "sha256": "ac0fa0df7d9543a29516ae92659dae0a7ad5252db87ada3021a9934f3cda8464",
+      "rows": 165,
+      "reason": "Every original field retained in full or recovery_history",
+      "unrepresented": []
+    },
+    {
+      "path": "results/raw/coursework-217761d0ad0d-baseline.jsonl",
+      "sha256": "3162786bd4ba906f371b58d42098985d2556207b8f4db626a194345602dfb8ba",
+      "rows": 264,
+      "reason": "Every original field retained in full or recovery_history",
+      "unrepresented": []
+    },
+    {
+      "path": "results/raw/coursework-217761d0ad0d-extended.jsonl",
+      "sha256": "2eef9a691610fb6b9212e67545e603af1034be4ea16608e457294107d72ca52f",
+      "rows": 165,
+      "reason": "Every original field retained in full or recovery_history",
+      "unrepresented": []
+    },
+    {
+      "path": "results/raw/coursework-34cd7fee8c32-baseline.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rows": 0,
+      "reason": "Empty stopped attempt; no result records",
       "unrepresented": []
     }
   ],
@@ -1269,8 +1348,211 @@
   ],
   "prior_full_checksums_unchanged": true,
   "cleanup": {
-    "performed": false,
-    "note": "Latest checkpoints, snapshots, retries and isolated logs retained locally. Canonical full embeds complete recovery history and native traces."
+    "performed": true,
+    "method": "Verified individual file moves to an archive outside the repository",
+    "files": [
+      {
+        "path": "results/diagnostics/coursework-217761d0ad0d-baseline-repairs/GEOM100a-sat-order-repeated-2818357d.jsonl",
+        "sha256": "823ef56b66f4463e219e5562b55006a147bd865c6777c5d7180c2be656d0f990",
+        "rows": 1,
+        "reason": "Every original field retained in full or recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/coursework-217761d0ad0d-baseline-repairs/GEOM100a-sat-order-repeated-2818357d.jsonl"
+      },
+      {
+        "path": "results/diagnostics/coursework-217761d0ad0d-baseline-repairs/GEOM120b-sat-order-incremental-1a4701a6.jsonl",
+        "sha256": "fc3ce2d65f5026e1eab55701ee36144739285edd408a65d1c1cb626c97051f67",
+        "rows": 1,
+        "reason": "Every original field retained in full or recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/coursework-217761d0ad0d-baseline-repairs/GEOM120b-sat-order-incremental-1a4701a6.jsonl"
+      },
+      {
+        "path": "results/diagnostics/coursework-217761d0ad0d-baseline-repairs/original-checkpoint.jsonl",
+        "sha256": "928c46c8c18b96f41f994d2d88bd711d9c7f0e74281b1e5ea7528ff41d0e7f66",
+        "rows": 264,
+        "reason": "Every original field retained in full or recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/coursework-217761d0ad0d-baseline-repairs/original-checkpoint.jsonl"
+      },
+      {
+        "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM100a-sat-hybrid-incremental-f9dd0f96.jsonl",
+        "sha256": "245fbc262b08b5479bf0b75ba0432100ab95cc30df0274985ac4d9f3298de9c8",
+        "rows": 1,
+        "reason": "Every original field retained in full or recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM100a-sat-hybrid-incremental-f9dd0f96.jsonl"
+      },
+      {
+        "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM100a-sat-hybrid-repeated-ecdadceb.jsonl",
+        "sha256": "acf54b67a5e1a6b8f6ba94e53c6924b45962a340c808d6de493391cd9a229f83",
+        "rows": 1,
+        "reason": "Every original field retained in full or recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM100a-sat-hybrid-repeated-ecdadceb.jsonl"
+      },
+      {
+        "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM70b-sat-hybrid-incremental-binary-1275420d.jsonl",
+        "sha256": "9ff31fc4cd5b400d095ce7e38fde3cd5e86ef63be8f8a4246cfb2741e8ccf17b",
+        "rows": 1,
+        "reason": "Every original field retained in full or recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM70b-sat-hybrid-incremental-binary-1275420d.jsonl"
+      },
+      {
+        "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM80b-sat-hybrid-incremental-binary-aa2d6891.jsonl",
+        "sha256": "8283a03d8f2b07450832dadc290f59391414fa0bb8e76e1cad0934653c1644c1",
+        "rows": 1,
+        "reason": "Every original field retained in full or recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM80b-sat-hybrid-incremental-binary-aa2d6891.jsonl"
+      },
+      {
+        "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM90a-sat-hybrid-repeated-b7fae2f9.jsonl",
+        "sha256": "9bf035d5af112655ec7bccc8e7ff37cbecad28779b049df38d669ca80fe4d90e",
+        "rows": 1,
+        "reason": "Every original field retained in full or recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM90a-sat-hybrid-repeated-b7fae2f9.jsonl"
+      },
+      {
+        "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM90b-sat-hybrid-incremental-binary-2ded42ef.jsonl",
+        "sha256": "742b955fcd990ddd5db74d7c91ad58ae83c53f295698ac1380a36b21387f9b28",
+        "rows": 1,
+        "reason": "Every original field retained in full or recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/coursework-217761d0ad0d-extended-repairs/GEOM90b-sat-hybrid-incremental-binary-2ded42ef.jsonl"
+      },
+      {
+        "path": "results/diagnostics/coursework-217761d0ad0d-extended-repairs/original-checkpoint.jsonl",
+        "sha256": "ac0fa0df7d9543a29516ae92659dae0a7ad5252db87ada3021a9934f3cda8464",
+        "rows": 165,
+        "reason": "Every original field retained in full or recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/coursework-217761d0ad0d-extended-repairs/original-checkpoint.jsonl"
+      },
+      {
+        "path": "results/raw/coursework-217761d0ad0d-baseline.jsonl",
+        "sha256": "3162786bd4ba906f371b58d42098985d2556207b8f4db626a194345602dfb8ba",
+        "rows": 264,
+        "reason": "Every original field retained in full or recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/raw/coursework-217761d0ad0d-baseline.jsonl"
+      },
+      {
+        "path": "results/raw/coursework-217761d0ad0d-extended.jsonl",
+        "sha256": "2eef9a691610fb6b9212e67545e603af1034be4ea16608e457294107d72ca52f",
+        "rows": 165,
+        "reason": "Every original field retained in full or recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/raw/coursework-217761d0ad0d-extended.jsonl"
+      },
+      {
+        "path": "results/raw/coursework-34cd7fee8c32-baseline.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rows": 0,
+        "reason": "Empty stopped attempt; no result records",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/raw/coursework-34cd7fee8c32-baseline.jsonl"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-hybrid-incremental-binary-2f8a3b89bb6b.log",
+        "sha256": "b0990ee2641bd4d18c0f1813c5d3c9f423587d37e15b87502db51dbbb0334060",
+        "reason": "Native trace embedded in full recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/isolated/sat-hybrid-incremental-binary-2f8a3b89bb6b.log"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-hybrid-incremental-binary-8e21a157a7af.log",
+        "sha256": "8b0bc20695c99a3a3c766e629c7480ab7459fbfbf55b24f54871755c405978e9",
+        "reason": "Native trace embedded in full recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/isolated/sat-hybrid-incremental-binary-8e21a157a7af.log"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-hybrid-incremental-binary-a665886be194.log",
+        "sha256": "9f4c90c70540f4caa0b36a2cb3b38bc145f921ca596e81e413411c7fc4d06163",
+        "reason": "Native trace embedded in full recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/isolated/sat-hybrid-incremental-binary-a665886be194.log"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-hybrid-incremental-c7020127b36a.log",
+        "sha256": "855a3a8778cedfde8b027201cb0155080633a5838a4221650b286e05be062c5d",
+        "reason": "Native trace embedded in full recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/isolated/sat-hybrid-incremental-c7020127b36a.log"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-hybrid-repeated-a3d35a3b5b97.log",
+        "sha256": "cb21976d927c859429182790d5f7863bcb292332c864fc3b858d4ac8b85c832b",
+        "reason": "Native trace embedded in full recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/isolated/sat-hybrid-repeated-a3d35a3b5b97.log"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-hybrid-repeated-afface2d728e.log",
+        "sha256": "377e6d42a00f939e2cd0a6ffa925b10dfdf41cf0625693e057b2f489fbc6476e",
+        "reason": "Native trace embedded in full recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/isolated/sat-hybrid-repeated-afface2d728e.log"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-order-incremental-ffad37289ee7.log",
+        "sha256": "8d5490a55300fd73fb3e593cd72a509228027ee627b8febd1780a5a56a20e88a",
+        "reason": "Native trace embedded in full recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/isolated/sat-order-incremental-ffad37289ee7.log"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-order-repeated-b37a570d76be.log",
+        "sha256": "518e85ccfd134d4e1ea2795c0c817d2dd77c269b179b7e599b1b55189c79bd42",
+        "reason": "Native trace embedded in full recovery_history",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/isolated/sat-order-repeated-b37a570d76be.log"
+      },
+      {
+        "path": "results/diagnostics/isolated/sat-pairwise-repeated-570e5d46c453.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reason": "Empty diagnostic log from stopped attempt",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/diagnostics/isolated/sat-pairwise-repeated-570e5d46c453.log"
+      },
+      {
+        "path": "results/raw/.gitkeep",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reason": "Obsolete checkpoint lock or placeholder",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/raw/.gitkeep"
+      },
+      {
+        "path": "results/raw/coursework-217761d0ad0d-baseline.resume.lock",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "reason": "Obsolete checkpoint lock or placeholder",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/raw/coursework-217761d0ad0d-baseline.resume.lock"
+      },
+      {
+        "path": "results/summary/coursework-217761d0ad0d-baseline-instances.csv",
+        "sha256": "a39c3d462e90539713aec550bf382079978787788f312d99467883623a4307a0",
+        "reason": "Derived checkpoint summary; canonical full summaries retained",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/summary/coursework-217761d0ad0d-baseline-instances.csv"
+      },
+      {
+        "path": "results/summary/coursework-217761d0ad0d-baseline-methods.csv",
+        "sha256": "6b9931152e104a664ce789168f9295d4f6bb0c5df5ce981e1e0a5ccb694c1e36",
+        "reason": "Derived checkpoint summary; canonical full summaries retained",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/summary/coursework-217761d0ad0d-baseline-methods.csv"
+      },
+      {
+        "path": "results/summary/coursework-217761d0ad0d-extended-instances.csv",
+        "sha256": "56cfbbe3171d2ae1abd291ddc432e0b3be11ab76d09286752c4787e93cbe99c5",
+        "reason": "Derived checkpoint summary; canonical full summaries retained",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/summary/coursework-217761d0ad0d-extended-instances.csv"
+      },
+      {
+        "path": "results/summary/coursework-217761d0ad0d-extended-methods.csv",
+        "sha256": "c11e14952d2c53fd8b05512d95157a6951536681463d72e9f9304a597106cea2",
+        "reason": "Derived checkpoint summary; canonical full summaries retained",
+        "archive_path": "../BCP-archive/five-run-cleanup-20261124/results/summary/coursework-217761d0ad0d-extended-methods.csv"
+      }
+    ],
+    "full_hashes_before": {
+      "results/raw/coursework-5a3319bb699b-full.jsonl": "4bd4700e1af45f6272e3c81cc0d7fd4d493a10f273878b31a89063c5c5bf10de",
+      "results/raw/coursework-7c9e0a9bfe48-full.jsonl": "c462fea1811b086544500feb035fbe118de5714fd60df15f98526f50f7c54429",
+      "results/raw/coursework-968c372a5ade-full.jsonl": "0397ce74f7ebff7aa5cfba21add5ca6398819d13bda1a5b17c2deab212856fd8",
+      "results/raw/coursework-c53cff09f2bc-full.jsonl": "c69556dfa1864300c93cbdd29e3cc9e7c901c66f9a76a56389f74a90d5ea9e12",
+      "results/raw/coursework-217761d0ad0d-full.jsonl": "af35a9cc4aff9b8fc078c1c1e85c1ba3715b556a43b132491266e3be98b967dc"
+    },
+    "archive_directory": "../BCP-archive/five-run-cleanup-20261124",
+    "completed_at_utc": "2026-11-24T11:43:52.210094+00:00",
+    "files_archived": 28,
+    "full_hashes_after": {
+      "results/raw/coursework-5a3319bb699b-full.jsonl": "4bd4700e1af45f6272e3c81cc0d7fd4d493a10f273878b31a89063c5c5bf10de",
+      "results/raw/coursework-7c9e0a9bfe48-full.jsonl": "c462fea1811b086544500feb035fbe118de5714fd60df15f98526f50f7c54429",
+      "results/raw/coursework-968c372a5ade-full.jsonl": "0397ce74f7ebff7aa5cfba21add5ca6398819d13bda1a5b17c2deab212856fd8",
+      "results/raw/coursework-c53cff09f2bc-full.jsonl": "c69556dfa1864300c93cbdd29e3cc9e7c901c66f9a76a56389f74a90d5ea9e12",
+      "results/raw/coursework-217761d0ad0d-full.jsonl": "af35a9cc4aff9b8fc078c1c1e85c1ba3715b556a43b132491266e3be98b967dc"
+    },
+    "exactly_five_raw_files": true,
+    "exactly_five_results_jsonl_files": true,
+    "note": "All redundant JSONL rows and native traces were compared field by field with selected full records or recovery_history before archiving. Canonical full bytes are unchanged."
   },
   "comparison_check": {
     "passed": true,
@@ -1303,7 +1585,8 @@
     "bytes": 0,
     "seed": 113,
     "search_limit_s": 3600,
-    "note": "Stopped with no recorded results; excluded from five 90-second experiments."
+    "note": "Stopped with no recorded results; excluded from five 90-second experiments.",
+    "archived": true
   },
   "verification_tests": {
     "command": ".venv/Scripts/python.exe -m pytest -q",
@@ -1325,5 +1608,30 @@
       "43 recovery rows",
       "local Markdown links resolve"
     ]
+  },
+  "final_recheck": {
+    "passed": true,
+    "validated_jobs": 2145,
+    "selected_errors": 0,
+    "selected_standby_overlaps": 0,
+    "selected_search_budget_outliers": 0,
+    "all_five_full_hashes_unchanged": true,
+    "common_runtime_graphs": 25,
+    "pending_reruns": [],
+    "raw_directory_files": [
+      "results/raw/coursework-217761d0ad0d-full.jsonl",
+      "results/raw/coursework-5a3319bb699b-full.jsonl",
+      "results/raw/coursework-7c9e0a9bfe48-full.jsonl",
+      "results/raw/coursework-968c372a5ade-full.jsonl",
+      "results/raw/coursework-c53cff09f2bc-full.jsonl"
+    ],
+    "results_jsonl_count": 5,
+    "reruns_performed": 0,
+    "rerun_decision": "No selected errors, standby overlaps or search-budget outliers remain; previously failed measurements already have validated replacements.",
+    "targeted_tests": {
+      "command": ".venv/Scripts/python.exe -m pytest -q tests/test_full_report.py tests/test_result_audit.py tests/test_full_settings.py tests/test_recovery.py",
+      "passed": 34,
+      "duration_s": 0.83
+    }
   }
 }
