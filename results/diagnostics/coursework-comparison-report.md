@@ -1,7 +1,7 @@
 # Tổng hợp các lần chạy full
 
-**4 lần chạy, 1716 lượt hợp lệ.** Mỗi file full giữ riêng một đợt.
-Seed theo thứ tự: 47, 74, 47, 36. Các lần cùng seed vẫn là hai đợt đo riêng; không đổi seed hay gộp mất dòng.
+**5 lần chạy, 2145 lượt hợp lệ.** Mỗi file full giữ riêng một đợt.
+Seed theo thứ tự: 47, 74, 47, 36, 113. Các lần cùng seed vẫn là hai đợt đo riêng; không đổi seed hay gộp mất dòng.
 
 | Lần chạy | Seed | Tổng | OPTIMAL | FEASIBLE | TIMEOUT | ERROR |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -9,30 +9,31 @@ Seed theo thứ tự: 47, 74, 47, 36. Các lần cùng seed vẫn là hai đợt
 | [coursework-7c9e0a9bfe48](../raw/coursework-7c9e0a9bfe48-full.jsonl) | 74 | 429 | 262 | 70 | 97 | 0 |
 | [coursework-968c372a5ade](../raw/coursework-968c372a5ade-full.jsonl) | 47 | 429 | 275 | 61 | 93 | 0 |
 | [coursework-c53cff09f2bc](../raw/coursework-c53cff09f2bc-full.jsonl) | 36 | 429 | 267 | 66 | 96 | 0 |
+| [coursework-217761d0ad0d](../raw/coursework-217761d0ad0d-full.jsonl) | 113 | 429 | 276 | 59 | 94 | 0 |
 
 ## Chất lượng nghiệm và runtime chung
 
 Chất lượng dùng đủ 33 đồ thị của mỗi lần; gap tính theo nghiệm tốt nhất trên từng đồ thị trong tất cả các lần.
-Runtime dùng cùng **26 đồ thị × 4 lần × 13 cấu hình = 1352 lượt cùng môi trường**.
-Loại khỏi mọi lần và mọi cấu hình các đồ thị có lượt khôi phục khác môi trường/backend: GEOM100a, GEOM110b, GEOM120b, GEOM70a, GEOM80b, GEOM90a, GEOM90b.
+Runtime dùng cùng **25 đồ thị × 5 lần × 13 cấu hình = 1625 lượt cùng môi trường**.
+Loại khỏi mọi lần và mọi cấu hình các đồ thị có lượt khôi phục khác môi trường/backend: GEOM100a, GEOM110b, GEOM120b, GEOM70a, GEOM70b, GEOM80b, GEOM90a, GEOM90b.
 
 | Cấu hình | Tổng | OPTIMAL | FEASIBLE | TIMEOUT | Khớp nghiệm tốt nhất | Gap TB (%) | Lượt runtime | Solve TB (s) | Build TB (s) | Wall TB (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| cp-sat | 132 | 99 | 33 | 0 | 109 | 0.461 | 104 | 15.521 | 0.782 | 16.683 |
-| cplex-cp | 132 | 73 | 59 | 0 | 102 | 0.562 | 104 | 31.075 | 0.814 | 32.288 |
-| cplex-mip | 132 | 39 | 93 | 0 | 40 | 17.455 | 104 | 60.281 | 0.183 | 60.782 |
-| gurobi-mip | 132 | 55 | 77 | 0 | 57 | 11.569 | 104 | 47.913 | 0.552 | 48.835 |
-| sat-hybrid-incremental | 132 | 105 | 0 | 27 | 114 | 0.192 | 104 | 10.860 | 0.073 | 11.196 |
-| sat-hybrid-incremental-binary | 132 | 105 | 0 | 27 | 107 | 1.968 | 104 | 11.086 | 0.073 | 11.400 |
-| sat-hybrid-repeated | 132 | 106 | 0 | 26 | 121 | 0.125 | 104 | 10.821 | 1.899 | 12.999 |
-| sat-order-incremental | 132 | 106 | 0 | 26 | 115 | 0.194 | 104 | 11.173 | 0.068 | 11.569 |
-| sat-order-incremental-binary | 132 | 106 | 0 | 26 | 109 | 1.722 | 104 | 10.966 | 0.041 | 11.256 |
-| sat-order-repeated | 132 | 107 | 0 | 25 | 118 | 0.153 | 104 | 10.838 | 1.204 | 12.374 |
-| sat-pairwise-incremental | 132 | 57 | 0 | 75 | 73 | 2.129 | 104 | 43.503 | 0.386 | 44.276 |
-| sat-pairwise-incremental-binary | 132 | 57 | 0 | 75 | 62 | 13.800 | 104 | 42.310 | 0.242 | 42.851 |
-| sat-pairwise-repeated | 132 | 57 | 0 | 75 | 70 | 2.215 | 104 | 42.523 | 11.189 | 54.083 |
+| cp-sat | 165 | 125 | 40 | 0 | 140 | 0.396 | 125 | 14.840 | 0.725 | 15.924 |
+| cplex-cp | 165 | 94 | 71 | 0 | 129 | 0.533 | 125 | 28.255 | 0.761 | 29.389 |
+| cplex-mip | 165 | 50 | 115 | 0 | 51 | 17.389 | 125 | 58.127 | 0.171 | 58.604 |
+| gurobi-mip | 165 | 70 | 95 | 0 | 72 | 11.224 | 125 | 44.886 | 0.493 | 45.727 |
+| sat-hybrid-incremental | 165 | 131 | 0 | 34 | 141 | 0.211 | 125 | 11.241 | 0.073 | 11.577 |
+| sat-hybrid-incremental-binary | 165 | 132 | 0 | 33 | 134 | 2.055 | 125 | 11.524 | 0.072 | 11.843 |
+| sat-hybrid-repeated | 165 | 132 | 0 | 33 | 149 | 0.148 | 125 | 11.216 | 1.936 | 13.430 |
+| sat-order-incremental | 165 | 133 | 0 | 32 | 147 | 0.163 | 125 | 11.474 | 0.063 | 11.851 |
+| sat-order-incremental-binary | 165 | 132 | 0 | 33 | 135 | 1.868 | 125 | 11.357 | 0.041 | 11.649 |
+| sat-order-repeated | 165 | 134 | 0 | 31 | 149 | 0.140 | 125 | 11.162 | 1.087 | 12.566 |
+| sat-pairwise-incremental | 165 | 73 | 0 | 92 | 90 | 2.146 | 125 | 40.816 | 0.357 | 41.537 |
+| sat-pairwise-incremental-binary | 165 | 71 | 0 | 94 | 78 | 13.670 | 125 | 40.337 | 0.241 | 40.876 |
+| sat-pairwise-repeated | 165 | 71 | 0 | 94 | 87 | 2.207 | 125 | 40.510 | 10.036 | 50.895 |
 
-Có 3 seed khác nhau trong 4 đợt; không xem các đợt trùng seed là các seed độc lập.
+Có 4 seed khác nhau trong 5 đợt; không xem các đợt trùng seed là các seed độc lập.
 Một số lượt ở đợt đầu chạy trực tiếp, các đợt sau dùng tiến trình riêng. Wall gồm chi phí khởi động worker; xem solve/build riêng và cột `paired_isolated_process_runs` khi so sánh.
 TIMEOUT/FEASIBLE vẫn có nghiệm hợp lệ nhưng chưa chứng minh tối ưu. Không cộng thời gian sleep hoặc lần đo bị thay vào runtime.
 
@@ -42,8 +43,8 @@ TIMEOUT/FEASIBLE vẫn có nghiệm hợp lệ nhưng chưa chứng minh tối �
 - [instances.csv](../summary/coursework-comparison-instances.csv): 33 dòng.
 - [classes.csv](../summary/coursework-comparison-classes.csv): 39 dòng.
 - [backends.csv](../summary/coursework-comparison-backends.csv): 28 dòng.
-- [recoveries.csv](../summary/coursework-comparison-recoveries.csv): 35 dòng.
-- [experiments.csv](../summary/coursework-comparison-experiments.csv): 4 dòng.
-- [experiment-methods.csv](../summary/coursework-comparison-experiment-methods.csv): 52 dòng.
+- [recoveries.csv](../summary/coursework-comparison-recoveries.csv): 43 dòng.
+- [experiments.csv](../summary/coursework-comparison-experiments.csv): 5 dòng.
+- [experiment-methods.csv](../summary/coursework-comparison-experiment-methods.csv): 65 dòng.
 - [Metadata và checksum](coursework-comparison-diagnostics.json).
-- [Biên bản kiểm tra sleep và gộp nguồn](four-experiments-audit.json).
+- [Biên bản kiểm tra sleep và gộp nguồn](five-experiments-audit.json).

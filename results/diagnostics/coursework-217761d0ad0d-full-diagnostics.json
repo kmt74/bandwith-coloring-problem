@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-24T05:42:48.577388+00:00",
+  "input": "results\\raw\\coursework-217761d0ad0d-full.jsonl",
+  "input_sha256": "af35a9cc4aff9b8fc078c1c1e85c1ba3715b556a43b132491266e3be98b967dc",
+  "validation": {
+    "passed": true,
+    "unique_jobs": 429,
+    "validated_incumbents": 429,
+    "checks": [
+      "complete graph/method/repeat matrix",
+      "seed=113, search=90.0s, workers=1",
+      "dataset checksums",
+      "independent coloring validation",
+      "solver result contracts",
+      "cross-method optimum and bound consistency",
+      "documented backend/environment recovery",
+      "no remaining excessive search-time outliers"
+    ]
+  },
+  "experiment": {
+    "instances": 33,
+    "methods": 13,
+    "repeats": 1,
+    "seed": 113,
+    "search_limit_s": 90.0,
+    "workers": 1,
+    "model_build_timeout_s": null,
+    "run_ids": 10
+  },
+  "selected_statuses": {
+    "optimal": 276,
+    "feasible": 59,
+    "timeout": 94,
+    "error": 0
+  },
+  "initial_statuses": {
+    "optimal": 272,
+    "feasible": 59,
+    "timeout": 90,
+    "error": 8
+  },
+  "recovery": {
+    "jobs": [
+      {
+        "experiment_id": "coursework-217761d0ad0d",
+        "seed": 113,
+        "instance_id": "GEOM100a",
+        "method": "sat-order-repeated",
+        "reason": "minisat22_linux_rerun",
+        "old_status": "ERROR",
+        "new_status": "TIMEOUT",
+        "old_backend": "m22",
+        "new_backend": "m22",
+        "objective": 67,
+        "old_build_time_s": 0.0,
+        "new_build_time_s": 1.5890273850527592,
+        "old_solve_time_s": 0.0,
+        "new_solve_time_s": 90.00063030797173,
+        "old_wall_time_s": 47.91374999994878,
+        "new_wall_time_s": 92.13040301101864,
+        "retained_crash_attempts": 1,
+        "retained_other_error_attempts": 0,
+        "new_environment_os": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+        "environment_changed": true,
+        "retained_history_entries": 1
+      },
+      {
+        "experiment_id": "coursework-217761d0ad0d",
+        "seed": 113,
+        "instance_id": "GEOM120b",
+        "method": "sat-order-incremental",
+        "reason": "minisat22_linux_rerun",
+        "old_status": "ERROR",
+        "new_status": "TIMEOUT",
+        "old_backend": "m22",
+        "new_backend": "m22",
+        "objective": 85,
+        "old_build_time_s": 0.0,
+        "new_build_time_s": 0.13982862999546342,
+        "old_solve_time_s": 0.0,
+        "new_solve_time_s": 90.00078466781997,
+        "old_wall_time_s": 85.70195849996526,
+        "new_wall_time_s": 90.78945325000677,
+        "retained_crash_attempts": 1,
+        "retained_other_error_attempts": 0,
+        "new_environment_os": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+        "environment_changed": true,
+        "retained_history_entries": 1
+      },
+      {
+        "experiment_id": "coursework-217761d0ad0d",
+        "seed": 113,
+        "instance_id": "GEOM100a",
+        "method": "sat-hybrid-repeated",
+        "reason": "minisat22_linux_rerun",
+        "old_status": "ERROR",
+        "new_status": "TIMEOUT",
+        "old_backend": "m22",
+        "new_backend": "m22",
+        "objective": 67,
+        "old_build_time_s": 0.0,
+        "new_build_time_s": 3.4073973589693196,
+        "old_solve_time_s": 0.0,
+        "new_solve_time_s": 90.00059011409758,
+        "old_wall_time_s": 36.09374400007073,
+        "new_wall_time_s": 94.25077424300252,
+        "retained_crash_attempts": 1,
+        "retained_other_error_attempts": 0,
+        "new_environment_os": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+        "environment_changed": true,
+        "retained_history_entries": 1
+      },
+      {
+        "experiment_id": "coursework-217761d0ad0d",
+        "seed": 113,
+        "instance_id": "GEOM100a",
+        "method": "sat-hybrid-incremental",
+        "reason": "minisat22_linux_rerun",
+        "old_status": "ERROR",
+        "new_status": "TIMEOUT",
+        "old_backend": "m22",
+        "new_backend": "m22",
+        "objective": 67,
+        "old_build_time_s": 0.0,
+        "new_build_time_s": 0.21561083203414455,
+        "old_solve_time_s": 0.0,
+        "new_solve_time_s": 90.00213168899063,
+        "old_wall_time_s": 4.704098299960606,
+        "new_wall_time_s": 91.06249470598414,
+        "retained_crash_attempts": 1,
+        "retained_other_error_attempts": 0,
+        "new_environment_os": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+        "environment_changed": true,
+        "retained_history_entries": 1
+      },
+      {
+        "experiment_id": "coursework-217761d0ad0d",
+        "seed": 113,
+        "instance_id": "GEOM70b",
+        "method": "sat-hybrid-incremental-binary",
+        "reason": "minisat22_linux_rerun",
+        "old_status": "ERROR",
+        "new_status": "OPTIMAL",
+        "old_backend": "m22",
+        "new_backend": "m22",
+        "objective": 47,
+        "old_build_time_s": 0.0,
+        "new_build_time_s": 0.07062394404783845,
+        "old_solve_time_s": 0.0,
+        "new_solve_time_s": 2.047701919975225,
+        "old_wall_time_s": 1.1802306999452412,
+        "new_wall_time_s": 2.4224276400054805,
+        "retained_crash_attempts": 1,
+        "retained_other_error_attempts": 0,
+        "new_environment_os": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+        "environment_changed": true,
+        "retained_history_entries": 1
+      },
+      {
+        "experiment_id": "coursework-217761d0ad0d",
+        "seed": 113,
+        "instance_id": "GEOM80b",
+        "method": "sat-hybrid-incremental-binary",
+        "reason": "minisat22_linux_rerun",
+        "old_status": "ERROR",
+        "new_status": "OPTIMAL",
+        "old_backend": "m22",
+        "new_backend": "m22",
+        "objective": 60,
+        "old_build_time_s": 0.0,
+        "new_build_time_s": 0.09414118505083025,
+        "old_solve_time_s": 0.0,
+        "new_solve_time_s": 3.6556965119962115,
+        "old_wall_time_s": 2.9602699000388384,
+        "new_wall_time_s": 4.446488193003461,
+        "retained_crash_attempts": 1,
+        "retained_other_error_attempts": 0,
+        "new_environment_os": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+        "environment_changed": true,
+        "retained_history_entries": 1
+      },
+      {
+        "experiment_id": "coursework-217761d0ad0d",
+        "seed": 113,
+        "instance_id": "GEOM90a",
+        "method": "sat-hybrid-repeated",
+        "reason": "minisat22_linux_rerun",
+        "old_status": "ERROR",
+        "new_status": "OPTIMAL",
+        "old_backend": "m22",
+        "new_backend": "m22",
+        "objective": 63,
+        "old_build_time_s": 0.0,
+        "new_build_time_s": 2.22216180205578,
+        "old_solve_time_s": 0.0,
+        "new_solve_time_s": 4.297296010889113,
+        "old_wall_time_s": 13.460952699999325,
+        "new_wall_time_s": 7.102511583012529,
+        "retained_crash_attempts": 1,
+        "retained_other_error_attempts": 0,
+        "new_environment_os": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+        "environment_changed": true,
+        "retained_history_entries": 1
+      },
+      {
+        "experiment_id": "coursework-217761d0ad0d",
+        "seed": 113,
+        "instance_id": "GEOM90b",
+        "method": "sat-hybrid-incremental-binary",
+        "reason": "minisat22_linux_rerun",
+        "old_status": "ERROR",
+        "new_status": "OPTIMAL",
+        "old_backend": "m22",
+        "new_backend": "m22",
+        "objective": 69,
+        "old_build_time_s": 0.0,
+        "new_build_time_s": 0.15347306497278623,
+        "old_solve_time_s": 0.0,
+        "new_solve_time_s": 62.920724925003015,
+        "old_wall_time_s": 29.651002900092863,
+        "new_wall_time_s": 63.85603708701092,
+        "retained_crash_attempts": 1,
+        "retained_other_error_attempts": 0,
+        "new_environment_os": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+        "environment_changed": true,
+        "retained_history_entries": 1
+      }
+    ],
+    "retained_native_crash_attempts": 8,
+    "retained_other_error_attempts": 0,
+    "selected_sat_backend_counts": {
+      "m22": 297
+    },
+    "selected_environment_recovery_jobs": 8
+  },
+  "timing": {
+    "selected_adapter_wall_sum_s": 15216.837018112768,
+    "selected_build_sum_s": 437.20223660278134,
+    "selected_search_sum_s": 14659.8677431471,
+    "search_overruns_above_1s": [
+      {
+        "instance_id": "GEOM100",
+        "method": "cplex-mip",
+        "solve_time_s": 91.73906979995081,
+        "excess_s": 1.739069799950812
+      },
+      {
+        "instance_id": "GEOM100a",
+        "method": "cplex-mip",
+        "solve_time_s": 91.52535110001918,
+        "excess_s": 1.5253511000191793
+      },
+      {
+        "instance_id": "GEOM100b",
+        "method": "cplex-mip",
+        "solve_time_s": 91.93555749999359,
+        "excess_s": 1.9355574999935925
+      },
+      {
+        "instance_id": "GEOM110a",
+        "method": "cplex-mip",
+        "solve_time_s": 91.43671529996209,
+        "excess_s": 1.4367152999620885
+      },
+      {
+        "instance_id": "GEOM110b",
+        "method": "cplex-mip",
+        "solve_time_s": 91.34498719999101,
+        "excess_s": 1.3449871999910101
+      },
+      {
+        "instance_id": "GEOM120a",
+        "method": "cplex-mip",
+        "solve_time_s": 92.68534049997106,
+        "excess_s": 2.685340499971062
+      },
+      {
+        "instance_id": "GEOM120b",
+        "method": "cplex-mip",
+        "solve_time_s": 92.52309980004793,
+        "excess_s": 2.5230998000479303
+      },
+      {
+        "instance_id": "GEOM90a",
+        "method": "cplex-mip",
+        "solve_time_s": 91.8944719999563,
+        "excess_s": 1.894471999956295
+      }
+    ],
+    "peak_rss_measured": false
+  },
+  "comparison": {
+    "runtime_cohort": [
+      "GEOM100",
+      "GEOM100b",
+      "GEOM110",
+      "GEOM110a",
+      "GEOM110b",
+      "GEOM120",
+      "GEOM120a",
+      "GEOM20",
+      "GEOM20a",
+      "GEOM20b",
+      "GEOM30",
+      "GEOM30a",
+      "GEOM30b",
+      "GEOM40",
+      "GEOM40a",
+      "GEOM40b",
+      "GEOM50",
+      "GEOM50a",
+      "GEOM50b",
+      "GEOM60",
+      "GEOM60a",
+      "GEOM60b",
+      "GEOM70",
+      "GEOM70a",
+      "GEOM80",
+      "GEOM80a",
+      "GEOM90"
+    ],
+    "excluded_instances": [
+      "GEOM100a",
+      "GEOM120b",
+      "GEOM70b",
+      "GEOM80b",
+      "GEOM90a",
+      "GEOM90b"
+    ],
+    "paired_rows": 351,
+    "all_sat_backends_in_cohort": "m22",
+    "note": "All methods use the same graph subset. Quality summaries retain all graphs after recovery."
+  },
+  "instances_without_optimum_proof": [
+    "GEOM100a",
+    "GEOM100b",
+    "GEOM110a",
+    "GEOM110b",
+    "GEOM120a",
+    "GEOM120b"
+  ],
+  "slowest_model_builds": [
+    {
+      "instance_id": "GEOM100a",
+      "method": "sat-pairwise-repeated",
+      "build_time_s": 46.513173899729736,
+      "solve_time_s": 90.00663449981948,
+      "wall_time_s": 137.2082280999748
+    },
+    {
+      "instance_id": "GEOM100b",
+      "method": "sat-pairwise-repeated",
+      "build_time_s": 38.26370879984461,
+      "solve_time_s": 90.01669110008515,
+      "wall_time_s": 128.7980562999728
+    },
+    {
+      "instance_id": "GEOM120a",
+      "method": "sat-pairwise-repeated",
+      "build_time_s": 30.268307699880097,
+      "solve_time_s": 90.00469740014523,
+      "wall_time_s": 120.59735629998613
+    },
+    {
+      "instance_id": "GEOM120b",
+      "method": "sat-pairwise-repeated",
+      "build_time_s": 26.17684190016007,
+      "solve_time_s": 90.01566439977614,
+      "wall_time_s": 116.5133111999603
+    },
+    {
+      "instance_id": "GEOM120a",
+      "method": "sat-hybrid-repeated",
+      "build_time_s": 20.775173300062306,
+      "solve_time_s": 90.01752710004803,
+      "wall_time_s": 111.26954749994911
+    },
+    {
+      "instance_id": "GEOM110a",
+      "method": "sat-pairwise-repeated",
+      "build_time_s": 18.92086519987788,
+      "solve_time_s": 90.00806569994893,
+      "wall_time_s": 109.26040249998914
+    },
+    {
+      "instance_id": "GEOM120b",
+      "method": "sat-hybrid-repeated",
+      "build_time_s": 17.37045410007704,
+      "solve_time_s": 90.00582600024063,
+      "wall_time_s": 107.85497139999643
+    },
+    {
+      "instance_id": "GEOM110b",
+      "method": "sat-pairwise-repeated",
+      "build_time_s": 14.695726499892771,
+      "solve_time_s": 90.01482149993535,
+      "wall_time_s": 105.0094109000056
+    },
+    {
+      "instance_id": "GEOM110a",
+      "method": "sat-hybrid-repeated",
+      "build_time_s": 11.455523200216703,
+      "solve_time_s": 90.004919399973,
+      "wall_time_s": 101.83095329999924
+    },
+    {
+      "instance_id": "GEOM90b",
+      "method": "sat-pairwise-repeated",
+      "build_time_s": 10.735247599950526,
+      "solve_time_s": 90.03685639996547,
+      "wall_time_s": 101.03004169999622
+    }
+  ],
+  "limitations": [
+    "One repeat and one seed; no confidence intervals or robust universal ranking.",
+    "Backend/environment recovery changes are excluded from the paired runtime cohort; consult row metadata.",
+    "Native crashes are preserved in recovery_history; zero selected ERROR rows is a post-recovery result.",
+    "Adapter wall time includes worker startup on isolated runs; use separate solve/build metrics too.",
+    "Best-known objective gaps are not optimality gaps unless an optimum was proved for that graph.",
+    "Sums of selected adapter timings exclude superseded attempts, sleep, idle time and other orchestration overhead.",
+    "Peak solver RAM was not recorded; machine RAM metadata is not a peak-memory measurement."
+  ]
+}
