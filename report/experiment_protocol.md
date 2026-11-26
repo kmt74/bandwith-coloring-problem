@@ -1,5 +1,7 @@
 # Quy trình thực nghiệm hiện tại
 
+Báo cáo hoàn chỉnh và cách tái tạo bảng/hình tại [report/paper](paper/README.md).
+
 ## Thiết kế
 
 Bộ benchmark gồm **33 GEOM**, không gồm ví dụ nhỏ. Nguồn, checksum và quy
@@ -88,3 +90,5 @@ chưa đủ để kết luận thứ hạng tổng quát hoặc khoảng tin c�
 RSS; tổng RAM máy không phải peak RAM solver. Tổng adapter time không
 bao gồm các lượt bị thay, sleep, idle và toàn bộ điều phối. Chi tiết tại
 [báo cáo chung](../results/diagnostics/coursework-comparison-report.md).
+
+Tổng Wall của 2.145 bản ghi cuối là **81.219,10 giây** (khoảng 22 giờ 33 phút), không gồm những lượt đã bị thay thế khi đo lại. Tái tính bằng `python report/paper/analysis/runtime_summary.py`.

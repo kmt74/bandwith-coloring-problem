@@ -15,11 +15,11 @@
 %% given in the file `manifest.txt'.
 %% 
 
-% $Id: cas-common.sty 66 2021-05-11 14:17:42Z rishi $
+% $Id: cas-common.sty 94 2024-05-04 09:27:09Z rishi $
 
  \def\RCSfile{cas-common}%
- \def\RCSversion{2.3}%
- \def\RCSdate{2021/05/11}%
+ \def\RCSversion{2.4}%
+ \def\RCSdate{2024/05/04}%
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
 
 \pretolerance=-1
@@ -1010,7 +1010,7 @@
        { \seq_use:Nn \g_stm_augr_seq { \par } }
        {
          \seq_use:cnnn { g_stm_au\int_use:N\g_stm_augr_int _seq }
-         { ,~ } { ,~ } { ~and~ }
+         { ,~ } { ,~ } { ~và~ }
        }
      \par\vskip\l_stm_augroup_after_dim
      \group_end:
@@ -1035,7 +1035,7 @@
        \color{ \l_stm_augroup_color_tl }
        \seq_use:cn {g_stm_collab\int_use:N \g_stm_aaugr_int _seq} { }
        \seq_use:cnnn {g_stm_clau\int_use:N \g_stm_aaugr_int _seq}
-        { ~and~ } { ,~ } { ~and~ } 
+        { ~và~ } { ,~ } { ~và~ }
         \par \vskip \l_stm_augroup_after_dim
         \group_end: 
       } 
@@ -1458,7 +1458,7 @@
          \l_stm_augroup_weight_tl
          \color{ \l_stm_augroup_color_tl }
          \seq_use:cnnn { g_stm_au\int_use:N \g_stm_aaugr_int _seq }
-         { ~and~ } { ,~ } { ~and~ }
+         { ~và~ } { ,~ } { ~và~ }
          \par \vskip \l_stm_augroup_after_dim
          \group_end:
 %
@@ -1488,7 +1488,7 @@
          \color{ \l_stm_augroup_color_tl }
          \seq_use:cn {g_stm_collab\int_use:N \g_stm_aaugr_int _seq} { }
          \seq_use:cnnn {g_stm_clau\int_use:N \g_stm_aaugr_int _seq}
-         { ~and~ } { ,~ } { ~and~ } 
+         { ~và~ } { ,~ } { ~và~ }
          \par\vskip \l_stm_augroup_after_dim
          \group_end: 
         } 
@@ -1518,7 +1518,7 @@
     \dim_gadd:Nn \l_tmpa_dim { \box_dp:N \g_stm_key_box }
     \leftskip .35\textwidth
     \hspace*{-.35 \textwidth }
-    \noindent\hbox_to_wd:nn {  \z@ } { \box \g_stm_key_box } 
+    \noindent\hbox_to_wd:nn {  \z@ } { \box \g_stm_key_box \hss }
     \skip_vertical:n { - \l_tmpa_dim } 
   }
   \noindent \abstractname \par
@@ -1537,7 +1537,7 @@
    \ifnum\theblind>0\relax
      \vspace*{\the\baselineskip}
    \else  
-     \seq_use:Nn \g_stm_prelimsau_seq { , }
+     \seq_use:Nn \g_stm_prelimsau_seq { ,~ }
    \fi  
    \vskip12pt
    \par 
@@ -1616,7 +1616,7 @@
      \cs_new:Nn \sep: { \par }
      \cs_set_eq:NN \sep \sep:
      \parindent \z@
-     A\,R\,T\,I\,C\,L\,E\ \ I\,N\,F\,O \par \skip_vertical:n { -3pt }
+     THÔNG~TIN~BÁO~CÁO \par \skip_vertical:n { -3pt }
      \rule{.25 \textwidth}{.2pt}\par\footnotesize
      \noindent \textit { #1 }:  \par
    }
@@ -2628,7 +2628,7 @@
 
 \xspaceaddexceptions{]}
 
-\ABD{\bibsep=0pt}
+\ABD{\@ifundefined{bibsep}{}{\bibsep=0pt}}
 %\ifbool{casfinallayout}
 %  {%
    \ABD{\gdef\bibfont{\fontsize{8pt}{10pt}\selectfont}%

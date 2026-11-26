@@ -1,0 +1,143 @@
+\usepackage[no-math]{fontspec}
+
+% Keep body, headings and code in one family. TeX Gyre is bundled with Overleaf.
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}%
+  \setsansfont{Times New Roman}%
+  \setmonofont{Times New Roman}%
+}{%
+  \setmainfont{texgyretermes-regular.otf}[%
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf]%
+  \setsansfont{texgyretermes-regular.otf}[%
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf]%
+  \setmonofont{texgyretermes-regular.otf}%
+}
+
+
+
+
+\usepackage{mathtools,tabularx,enumitem,placeins,needspace}
+\usepackage{microtype,xurl,natbib}
+\usepackage{tikz,threeparttable,siunitx}
+\usepackage{algorithm,algpseudocode}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\second}[1]{\underline{#1}}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,shapes.geometric}
+\sisetup{group-separator={\,},group-minimum-digits=4,detect-all}
+\definecolor{reportblue}{HTML}{245A76}
+\definecolor{reportgreen}{HTML}{31735C}
+\definecolor{reportorange}{HTML}{BA6529}
+\definecolor{reportpurple}{HTML}{805A91}
+\colorlet{navy}{reportblue}
+\colorlet{tablehead}{white}
+\newcommand{\reporttablenote}[1]{\par\smallskip
+ \begin{minipage}{\linewidth}\footnotesize\itshape\raggedright #1\par\end{minipage}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newsavebox{\reporttablebox}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{1.5pt}
+\makeatletter
+\@fleqnfalse
+\@mathmargin\@centering
+\AtBeginEnvironment{table}{\small\rmfamily}
+\AtBeginEnvironment{tabular}{\rmfamily}
+\AtBeginEnvironment{tabularx}{\rmfamily}
+\AtBeginEnvironment{figure}{\rmfamily}
+\renewcommand{\abstractname}{TÓM TẮT}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\printorcid}{}
+\setlist[itemize]{noitemsep,topsep=3pt,leftmargin=*}
+\setlist[enumerate]{noitemsep,topsep=3pt,leftmargin=*}
+\setlist[description]{topsep=4pt,itemsep=5pt,leftmargin=3.5em,labelsep=.6em}
+\setlength{\emergencystretch}{2em}
+\newcommand{\cfg}[1]{\textsf{#1}\xspace}
+\newcommand{\BCP}{BCP\xspace}
+\newcommand{\Gapref}{G_{\mathrm{ref}}}
+\newcommand{\Gapcert}{G_{\mathrm{cert}}}
+\newcommand{\topic}[1]{\par\Needspace{4\baselineskip}\addvspace{6pt}\noindent\textbf{#1}\par\nopagebreak[4]}
+\newcommand{\keyresult}[1]{\par\Needspace{3\baselineskip}\addvspace{4pt}\noindent\textbf{#1}\par\nopagebreak[3]}
+\newtheorem{proposition}{Mệnh đề}
+\newproof{pf}{Chứng minh}
+\algrenewcommand\algorithmicrequire{\textbf{Đầu vào:}}
+\algrenewcommand\algorithmicensure{\textbf{Đầu ra:}}
+\renewcommand{\ALG@name}{Thuật toán}
+\ExplSyntaxOn
+\tl_replace_all:Nnn \MaketitleBox { ARTICLE~INFO } { THÔNG~TIN~BÁO~CÁO }
+\tl_replace_all:Nnn \MaketitleBox { ARTICLE\ INFO } { THÔNG~TIN~BÁO~CÁO }
+\cs_if_exist:NT \__mkboth:
+  { \tl_replace_all:Nnn \__mkboth: { ARTICLE~INFO } { THÔNG~TIN~BÁO~CÁO } }
+\cs_set:Npn \__first_footerline: {\small\sffamily Báo~cáo~bài~tập~lớn~2}
+% Preserve CAS's caption spacing, with the requested label/title line break.
+
+\cs_set_protected:Npn \__make_tbl_caption:nn #1#2
+
+  {
+
+    \skip_vertical:N \l_tbl_abovecap_skip
+
+    \noindent\parbox{\l_tbl_width_dim}
+
+      {\rmfamily\small\raggedright\textbf{#1.}\par #2\par\vspace{4pt}}
+
+    \skip_vertical:N \l_tbl_belowcap_skip
+
+  }
+
+% Keep each complete illustration/table in the text flow, using CAS captions.
+
+
+\NewDocumentEnvironment{reporttable}{O{!htbp} m m +m +b}
+{
+  \begin{table}[width=\linewidth,pos=#1]
+  \centering\small\rmfamily
+  \sbox{\reporttablebox}{\small\rmfamily\ignorespaces #5\unskip}
+  \dim_set:Nn \l_tmpa_dim {\dim_max:nn {.82\linewidth}{\wd\reporttablebox}}
+  \typeout{REPORT-TABLE: #3; content=\the\wd\reporttablebox; limit=\the\linewidth}
+  \begin{minipage}{\l_tmpa_dim}
+    \dim_set:Nn \l_tbl_width_dim {\linewidth}
+    \cs_set_eq:NN \@makecaption \__make_tbl_caption:nn
+    \caption{#2}\label{#3}
+    \noindent\makebox[\linewidth][c]{\usebox{\reporttablebox}}
+    \reporttablenote{#4}
+  \end{minipage}
+  \end{table}
+}{}
+\NewDocumentEnvironment{reportfigure}{}
+{
+  \begin{figure}[width=\linewidth,pos=!htbp]
+  \centering\rmfamily
+}{
+  \end{figure}
+}
+\cs_set:Npn \__first_footerline: {\small\sffamily Báo~cáo~bài~tập~lớn~2}
+
+\ExplSyntaxOff
+\makeatother
+
+
+
+\hypersetup{hypertexnames=false,pdftitle={Đánh giá thực nghiệm các mã hóa SAT và chiến lược tìm kiếm cho bài toán tô màu băng thông},
+ pdfauthor={Khúc Minh Tiến; Đoàn Trọng Nghĩa; Nguyễn Ngọc Thắng}}
+\makeatletter
+\AtBeginDocument{\typeout{REPORT-FORMAT: body=\f@size pt; baseline=\the\baselineskip; width=\the\textwidth; height=\the\textheight; indent=\the\parindent; parskip=\the\parskip}}
+\makeatother
+
+\renewcommand{\topfraction}{.95}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.78}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000

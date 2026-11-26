@@ -15,6 +15,12 @@ cp-sat = ["ortools>=9.10,<10"]
 sat = ["python-sat>=1.8.dev13,<2"]
 commercial = ["docplex>=2.27,<3", "cplex>=22.1,<23", "gurobipy>=11,<14"]
 dev = ["pytest>=8,<10"]
+report = [
+    "cnsplots==0.8.0",
+    "matplotlib==3.11.2",
+    "numpy==2.4.6",
+    "pandas==2.3.3",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
