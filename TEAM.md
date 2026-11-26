@@ -1,69 +1,19 @@
-# Phân công nhóm
+# Nhóm thực hiện
 
-Thành viên: **Tiến**, **Nghĩa**, **Thắng**. Mọi lượt chạy benchmark chính thức chỉ thực hiện trên **máy của Tiến** để kết quả nhất quán. Máy của Nghĩa và Thắng chỉ dùng để phát triển và kiểm tra đúng/sai trên đồ thị nhỏ, không lấy số liệu thời gian từ đó.
+Khoa Công nghệ Thông tin, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội.
 
-## Tiến: nền tảng, môi trường và chạy benchmark
+| Thành viên | Mã sinh viên | Email | Phụ trách chính |
+| --- | --- | --- | --- |
+| Khúc Minh Tiến | 24021639 | 24021639@vnu.edu.vn | Dữ liệu, môi trường, chạy và kiểm tra thực nghiệm |
+| Đoàn Trọng Nghĩa | 24021583 | 24021583@vnu.edu.vn | Mã hóa SAT, kiểm thử và phân tích kết quả |
+| Nguyễn Ngọc Thắng | 24021623 | 24021623@vnu.edu.vn | CP/MIP, đối chiếu kết quả và báo cáo |
 
-| File / việc | Nội dung |
-| --- | --- |
-| `src/bcp_bench/weighted_graph.py` | Parser JSON, từ chối cạnh trùng trọng số mâu thuẫn, chỉ số ngoài miền, dữ liệu sai |
-| `src/bcp_bench/solution_validator.py` | Kiểm tra mọi cạnh, trả về màu lớn nhất |
-| `src/bcp_bench/color_bounds.py` | Nghiệm tham lam (cận trên), cận dưới an toàn |
-| `src/bcp_bench/solvers/result_types.py` | Hợp đồng kết quả chung: `OPTIMAL`/`FEASIBLE`/`INFEASIBLE`/`TIMEOUT`/`ERROR`, số đo thời gian |
-| `src/bcp_bench/benchmark.py` | Điều phối chạy, ghi JSONL |
-| `scripts/run_benchmark.py`, `scripts/check_environment.py` | CLI chạy, kiểm tra package/executable/license |
-| `tests/test_graph_and_validator.py`, `tests/test_benchmark.py` | Test tương ứng |
-| `data/examples/`, `data/benchmark*/` | 6 ví dụ nhỏ; 33 benchmark GEOM; nguồn, license, manifest |
-| Môi trường | Cài và kích hoạt license CPLEX, CP Optimizer, Gurobi sớm; chạy toàn bộ benchmark |
+Các thành viên cùng rà soát mô hình, kết quả và bản thảo. Phân công mô tả vai trò chính; chi tiết thay đổi mã được lưu trong lịch sử Git.
 
-## Nghĩa: SAT (4 cấu hình) và tổng hợp kết quả
+## Quy tắc thực nghiệm
 
-| File / việc | Nội dung |
-| --- | --- |
-| `src/bcp_bench/sat_encodings/pairwise_assignment.py` | Biến `x[v,i]`, pairwise AMO, clause cấm cặp màu |
-| `src/bcp_bench/sat_encodings/order_threshold.py` | Biến `y[v,i]`, đơn điệu, ràng buộc khoảng cách theo paper, xử lý biên |
-| `src/bcp_bench/sat_encodings/sequential_assignment.py` | Assignment với AMO tuần tự Sinz, giữ nguyên clause cạnh baseline |
-| `src/bcp_bench/sat_encodings/hybrid_assignment_order.py` | Kết hợp x và y qua channeling, clause khoảng cách tối đa ba literal |
-| `src/bcp_bench/solvers/sat_repeated.py` | Dựng lại CNF và solver cho từng mức màu |
-| `src/bcp_bench/solvers/sat_incremental.py` | Một solver, đổi mức màu bằng assumptions |
-| `tests/test_sat_encodings.py`, `tests/test_sat_search.py` | So CNF với vét cạn, repeated và incremental cho cùng optimum |
-| `scripts/summarize_results.py` | Tổng hợp JSONL thành CSV/bảng (làm sớm bằng JSONL giả) |
+Các đợt chính thức chạy trên máy của Tiến. Những máy khác dùng để phát triển, kiểm tra đúng/sai trên đồ thị nhỏ và tái phân tích dữ liệu đã lưu. Các lượt phục hồi MiniSat22 bằng Docker Linux được ghi rõ môi trường thực tế trong JSONL; phép so thời gian chung loại cùng tám đồ thị có lượt khôi phục khác hệ điều hành.
 
-## Thắng: CP/MIP (4 cấu hình) và báo cáo
+Bộ kết quả gồm năm đợt 33 đồ thị × 13 cấu hình, tổng 2.145 lượt. Mỗi cấu hình dùng một luồng và 90 giây giải. Giữ nguyên dữ liệu đo, metadata và lịch sử khôi phục. Khi cần đo mới, tạo tệp đầu ra mới, lưu commit cùng cấu hình máy và kiểm tra nghiệm độc lập trước khi tổng hợp.
 
-| File / việc | Nội dung |
-| --- | --- |
-| `src/bcp_bench/solvers/ortools_cp_sat.py` | OR-Tools CP-SAT |
-| `src/bcp_bench/solvers/cplex_cp.py` | IBM CP Optimizer |
-| `src/bcp_bench/solvers/cplex_mip.py` | CPLEX MIP |
-| `src/bcp_bench/solvers/gurobi_mip.py` | Gurobi MIP, cùng mô hình toán học với CPLEX MIP |
-| `tests/test_exact_solvers.py` | Đối chiếu các solver với nhau |
-| `report/` | Báo cáo theo mẫu, biểu đồ và script vẽ |
-
-## Thứ tự làm
-
-1. **Giai đoạn 1:** Tiến chốt giao diện `weighted_graph.py` và `result_types.py` (1–2 ngày), đồng thời cài môi trường và license.
-2. **Giai đoạn 2:** Mỗi người làm phần của mình kèm test, trên nhánh riêng (`tien/foundation`, `nghia/sat`, `thang/cp-mip`).
-3. **Giai đoạn 3:** Chốt bộ instance và timeout, rồi Tiến chạy cả 8 cấu hình. Nghĩa tổng hợp bảng, Thắng vẽ biểu đồ.
-4. **Giai đoạn 4:** Viết báo cáo. Tiến viết dữ liệu và quy trình, Nghĩa viết SAT encoding, Thắng viết CP/MIP và kết quả.
-
-## Checklist chạy benchmark (máy Tiến)
-
-Ma trận hiện tại: **9 SAT + 4 CP/MIP = 13**. Ba encoding pairwise/order/hybrid
-với repeated descending, incremental descending và incremental binary.
-`scripts/run_coursework_13.py` hoàn tất 8 cấu hình BTL gốc trên toàn bộ
-33 GEOM trước, rồi chạy 5 SAT bổ sung. Dùng `--baseline-only` để chỉ chạy
-phần gốc; `--dry-run` xem kế hoạch. Mặc định seed 47, 90s tìm kiếm, một lần
-lặp, một worker; build không giới hạn.
-
-Đợt full gần nhất đủ 429 lượt, cả 297 lượt SAT đều dùng MiniSat22.
-Xem [kết quả và lịch sử khôi phục](results/README.md); bốn lượt Linux cần
-được tách khỏi so sánh runtime với Windows.
-
-- [ ] Ghi cấu hình máy (CPU, RAM, OS) và phiên bản solver vào JSONL và báo cáo
-- [ ] Dùng cùng số luồng cho mọi cấu hình (giới hạn Gurobi/CPLEX cho công bằng với SAT)
-- [ ] Chạy tuần tự, không song song
-- [ ] Đóng các chương trình khác, tắt sleep/hibernate
-- [ ] Đặt thư mục kết quả ngoài OneDrive hoặc tạm dừng đồng bộ OneDrive lúc chạy
-- [ ] Chốt bộ instance, timeout, số lần lặp và seed trước khi chạy
-- [ ] Kiểm tra mọi nghiệm bằng `solution_validator.py` trước khi công nhận
+Xem [quy trình thực nghiệm](report/experiment_protocol.md), [chỉ mục kết quả](results/README.md) và [hướng dẫn tái tạo báo cáo](report/paper/README.md).

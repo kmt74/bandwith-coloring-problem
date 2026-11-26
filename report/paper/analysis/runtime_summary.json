@@ -1,0 +1,5 @@
+{
+  "records": 2145,
+  "wall_time_s": 81219.10463449243,
+  "scope": "Sum of wall_time_s over the final retained records; excludes replaced attempts."
+}

@@ -1,739 +1,712 @@
-%% Báo cáo BTL2 -- Bandwidth Coloring Problem
-%% Template: Elsevier CAS single column (cas-sc), theo yêu cầu môn học.
-%% Biên dịch: pdflatex main && bibtex main && pdflatex main && pdflatex main
-%% Bảng trong tables/ và hình trong figures/ được sinh tự động bởi
-%%   python report/paper/analysis/analyze.py
-%%   python report/paper/analysis/figures.py
-
-\documentclass[a4paper,fleqn]{cas-sc}
-
-% ---- Tiếng Việt (cas-sc nạp T1 + Charis; Charis không có bảng mã T5)
-\usepackage[T5]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{tgtermes}
-\usepackage{tgheros}
-\usepackage[vietnamese]{babel}
-
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage{algorithm}
-\usepackage{algpseudocode}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
-\usepackage{hhline}
-% Màu và khoảng đệm của trang bìa (đo từ trang 1 của file mẫu)
-\definecolor{cvnavy}{rgb}{0.2,0.21176,0.4}
-\definecolor{cvfill}{rgb}{0.94118,0.94118,0.94118}
-\definecolor{cvrule}{rgb}{0.78431,0.78431,0.78431}
-\newcommand{\cvtop}{\rule{0pt}{13bp}}
-\newcommand{\cvbot}{\rule[-5bp]{0pt}{5bp}}
-\usepackage{xspace}
-\usepackage{lastpage}
-% Giữ bảng/hình đúng chỗ:
-%  - placeins[section]: rào chắn trước mọi \section, bảng/hình không trôi sang mục sau;
-%    \FloatBarrier thủ công trước mỗi đoạn "Trả lời RQ" và trước danh sách ở mục 5.2.
-%  - flafter: bảng/hình không được in phía trên vị trí của nó trong mã nguồn
-%  - \FloatBarrier ngay sau mỗi bảng/hình: bảng/hình phải in xong trước đoạn văn kế tiếp,
-%    nên không thể nằm chen giữa hai nửa của một đoạn văn kéo dài qua hai trang.
-%    (tránh trường hợp bảng định nghĩa sau một danh sách lại nhảy lên đầu trang, cắt danh sách).
-\usepackage[section]{placeins}
-\usepackage{flafter}
-\usepackage{adjustbox}
-\newcommand{\fittable}[1]{\begin{adjustbox}{max width=\linewidth}\input{#1}\end{adjustbox}}
-
-\newcommand{\cfg}[1]{\textsf{#1}\xspace}
-\newcommand{\BCP}{BCP\xspace}
-\newcommand{\Gapref}{\mathrm{Gap}_{\mathrm{ref}}}
-\newcommand{\Gapcert}{\mathrm{Gap}_{\mathrm{cert}}}
-\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
-
-\algrenewcommand\algorithmicrequire{\textbf{Đầu vào:}}
-\algrenewcommand\algorithmicensure{\textbf{Đầu ra:}}
-\makeatletter
-\renewcommand{\ALG@name}{Thuật toán}
-\makeatother
-
-\newtheorem{proposition}{Mệnh đề}
-\newproof{pf}{Chứng minh}
-
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\documentclass[a4paper]{cas-sc}
+\input{report-format}
 \begin{document}
+\pagestyle{cas}
 \let\WriteBookmarks\relax
-\def\floatpagepagefraction{1}
-\def\textpagefraction{.001}
-% Footer của cas-sc in "Page x of \lastpage", nhưng \lastpage được ghi tại
-% \end{document}, trước khi các bảng/hình còn chờ được in, nên tổng số trang
-% bị thiếu (ví dụ "Page 17 of 16"). Dùng nhãn của gói lastpage, đặt sau khi
-% mọi float đã được in. Định nghĩa lại sau \begin{document} để đè giá trị
-% cas-sc đọc từ file .aux.
-\def\lastpage{\pageref*{LastPage}}
-
-%% ---- Nội dung dùng chung cho trang bìa và trang tiêu đề
-\newcommand{\papertitle}{Đánh giá thực nghiệm các SAT encoding và chiến lược tìm kiếm cho bài toán tô màu băng thông}
-\newcommand{\paperaffil}{\todo{Khoa Công nghệ Thông tin, Trường Đại học Công nghệ, ĐHQGHN}, Hà Nội, Việt Nam}
-\newcommand{\paperabstract}{Bài toán tô màu băng thông (Bandwidth Coloring Problem, BCP) gán cho mỗi đỉnh một màu nguyên dương sao cho hai đầu mỗi cạnh có màu cách nhau ít nhất bằng trọng số cạnh, và tối thiểu hóa màu lớn nhất. Báo cáo này đánh giá các cách giải chính xác BCP bằng SAT: hai encoding theo yêu cầu môn học là Pairwise (assignment với at-most-one từng cặp) và Order (biến ngưỡng $c(v)\le i$), mỗi encoding chạy theo hai cơ chế SAT nhiều lần (dựng lại CNF ở mỗi ngưỡng) và incremental SAT (một solver, đổi ngưỡng bằng assumptions). Nhóm bổ sung hai mở rộng: encoding Hybrid nối biến chọn màu với biến ngưỡng, và tìm kiếm nhị phân trong chế độ incremental. Chín cấu hình SAT dùng MiniSat22 qua PySAT được so với bốn baseline CPLEX CP Optimizer, CPLEX MIP, Gurobi MIP và OR-Tools CP-SAT trên 33 đồ thị GEOM (20--120 đỉnh), ngân sách tìm kiếm 90\,s mỗi lượt, năm đợt đo, tổng cộng 2\,145 lượt. Order chứng minh tối ưu ở 134/165 lượt so với 71/165 của Pairwise, sinh ít hơn trung vị 12,3 lần số clause và nhanh hơn trung bình nhân 8--12 lần trên các lượt cả hai cùng chứng minh. Incremental gần như không đổi khả năng chứng minh nhưng giảm thời gian dựng mô hình trung bình từ 10,0\,s xuống 0,36\,s với Pairwise. Tìm kiếm nhị phân cho cận dưới tốt nhất trên cả sáu đồ thị chưa đóng nhưng nghiệm khi hết giờ kém hơn. Kết luận giới hạn trong bộ GEOM và ngân sách 90\,s.}
-
-%% ---- Trang bìa: dựng lại bố cục trang 1 của file mẫu BTL
-%% Khổ Letter 612x792 bp, lề 44,1 bp; hai dòng đầu màu xanh đậm, căn giữa;
-%% bảng hai cột 172,85 bp + 350,95 bp, viền xám 0,5 bp, hàng lẻ tô nền,
-%% chữ 9/11 bp; hàng một dòng cao 18 bp, mỗi dòng thêm 11 bp.
-\begingroup
-\pdfpagewidth=612bp \pdfpageheight=792bp
-\paperwidth=612bp \paperheight=792bp
-\thispagestyle{empty}
-\null
-\begin{tikzpicture}[remember picture,overlay]
-  \node[anchor=north,inner sep=0pt,text width=523.8bp,align=center] (cvhead)
-    at ($(current page.north)+(0,-40.4bp)$)
-    {\sffamily\color{cvnavy}%
-     {\fontsize{16}{19}\selectfont\bfseries Các vấn đề hiện đại của Khoa học Máy tính\par}%
-     \vspace{6.5bp}%
-     {\fontsize{14}{17}\selectfont\bfseries \papertitle\par}};
-  \node[anchor=north west,inner sep=0pt] at ($(cvhead.south west)+(0,-21bp)$)
-    {\sffamily\fontsize{9}{11}\selectfont
-     \setlength{\tabcolsep}{2bp}%
-     \setlength{\arrayrulewidth}{0.5bp}%
-     \arrayrulecolor{cvrule}%
-     \begin{tabular}{|p{\dimexpr 172.85bp-4bp\relax}|p{\dimexpr 350.95bp-4bp\relax}|}
-     \hline
-     \rowcolor{cvfill}\cvtop Đề tài: & \cvtop Số 4 -- Bandwidth Coloring Problem (BCP)\cvbot\\ \hline
-     \cvtop Loại bài: & \cvtop Bài tập lớn số 2, HK I năm học 2026--2027 -- bài báo khoa học đầy đủ (template Elsevier cas-sc)\cvbot\\ \hline
-     \rowcolor{cvfill}\cvtop Từ khóa: & \cvtop Bandwidth Coloring Problem; SAT encoding; incremental SAT; tối ưu chính xác; CP; MIP\cvbot\\ \hline
-     \cvtop Tác giả liên hệ: & \cvtop Khúc Minh Tiến\newline \paperaffil\cvbot\\ \hline
-     \rowcolor{cvfill}\cvtop Tác giả thứ nhất: & \cvtop Khúc Minh Tiến\cvbot\\ \hline
-     \cvtop Thứ tự tác giả: & \cvtop Khúc Minh Tiến\cvbot\\ \hhline{|~|-|}
-                          & \cvtop Đoàn Trọng Nghĩa\cvbot\\ \hhline{|~|-|}
-                          & \cvtop Nguyễn Ngọc Thắng\cvbot\\ \hline
-     \rowcolor{cvfill}\cvtop Tóm tắt: & \cvtop \paperabstract\cvbot\\ \hline
-     \end{tabular}};
-  \node[anchor=base,inner sep=0pt] at ($(current page.south)+(0,20bp)$)
-    {\sffamily\itshape\fontsize{8}{10}\selectfont Mã nguồn và dữ liệu: \url{https://github.com/kmt74/bandwith-coloring-problem}};
-\end{tikzpicture}
-\clearpage
-\endgroup
-\setcounter{page}{1}
-
-\shorttitle{SAT encoding và chiến lược tìm kiếm cho BCP}
+\raggedbottom
+\newcommand{\papertitle}{Đánh giá thực nghiệm các mã hóa SAT và chiến lược tìm kiếm cho bài toán tô màu băng thông}
+\shorttitle{Mã hóa SAT và chiến lược tìm kiếm cho BCP}
 \shortauthors{Khúc Minh Tiến và cộng sự}
-
 \title[mode=title]{\papertitle}
-
-\author[1]{Khúc Minh Tiến}
-\cormark[1]
-\ead{24021639@vnu.edu.vn}
-\credit{Hạ tầng thực nghiệm, dữ liệu, chạy benchmark, kiểm chứng kết quả, viết phần dữ liệu và quy trình}
-
+\author[1]{Khúc Minh Tiến}\cormark[1]
 \author[1]{Đoàn Trọng Nghĩa}
-\ead{24021583@vnu.edu.vn}
-\credit{SAT encoding Pairwise và Order, kiểm thử vét cạn, tổng hợp và phân tích kết quả, viết phần phương pháp SAT}
-
 \author[1]{Nguyễn Ngọc Thắng}
-\credit{Mô hình CP và MIP, đối chiếu solver, trực quan hóa, viết phần đối chứng và kết quả}
-
-\affiliation[1]{organization={\todo{Khoa Công nghệ Thông tin, Trường Đại học Công nghệ, ĐHQGHN}},
-  city={Hà Nội},
-  country={Việt Nam}}
-
-\cortext[cor1]{Tác giả liên hệ. Mã sinh viên: Khúc Minh Tiến 24021639; Đoàn Trọng Nghĩa 24021583; Nguyễn Ngọc Thắng \todo{mã sinh viên; bổ sung email}.}
-
-% cas-sc ghi nguyên văn môi trường abstract ra file .abs rồi đọc lại khi
-% \maketitle, nên phải viết thẳng văn bản ở đây (một macro như \paperabstract
-% sẽ không được in). Giữ nội dung giống \paperabstract ở trang bìa.
+\affiliation[1]{organization={Khoa Công nghệ Thông tin, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội},city={Hà Nội},country={Việt Nam}}
+\cortext[cor1]{Tác giả liên hệ: Khúc Minh Tiến (\texttt{24021639@vnu.edu.vn}). Email Đoàn Trọng Nghĩa: \texttt{24021583@vnu.edu.vn}; Nguyễn Ngọc Thắng: \texttt{24021623@vnu.edu.vn}. Mã sinh viên: Khúc Minh Tiến 24021639; Đoàn Trọng Nghĩa 24021583; Nguyễn Ngọc Thắng 24021623.}
+\renewcommand{\abstractname}{TÓM TẮT}
 \begin{abstract}
-Bài toán tô màu băng thông (Bandwidth Coloring Problem, BCP) gán cho mỗi đỉnh một màu nguyên dương sao cho hai đầu mỗi cạnh có màu cách nhau ít nhất bằng trọng số cạnh, và tối thiểu hóa màu lớn nhất. Báo cáo này đánh giá các cách giải chính xác BCP bằng SAT: hai encoding theo yêu cầu môn học là Pairwise (assignment với at-most-one từng cặp) và Order (biến ngưỡng $c(v)\le i$), mỗi encoding chạy theo hai cơ chế SAT nhiều lần (dựng lại CNF ở mỗi ngưỡng) và incremental SAT (một solver, đổi ngưỡng bằng assumptions). Nhóm bổ sung hai mở rộng: encoding Hybrid nối biến chọn màu với biến ngưỡng, và tìm kiếm nhị phân trong chế độ incremental. Chín cấu hình SAT dùng MiniSat22 qua PySAT được so với bốn baseline CPLEX CP Optimizer, CPLEX MIP, Gurobi MIP và OR-Tools CP-SAT trên 33 đồ thị GEOM (20--120 đỉnh), ngân sách tìm kiếm 90\,s mỗi lượt, năm đợt đo, tổng cộng 2\,145 lượt. Order chứng minh tối ưu ở 134/165 lượt so với 71/165 của Pairwise, sinh ít hơn trung vị 12,3 lần số clause và nhanh hơn trung bình nhân 8--12 lần trên các lượt cả hai cùng chứng minh. Incremental gần như không đổi khả năng chứng minh nhưng giảm thời gian dựng mô hình trung bình từ 10,0\,s xuống 0,36\,s với Pairwise. Tìm kiếm nhị phân cho cận dưới tốt nhất trên cả sáu đồ thị chưa đóng nhưng nghiệm khi hết giờ kém hơn. Kết luận giới hạn trong bộ GEOM và ngân sách 90\,s.
+Bài toán tô màu băng thông (Bandwidth Coloring Problem, BCP) đặt ra yêu cầu gán màu nguyên cho các đỉnh sao cho khoảng cách màu trên mỗi cạnh đạt ít nhất trọng số tương ứng, đồng thời tối thiểu hóa màu lớn nhất. Trong các phương pháp giải chính xác, hiệu quả phụ thuộc cả cách biểu diễn ràng buộc và cách tổ chức quá trình tìm giá trị tối ưu. Việc đánh giá đồng thời hai yếu tố này giúp làm rõ sự đánh đổi giữa chất lượng nghiệm, khả năng chứng minh tối ưu và chi phí thực thi. Nghiên cứu khảo sát các mã hóa Pairwise, Order và Hybrid trên cùng bộ giải SAT, kết hợp cơ chế dựng lại hoặc tái sử dụng bộ giải với tìm kiếm giảm dần và nhị phân. Thực nghiệm trên 33 đồ thị GEOM được đối chiếu với CP Optimizer, CPLEX MIP, Gurobi MIP và CP-SAT. Kết quả cho thấy Order có lợi thế về độ gọn của công thức và khả năng chứng minh, còn Incremental chủ yếu giảm chi phí dựng. Chính sách chọn ngưỡng tạo sự đánh đổi rõ giữa cải thiện nghiệm và thu hẹp khoảng cận khi hết thời gian. Những kết quả này cung cấp cơ sở lựa chọn cấu hình theo mục tiêu sử dụng và xác định các phép đo cần bổ sung để phân tích sâu hơn quá trình tìm kiếm.
 \end{abstract}
-
-\begin{keywords}
-Bandwidth Coloring Problem \sep SAT encoding \sep incremental SAT \sep tối ưu chính xác \sep CP \sep MIP
+\begin{keywords}[Từ khóa]
+BCP \sep SAT Encoding \sep Order Encoding \sep Incremental SAT \sep Exact Optimization
 \end{keywords}
-
+\renewcommand{\refname}{Tài liệu tham khảo}
 \maketitle
-
-%% ===================================================================
 \section{Giới thiệu}
+\FloatBarrier
+\subsection{Bài toán tô màu băng thông}
+Trong một mạng vô tuyến, hai máy phát có khả năng gây nhiễu cho nhau có thể phải dùng các kênh cách nhau một khoảng tối thiểu \cite{hale1980}. Khi một máy phát có nhiều trạm lân cận, kênh phù hợp với một trạm có thể vi phạm yêu cầu của trạm khác. Bài toán tô màu băng thông (Bandwidth Coloring Problem, BCP) biểu diễn mỗi máy phát bằng một đỉnh và mỗi yêu cầu khoảng cách bằng một cạnh có trọng số. \textbf{Mục tiêu là làm nhỏ nhất chỉ số kênh lớn nhất được sử dụng} \cite{malaguti2010,lai2014}.
 
-Nhiều bài toán gán tần số và gán nhãn yêu cầu các đối tượng có quan hệ với nhau phải nhận nhãn cách nhau một khoảng tối thiểu, chẳng hạn hai trạm phát gần nhau không được dùng hai kênh quá sát nhau \cite{hale1980}. Bài toán tô màu băng thông (\BCP) là một mô hình đồ thị của yêu cầu này: mỗi cạnh mang trọng số $w$, hai đầu cạnh phải nhận hai màu có hiệu tuyệt đối ít nhất $w$, và mục tiêu là tối thiểu hóa màu lớn nhất được dùng \cite{malaguti2010,lai2014}. Với BCP có hai mục tiêu khác nhau: tìm một cách tô tốt, và chứng minh rằng không tồn tại cách tô tốt hơn. Các heuristic như Path Relinking \cite{lai2014} rất mạnh ở mục tiêu thứ nhất nhưng không cho chứng nhận tối ưu; các phương pháp chính xác như SAT \cite{handbook2021}, CP và MIP cho chứng nhận nhưng phải trả chi phí tính toán lớn hơn.
-
-Cùng một tập nghiệm BCP có thể được biểu diễn theo nhiều cách: biến Boolean chọn màu, biến ngưỡng có thứ tự, biến nguyên với ràng buộc khoảng cách, hoặc ràng buộc tuyến tính. Khi dùng SAT, hiệu năng còn phụ thuộc cách đi qua các ngưỡng màu: dựng lại CNF ở mỗi ngưỡng hay giữ một solver và đổi ngưỡng bằng assumptions; thử ngưỡng giảm dần hay chia đôi khoảng. Câu hỏi đặt ra cho bài tập lớn này không phải là các lựa chọn đó chưa từng được nghiên cứu (ví dụ, \cite{faber2024} đã đề xuất các mô hình partial ordering cho các bài toán tô màu), mà là: trên cùng một bộ đồ thị, cùng phần cứng và cùng ngân sách, mỗi lựa chọn đóng góp bao nhiêu vào khả năng chứng minh tối ưu, chất lượng nghiệm và chi phí.
-
-Báo cáo trả lời bốn câu hỏi nghiên cứu, mỗi câu chỉ thay đổi một yếu tố và giữ nguyên các yếu tố còn lại:
-\begin{itemize}
-\item \textbf{RQ1.} Encoding (Pairwise so với Order) ảnh hưởng thế nào đến khả năng chứng minh tối ưu, chất lượng nghiệm và kích thước mô hình?
-\item \textbf{RQ2.} Incremental SAT có giảm tổng chi phí so với dựng lại CNF ở mỗi ngưỡng không?
-\item \textbf{RQ3.} Hai mở rộng của nhóm, encoding Hybrid và tìm kiếm nhị phân, đem lại lợi ích gì so với các cấu hình SAT gốc?
-\item \textbf{RQ4.} Các cấu hình SAT so với bốn baseline CP Optimizer, CPLEX MIP, Gurobi MIP và CP-SAT ra sao?
-\end{itemize}
-Khi diễn giải kết quả, báo cáo tuân theo bốn nhận định sau; mỗi nhận định được đối chiếu với số liệu trong đoạn trả lời của câu hỏi tương ứng:
-\begin{enumerate}
-\item Order có thể giảm số clause so với Pairwise, nhưng mô hình nhỏ hơn chưa đủ bảo đảm solve nhanh hơn.
-\item Incremental có thể giảm thời gian build nhờ tái sử dụng CNF và trạng thái solver; nhưng việc giữ miền cận trên ban đầu $U_0$, lớn hơn miền của từng ngưỡng, cũng có thể làm solve khó hơn.
-\item Hybrid thêm biến liên kết, còn tìm kiếm nhị phân có thể giảm số ngưỡng phải thử; cả hai có thể phải đánh đổi chất lượng nghiệm khi hết giờ hoặc độ khó của từng lời gọi SAT.
-\item Thứ hạng giữa các cặp mô hình--solver có thể đổi theo độ khó của đồ thị, tiêu chí đánh giá và tập dữ liệu; vì vậy không khái quát thành SAT luôn tốt hơn CP hay MIP.
-\end{enumerate}
-Tám cấu hình (bốn SAT và bốn baseline) thực hiện đúng yêu cầu của môn học; năm cấu hình còn lại là mở rộng. Phạm vi kết luận là các cặp mô hình--solver cụ thể trên 33 đồ thị GEOM, với phần cứng và quy trình được mô tả ở Mục~\ref{sec:design}.
-
-Đóng góp của báo cáo gồm: (i) cài đặt ba encoding SAT cho BCP cùng chứng minh đúng đắn và kiểm thử đối chiếu vét cạn; (ii) một thực nghiệm 13 cấu hình $\times$ 33 đồ thị $\times$ 5 đợt có lưu lại lịch sử khôi phục lỗi và kiểm tra độc lập mọi nghiệm; (iii) phân tích theo cặp đối chứng cho từng câu hỏi nghiên cứu; (iv) công bố mã nguồn, dữ liệu thô và script phân tích. Mục~\ref{sec:problem} định nghĩa bài toán; Mục~\ref{sec:sat} trình bày các phương pháp SAT; Mục~\ref{sec:baselines} mô tả các baseline; Mục~\ref{sec:design} trình bày thiết kế thực nghiệm; Mục~\ref{sec:results} báo cáo kết quả; Mục~\ref{sec:conclusion} kết luận.
-
-%% ===================================================================
-\section{Bài toán và nghiên cứu liên quan}\label{sec:problem}
-
-\subsection{Định nghĩa và bài toán quyết định}
-
-Cho đồ thị vô hướng $G=(V,E)$ với $|V|=n$, $|E|=m$ và trọng số nguyên dương $w(u,v)$ trên mỗi cạnh. Một phép tô màu băng thông là ánh xạ $c: V\to\mathbb{Z}_{>0}$ thỏa
-\begin{equation}\label{eq:bcp}
-|c(u)-c(v)| \ge w(u,v) \qquad \forall\, (u,v)\in E .
-\end{equation}
-Giá trị của phép tô là $K(c)=\max_{v\in V} c(v)$, và BCP tìm $K^\ast=\min_c K(c)$ \cite{malaguti2010}. Khác với tô màu thông thường, BCP không tối thiểu hóa \emph{số} màu khác nhau: một cạnh trọng số 3 buộc hai đầu nhận các màu như 1 và 4, nên $K=4$, và không thể ``nén'' thành 1 và 2 vì sẽ vi phạm khoảng cách.
-
-BCP cũng cần được phân biệt với hai bài toán có tên gần giống. Trong bài toán tối thiểu hóa băng thông đồ thị (bandwidth minimization), các đỉnh nhận các nhãn \emph{đôi một khác nhau} $1,\dots,n$ và mục tiêu là tối thiểu hóa $\max_{(u,v)\in E}|f(u)-f(v)|$, tức là kéo hai đầu mỗi cạnh lại \emph{gần} nhau. BCP đi theo chiều ngược lại: hai đỉnh không kề nhau có thể cùng màu, mỗi cạnh đòi hai đầu cách nhau \emph{ít nhất} $w(u,v)$, và mục tiêu là màu lớn nhất chứ không phải độ dài cạnh lớn nhất. Bài toán tối thiểu hóa băng thông hai chiều (2DBMP) trong tài liệu mẫu của môn học đặt các đỉnh \emph{đơn ánh} lên một lưới vuông và tối thiểu hóa khoảng cách Manhattan lớn nhất trên các cạnh; nó có ràng buộc mọi vị trí khác nhau và một metric hai chiều mà BCP không có. Ngược lại, khi mọi trọng số bằng 1, BCP trở thành bài toán tô màu đồ thị thông thường, vì khi đó $K^\ast$ bằng sắc số của đồ thị.
-
-Bản quyết định BCP$(k)$ hỏi có phép tô nào với $K(c)\le k$ không. BCP$(k)$ đơn điệu theo $k$: có nghiệm ở $k$ thì có nghiệm ở mọi $k'>k$. Vì vậy, một nghiệm hợp lệ có giá trị $U$ là \emph{cận trên}; một kết quả UNSAT \emph{hoàn tất} ở ngưỡng $k$ cho \emph{cận dưới} $k+1$. Chỉ kết luận tối ưu khi hai cận khớp. Một lần gọi bị ngắt (unknown) không cho thông tin về cận dưới.
-
-Hai cận khởi đầu được dùng chung cho mọi cấu hình. Cận dưới $L_0=\max_{(u,v)\in E} w(u,v)+1$ đúng vì hai đầu cạnh trọng số $w$ có màu nhỏ nhất ít nhất 1 nên màu còn lại ít nhất $w+1$. Cận trên $U_0$ là giá trị của một nghiệm tham lam first-fit, duyệt đỉnh theo tổng trọng số kề giảm dần; nghiệm này được kiểm tra bằng validator trước khi dùng.
-
-Hình~\ref{fig:example} minh họa trên một đồ thị bốn đỉnh. Cạnh $(1,2)$ có trọng số 3 nên $K^\ast\ge 4=L_0$, và nghiệm trong hình đạt $K=4$, do đó tối ưu. BCP$(3)$ là UNSAT.
-
-\begin{figure}[pos=htbp]
+\begin{reportfigure}
 \centering
-\begin{tikzpicture}[
-  vtx/.style={circle,draw,thick,minimum size=7mm,inner sep=0pt,font=\small},
-  lab/.style={font=\scriptsize,fill=white,inner sep=1pt}]
-  \node[vtx] (a) at (0,1.6) {1};
-  \node[vtx] (b) at (2.6,1.6) {2};
-  \node[vtx] (c) at (1.3,0) {3};
-  \node[vtx] (d) at (3.9,0) {4};
-  \draw[thick] (a) -- node[lab]{$w{=}3$} (b);
-  \draw[thick] (b) -- node[lab]{$w{=}2$} (c);
-  \draw[thick] (a) -- node[lab]{$w{=}1$} (c);
-  \draw[thick] (c) -- node[lab]{$w{=}2$} (d);
-  \node[font=\small] at (1.9,-0.95) {(a) Đồ thị có trọng số};
-  \begin{scope}[xshift=6.3cm]
-  \node[vtx,fill=blue!15] (a2) at (0,1.6) {1};
-  \node[vtx,fill=red!20] (b2) at (2.6,1.6) {2};
-  \node[vtx,fill=green!20] (c2) at (1.3,0) {3};
-  \node[vtx,fill=red!20] (d2) at (3.9,0) {4};
-  \draw[thick] (a2) -- node[lab]{$|1-4|{=}3$} (b2);
-  \draw[thick] (b2) -- node[lab]{$|4-2|{=}2$} (c2);
-  \draw[thick] (a2) -- node[lab]{$|1-2|{=}1$} (c2);
-  \draw[thick] (c2) -- node[lab]{$|2-4|{=}2$} (d2);
-  \node[font=\scriptsize,above=1pt of a2] {$c{=}1$};
-  \node[font=\scriptsize,above=1pt of b2] {$c{=}4$};
-  \node[font=\scriptsize,below=1pt of c2] {$c{=}2$};
-  \node[font=\scriptsize,below=1pt of d2] {$c{=}4$};
-  \node[font=\small] at (1.9,-0.95) {(b) Nghiệm tối ưu, $K=4$};
-  \end{scope}
+\begin{tikzpicture}[v/.style={circle,draw=navy,thick,fill=tablehead,minimum size=9mm},d/.style={fill=white,inner sep=2pt,font=\small}]
+\node[v,fill=reportblue!22,draw=reportblue,label=above:{\small màu 1}] (a) at (0,1.6) {1};
+\node[v,fill=reportorange!28,draw=reportorange,label=above:{\small màu 4}] (b) at (4,1.6) {2};
+\node[v,fill=reportgreen!26,draw=reportgreen,label=below:{\small màu 2}] (c) at (2,0) {3};
+\node[v,fill=reportorange!28,draw=reportorange,label=below:{\small màu 4}] (d) at (6,0) {4};
+\draw[very thick,reportpurple] (a)--node[d,text=black]{3}(b);
+\draw[thick,navy!75] (a)--node[d,text=black]{1}(c) (b)--node[d,text=black]{2}(c) (c)--node[d,text=black]{2}(d);
 \end{tikzpicture}
-\caption{Ví dụ BCP. Mọi cạnh thỏa \eqref{eq:bcp}; cạnh $(1,2)$ với $w=3$ cho $L_0=4$ nên $K^\ast=4$. Với $k=3$, hai đầu cạnh $(1,2)$ không thể cách nhau 3 màu, nên BCP$(3)$ là UNSAT.}
-\label{fig:example}
-\end{figure}
+\caption{Minh họa một phép tô tối ưu. Số trong vòng tròn là đỉnh, nhãn bên ngoài là màu, số trên cạnh là khoảng cách tối thiểu. Các đỉnh có cùng nhãn màu được tô cùng màu.}\label{fig:example}
+\end{reportfigure}
+
+
+BCP kế thừa ý tưởng gán nhãn của bài toán tô màu đồ thị nhưng trọng số cạnh quy định khoảng cách cụ thể giữa các nhãn. Việc đổi số trên một đỉnh vì thế có thể làm mất tính hợp lệ ngay cả khi hai nhãn vẫn khác nhau. Khi miền màu mở rộng, số phép tô ứng viên tăng và những lựa chọn trên các cạnh giao nhau tạo quan hệ phụ thuộc. Qua BCP, có thể quan sát khá rõ cách mỗi mô hình biểu diễn ràng buộc và hỗ trợ bộ giải tìm nghiệm.
+
 \FloatBarrier
+\subsection{Vấn đề mô hình hóa bài toán}
+Ràng buộc khoảng cách có thể được biểu diễn bằng các cặp màu bị cấm, các quan hệ ngưỡng hoặc bất đẳng thức giữa biến nguyên. Những cách biểu diễn này bảo toàn tập phép tô hợp lệ nhưng cung cấp cấu trúc khác nhau cho bộ giải. Trong bài toán tính khả thỏa logic Boolean (Boolean satisfiability, SAT), chương trình tìm phép gán đúng/sai làm thỏa công thức. Quy hoạch nguyên và lập trình ràng buộc mô tả lựa chọn bằng các biến và quan hệ số học.
 
-\subsection{Nghiên cứu liên quan}
+Với một ngưỡng màu cố định, bộ giải chỉ cần trả lời có hay không một phép tô. Để xác định tối ưu, chương trình phải chọn ngưỡng tiếp theo sau mỗi câu trả lời. Chi phí vì thế phụ thuộc cả vào công thức của từng lần thử lẫn cách tổ chức chuỗi lần thử. Một cấu hình có thể nhanh chóng tìm được nghiệm tốt, sau đó dành phần lớn thời gian còn lại để kiểm tra liệu giá trị mục tiêu nhỏ hơn có khả thi hay không. Theo dõi riêng nghiệm, cận dưới và thời gian dựng giúp hiểu một cấu hình đã làm được gì trong thời gian được cấp.
 
-Malaguti và Toth \cite{malaguti2010} tổng quan các bài toán tô màu đỉnh, trong đó BCP là một biến thể có ràng buộc khoảng cách trên cạnh, xuất phát từ bài toán gán tần số \cite{hale1980}. Bộ GEOM của cuộc thi COLOR02 \cite{color02} là bộ chuẩn thường dùng cho BCP. Về hướng heuristic, Lai và cộng sự \cite{lai2014} đề xuất Path Relinking kết hợp tìm kiếm tabu và báo cáo nghiệm tốt cho GEOM; các giá trị đó là cận trên, không phải chứng nhận tối ưu. Về hướng chính xác bằng SAT, Faber, Jabrayilov và Mutzel \cite{faber2024} đề xuất các mô hình partial ordering cho tô màu và các biến thể, gồm cả mô hình kết hợp biến gán với biến thứ tự; encoding Hybrid trong báo cáo này dựa trên ý tưởng đó, nên được coi là \emph{phần mở rộng triển khai} của bài tập lớn chứ không phải encoding mới. Encoding thứ tự cho miền nguyên có nguồn gốc từ Tamura và cộng sự \cite{tamura2009}. Kết quả và solver của \cite{faber2024,lai2014} không phải số đo của nhóm và không được trộn vào các bảng của báo cáo. Bảng~\ref{tab:related} tóm tắt vai trò của từng nguồn chính và điều cần phân biệt khi dùng chúng. Bài mẫu về 2DBMP của môn học chỉ được dùng để tham khảo mạch bài báo và cách trình bày thực nghiệm; báo cáo không chuyển các biến vị trí, ràng buộc đơn ánh hay kết quả của 2DBMP sang BCP.
+Cách mã hóa quyết định bộ giải sẽ nhận những biến và mệnh đề nào. Cấm từng cặp màu tạo các quan hệ trực tiếp giữa lựa chọn, còn biến ngưỡng giữ mối liên hệ thứ tự giữa các màu. Khi dùng cùng một bộ giải SAT, có thể kiểm tra ảnh hưởng của thay đổi biểu diễn bằng các cặp cấu hình giữ nguyên những thành phần còn lại. Với đối chứng lập trình ràng buộc (constraint programming, CP) và quy hoạch hỗn hợp nguyên (mixed-integer programming, MIP), kết quả so sánh phản ánh cả mô hình lẫn bộ giải được sử dụng.
 
-\begin{table}[width=\linewidth,cols=3,pos=htbp]
-\caption{Vai trò của các nguồn chính trong báo cáo.}\label{tab:related}
-\centering\small
-\begin{tabular}{@{}p{0.24\linewidth}p{0.36\linewidth}p{0.34\linewidth}@{}}
-\toprule
-Nguồn & Vai trò trong báo cáo & Cần phân biệt\\
-\midrule
-Faber, Jabrayilov và Mutzel, 2024 \cite{faber2024} & Nền tảng cho mô hình assignment, partial ordering và mô hình kết hợp liên quan đến Hybrid & Kết quả và solver của bài báo không phải số đo của nhóm\\
-Tamura và cộng sự, 2009 \cite{tamura2009} & Nguồn gốc của encoding thứ tự cho miền nguyên, dùng cho Order & Bài báo xét CSP tuyến tính tổng quát, không riêng BCP\\
-Lai và cộng sự, 2014 \cite{lai2014} & Bối cảnh tìm nghiệm tốt cho GEOM bằng Path Relinking và tìm kiếm tabu & Heuristic có thể tìm nghiệm tốt nhưng không chứng minh tối ưu\\
-Malaguti và Toth, 2010 \cite{malaguti2010} & Tổng quan các bài toán tô màu và các hướng mô hình hóa & Survey không thay thế bằng chứng thực nghiệm của triển khai hiện tại\\
-COLOR02 \cite{color02} & Nguồn của 33 đồ thị GEOM & Trọng số đỉnh của bản multicoloring được bỏ khi dựng bản BCP\\
-\bottomrule
-\end{tabular}
-\end{table}
+Trong tối ưu hóa, nghiệm tìm được chỉ xác lập rằng có thể đạt một giá trị mục tiêu. Muốn xác nhận đó là giá trị nhỏ nhất, cần loại toàn bộ miền mục tiêu tốt hơn. Ngân sách có thể hết ở giai đoạn này, để lại một nghiệm gần tham chiếu nhưng một cận dưới thấp. Báo cáo vì thế xét đồng thời khả năng tìm nghiệm và mức tiến triển của chứng minh khi mô tả hiệu quả của một cấu hình.
+
 \FloatBarrier
+\subsection{Mục tiêu và phạm vi nghiên cứu}
+Trong bài tập lớn này, nhóm khảo sát cách mã hóa và tổ chức các lần gọi SAT ảnh hưởng ra sao đến nghiệm tìm được, khả năng chứng minh tối ưu và thời gian thực thi. Thực nghiệm dùng 33 đồ thị, 13 cấu hình và năm đợt đo. Chín cấu hình SAT cùng dùng MiniSat22 qua PySAT \cite{minisat2003,pysat2018}. Bốn đối chứng là CP Optimizer, CPLEX MIP, Gurobi MIP và OR-Tools CP-SAT. Mỗi lượt có 90 giây cho pha giải. Bốn nhóm câu hỏi nghiên cứu (RQ) dưới đây được kiểm tra trên các cặp cùng đồ thị và đợt đo.
 
-%% ===================================================================
-\section{Các phương pháp SAT}\label{sec:sat}
+\begin{description}
+\item[RQ1.] Pairwise và Order khác nhau như thế nào về kích thước công thức và hiệu quả giải BCP?
+\item[RQ2.] Incremental SAT cải thiện chi phí thực thi như thế nào so với SAT nhiều lần?
+\item[RQ3a.] Mã hóa Hybrid có cải thiện hiệu quả giải so với Order không?
+\item[RQ3b.] Tìm kiếm nhị phân ảnh hưởng thế nào đến chất lượng nghiệm và khả năng chứng minh tối ưu?
+\item[RQ4.] Cấu hình SAT được chọn có ưu điểm và hạn chế gì so với các cấu hình CP và MIP?
+\end{description}
 
-\subsection{Encoding Pairwise và Order}
+Việc so sánh được thực hiện theo hai bước. Trong nhóm SAT, MiniSat22 được cố định để thay đổi mã hóa, cách tái sử dụng bộ giải hoặc quy tắc chọn ngưỡng. Sau đó một cấu hình SAT cố định được đối chiếu với bốn cấu hình CP/MIP. Hybrid dựa trên mô hình kết hợp gán và thứ tự đã có trong tài liệu \cite{faber2024}. Báo cáo đánh giá cách triển khai này trên bộ GEOM.
 
-\textbf{Pairwise.} Với miền màu $\{1,\dots,k\}$, biến $x_{v,i}$ đúng khi $c(v)=i$, được đánh số DIMACS ổn định $x_{v,i}=vk+i$ (đỉnh đánh số từ 0). CNF gồm ba nhóm clause:
-\begin{align}
-&\textstyle\bigvee_{i=1}^{k} x_{v,i} && \forall v\in V \label{eq:alo}\\
-&\neg x_{v,i}\vee\neg x_{v,j} && \forall v\in V,\ 1\le i<j\le k \label{eq:amo}\\
-&\neg x_{u,i}\vee\neg x_{v,j} && \forall (u,v)\in E,\ 1\le i,j\le k,\ |i-j|<w(u,v). \label{eq:pw-edge}
-\end{align}
-\eqref{eq:alo} và \eqref{eq:amo} buộc mỗi đỉnh có đúng một màu; \eqref{eq:pw-edge} cấm mọi cặp màu vi phạm khoảng cách. Giải mã: $c(v)$ là chỉ số $i$ duy nhất có $x_{v,i}$ đúng. Mô hình có $nk$ biến; nhóm AMO pairwise có $nk(k-1)/2$ clause; nhóm cạnh có $\sum_{(u,v)\in E}\sum_{i=1}^{k}\bigl|\{j: |i-j|<w\}\cap[1,k]\bigr|\le m\,k\,(2w_{\max}-1)$ clause hai literal. Cạnh trùng được gộp, giữ trọng số lớn nhất.
+Nghiệm và chứng nhận được tổng hợp trên đủ 33 đồ thị sau các lượt khôi phục. Thời gian chỉ tổng hợp trên 25 đồ thị có cùng môi trường đo giữa mọi cấu hình. Mục~\ref{sec:design} giải thích quy tắc lựa chọn này và ý nghĩa của từng mẫu số. Mẫu số tương ứng được ghi rõ trong các bảng, hình và phần phân tích.
 
-\textbf{Order.} Biến $y_{v,i}$ đúng khi $c(v)\le i$, chỉ cần cho $1\le i\le k-1$ vì hai đầu là hằng: $y_{v,i}\equiv\bot$ khi $i\le 0$ và $y_{v,i}\equiv\top$ khi $i\ge k$ \cite{tamura2009}. Clause đơn điệu
-\begin{equation}\label{eq:order}
-\neg y_{v,i}\vee y_{v,i+1}\qquad \forall v\in V,\ 1\le i\le k-2
+Mục~\ref{sec:problem} xác định bài toán, các mô hình và dữ liệu. Các mục~\ref{sec:sat}--\ref{sec:cp} trình bày cách mã hóa cùng các đối chứng. Mục~\ref{sec:design} định nghĩa phép đo và hai tập đánh giá. Mục~\ref{sec:results} lần lượt trả lời các câu hỏi trên.
+
+\clearpage
+\section{Phát biểu bài toán và phân loại mô hình}\label{sec:problem}
+\subsection{Mô hình toán học của bài toán tô màu băng thông}
+Cho đồ thị đơn vô hướng $G=(V,E)$ có $n=|V|$ đỉnh và $m=|E|$ cạnh. Mỗi cạnh $(u,v)$ mang trọng số nguyên dương $w(u,v)$. Một phép tô $c$ gán số nguyên dương cho mỗi đỉnh. BCP tìm phép tô có màu lớn nhất nhỏ nhất:
+\begin{equation}\label{eq:bcp}
+ K^\ast=\min_c\max_{v\in V}c(v),\qquad
+ |c(u)-c(v)|\ge w(u,v)\quad\forall (u,v)\in E.
 \end{equation}
-bảo đảm dãy ngưỡng của mỗi đỉnh chỉ chuyển từ sai sang đúng một lần, nên xác định đúng một màu mà không cần nhóm AMO. Với cạnh $(u,v)$ trọng số $w$, nếu $c(u)=i$, tức $y_{u,i}\wedge\neg y_{u,i-1}$, thì $c(v)\le i-w$ hoặc $c(v)\ge i+w$. Clause tương ứng là
-\begin{equation}\label{eq:order-edge}
-\neg y_{u,i}\vee y_{u,i-1}\vee y_{v,i-w}\vee\neg y_{v,i+w-1}\qquad\forall (u,v)\in E,\ 1\le i\le k.
-\end{equation}
-Literal có chỉ số ngoài $[1,k-1]$ được thay bằng hằng: literal sai bị bỏ khỏi clause. Không literal nào trở thành đúng vì $i\le k$ và $w\ge 1$. Nếu một clause bị rút gọn thành rỗng (ví dụ $k=1$ mà đồ thị có cạnh), cài đặt thêm một biến phụ $z$ với hai clause $z$ và $\neg z$ thay vì đưa clause rỗng vào solver. Giải mã: $c(v)$ là ngưỡng nhỏ nhất $i$ có $y_{v,i}$ đúng, hoặc $k$ nếu không có. Mô hình có $n(k-1)$ biến và $n(k-2)+mk$ clause (tối đa 4 literal), tức $O(k(n+m))$, so với $O(nk^2+mkw_{\max})$ của Pairwise.
+\textbf{Giá trị mục tiêu là nhãn màu lớn nhất được dùng}. Với ngưỡng $k$, BCP$(k)$ hỏi liệu có phép tô trong miền $\{1,\dots,k\}$ hay không. Tính khả thi đơn điệu theo $k$, nên nghiệm giá trị $U$ xác lập $K^\ast\le U$, còn chứng minh vô nghiệm tại $k$ xác lập $K^\ast\ge k+1$.
 
-\begin{proposition}\label{prop:correct}
-Với mỗi $k\ge 1$, CNF Pairwise và CNF Order ở ngưỡng $k$ thỏa được khi và chỉ khi $G$ có phép tô hợp lệ với các màu trong $\{1,\dots,k\}$; hơn nữa phép giải mã mọi mô hình cho một phép tô hợp lệ.
-\end{proposition}
-Chứng minh hai chiều cho cả hai encoding được trình bày ở Phụ lục~\ref{app:proof}. Ngoài chứng minh, cả hai encoding được kiểm thử bằng cách so kết quả SAT/UNSAT ở \emph{mọi} ngưỡng $k$ với vét cạn trên 8 đồ thị viết tay và 300 đồ thị ngẫu nhiên tối đa 5 đỉnh, cả khi dựng lại CNF lẫn khi giới hạn bằng assumptions; mỗi mô hình được giải mã và kiểm tra lại từng cạnh (\texttt{tests/test\_sat\_encodings.py}). Kiểm tra màu các nghiệm lớn trong benchmark bổ sung nhưng không thay thế chứng minh này.
+Trên các đồ thị có cạnh trong bộ dữ liệu, cận khởi đầu là $L_0=1+\max_{e\in E}w(e)$. Cận trên $U_0$ lấy từ phép tô tham lam. Chương trình duyệt đỉnh theo tổng trọng số kề giảm dần, ưu tiên bậc lớn hơn rồi chỉ số nhỏ hơn khi hòa, và chọn màu dương nhỏ nhất hợp lệ với các đỉnh đã tô. \textbf{Tối ưu được xác nhận khi cận dưới và cận trên bằng nhau}.
 
-\subsection{SAT nhiều lần và incremental SAT}
+\subsection{Giới thiệu chung về các mô hình}
+SAT biểu diễn lựa chọn màu hoặc ngưỡng bằng biến Boolean, chuyển BCP$(k)$ thành công thức dạng chuẩn hội (CNF) và tìm tối ưu qua nhiều ngưỡng. MIP dùng biến chọn màu 0--1 cùng mục tiêu và ràng buộc tuyến tính. CP khai báo biến màu nguyên cùng quan hệ khoảng cách. CP-SAT kết hợp biến màu nguyên với biến Boolean chọn hướng trên cạnh. Các mô hình đều bảo toàn ràng buộc BCP, nhưng cung cấp cấu trúc khác nhau cho bộ giải \cite{faber2024,malaguti2010}.
 
-Cả hai cơ chế dùng chung khung tìm kiếm ở Thuật toán~\ref{alg:search}. Ở \emph{SAT nhiều lần} (repeated), mỗi ngưỡng $k$ dựng một CNF mới trên miền $\{1,\dots,k\}$ và một solver MiniSat22 mới \cite{minisat2003}, nên trạng thái solver (learned clauses, hoạt động biến) bị mất giữa các ngưỡng. Ở \emph{incremental SAT}, CNF được dựng \emph{một lần} trên miền $\{1,\dots,U_0\}$ và solver được giữ nguyên; mỗi ngưỡng $k$ được áp đặt bằng assumptions tạm thời: Pairwise dùng $\neg x_{v,i}$ với mọi $v$ và $i>k$ ($n(U_0-k)$ literal), Order và Hybrid dùng $y_{v,k}$ với mọi $v$ ($n$ literal). Vì assumptions không trở thành clause vĩnh viễn, cùng một solver có thể thử lại một ngưỡng lớn hơn, điều mà tìm kiếm nhị phân cần.
-
-Incremental tiết kiệm việc dựng lại và giữ trạng thái solver, nhưng mỗi lời gọi phải làm việc trên miền $U_0$ lớn hơn miền $k$ của repeated. Đây là một đánh đổi cần đo (Mục~\ref{sec:rq2}), không phải một định lý rằng incremental luôn nhanh hơn.
-
-\begin{algorithm}[htbp]
-\caption{Tìm kiếm ngưỡng cho BCP với SAT (descending hoặc binary)}\label{alg:search}
-\begin{algorithmic}[1]
-\Require Đồ thị $G$, encoding $\mathcal{E}$, cơ chế (repeated/incremental), chiến lược (descending/binary), ngân sách $T=90$\,s
-\State $c^\ast\gets$ nghiệm tham lam; $U\gets K(c^\ast)$; $L\gets\max_{e} w(e)+1$
-\If{incremental} dựng $\mathcal{E}(G,U_0)$ và một solver $S$ \EndIf
-\While{$L<U$}
-  \State $k\gets U-1$ (descending) \textbf{hoặc} $k\gets\lfloor (L+U-1)/2\rfloor$ (binary)
-  \If{repeated} dựng $\mathcal{E}(G,k)$ và solver mới $S$; $A\gets\emptyset$ \Else\ $A\gets$ assumptions giới hạn ở $k$ \EndIf
-  \State $r\gets S.\textsc{solve}(A)$ với phần ngân sách còn lại \Comment{cộng dồn thời gian build và solve}
-  \If{$r=$ SAT} $c\gets$ giải mã; kiểm tra độc lập; $c^\ast\gets c$; $U\gets K(c)$ \Comment{$K(c)\le k$ có thể nhỏ hơn $k$}
-  \ElsIf{$r=$ UNSAT} $L\gets k+1$
-  \Else\ \Return (TIMEOUT, $c^\ast$, $U$, $L$) \Comment{unknown không nâng $L$}
-  \EndIf
-\EndWhile
-\State \Return (OPTIMAL, $c^\ast$, $U$, $L$)
-\end{algorithmic}
-\end{algorithm}
-\FloatBarrier
-
-Trường \texttt{num\_sat\_calls} đếm số bài toán quyết định đã gọi trong một lượt. Ít lời gọi hơn không đồng nghĩa ít thời gian hơn, vì một ngưỡng khó có thể chiếm gần toàn bộ ngân sách. Seed của SAT chỉ điều khiển cực tính khởi tạo của biến (qua \texttt{set\_phases}); MiniSat22 không được gọi với một API random seed riêng.
-
-\subsection{Mở rộng: encoding Hybrid và tìm kiếm nhị phân}
-
-\textbf{Hybrid} dùng đồng thời $x_{v,i}$ và $y_{v,i}$, nối với nhau bằng channeling $x_{v,i}\leftrightarrow (y_{v,i}\wedge\neg y_{v,i-1})$ dưới dạng ba clause
-\begin{equation}\label{eq:channel}
-\neg x_{v,i}\vee y_{v,i},\qquad \neg x_{v,i}\vee\neg y_{v,i-1},\qquad x_{v,i}\vee\neg y_{v,i}\vee y_{v,i-1},
-\end{equation}
-cùng clause đơn điệu \eqref{eq:order}. Tính đơn điệu của $y$ suy ra đúng một $x_{v,i}$ đúng nên không cần AMO pairwise. Clause cạnh chỉ còn ba literal: $\neg x_{u,i}\vee y_{v,i-w}\vee\neg y_{v,i+w-1}$. Hybrid có $nk+n(k-1)$ biến, gần gấp đôi Order, đổi lại clause cạnh ngắn hơn. Ý tưởng kết hợp biến gán và biến thứ tự đã có trong \cite{faber2024}.
-
-\textbf{Tìm kiếm nhị phân} chọn ngưỡng giữa khoảng chưa quyết định, $k=\lfloor (L+U-1)/2\rfloor$, chỉ trong chế độ incremental vì nó cần nới lại ngưỡng sau một kết quả UNSAT. Nó giảm số ngưỡng phải thử nhưng các ngưỡng thấp gần $L$ thường khó; một lần UNSAT hoặc unknown ở đó có thể tốn nhiều thời gian trước khi nghiệm được cải thiện.
-
-Bảng~\ref{tab:configs} liệt kê 13 cấu hình. RD, ID và IB là ba cách phối hợp cơ chế và chiến lược, không phải ba solver khác nhau; binary search ở đây cũng không phải binary encoding cho AMO.
-
-\begin{table}[width=\linewidth,cols=4,pos=htbp]
-\caption{Mười ba cấu hình được đánh giá. Tám dòng đầu thực hiện yêu cầu gốc; năm dòng cuối là mở rộng của nhóm.}\label{tab:configs}
-\centering\small
-\begin{tabular}{@{}llll@{}}
-\toprule
-Mã & Mô hình / encoding & Cơ chế và tìm kiếm & Vai trò\\
-\midrule
+Trong Bảng~\ref{tab:configs}, P, O, H lần lượt là Pairwise, Order và Hybrid. RD dựng lại bộ giải và giảm dần ngưỡng, ID giữ bộ giải và giảm dần, IB giữ bộ giải và tìm nhị phân. Bốn cấu hình CP/MIP là đối chứng. Các phép so trong nhóm SAT giữ nguyên những thành phần còn lại để khảo sát mã hóa, cách quản lý bộ giải hoặc cách chọn ngưỡng.
+\begin{reporttable}{Các cấu hình mô hình và bộ giải}{tab:configs}{Tám dòng đầu gồm bốn cấu hình SAT gốc và bốn đối chứng. Năm dòng cuối đánh giá Hybrid hoặc tìm kiếm nhị phân.}
+\begin{tabular}{|l|l|l|l|}
+\hline
+Mã & Mô hình / mã hóa & Cơ chế và tìm kiếm & Vai trò\\
+\hline
 \cfg{P-RD} & Pairwise & Repeated, descending & Gốc\\
 \cfg{P-ID} & Pairwise & Incremental, descending & Gốc\\
 \cfg{O-RD} & Order & Repeated, descending & Gốc\\
 \cfg{O-ID} & Order & Incremental, descending & Gốc\\
-\cfg{CP} & Biến nguyên, $|c_u-c_v|\ge w$ & IBM CP Optimizer & Baseline\\
-\cfg{CM} & Assignment MIP & IBM CPLEX MIP & Baseline\\
-\cfg{GM} & Cùng assignment MIP & Gurobi & Baseline\\
-\cfg{CS} & Biến nguyên, biến hướng cạnh & OR-Tools CP-SAT & Baseline\\
-\midrule
+\cfg{CP} & Biến nguyên, $|c_u-c_v|\ge w$ & IBM CP Optimizer & Đối chứng\\
+\cfg{CM} & MIP chọn màu & IBM CPLEX MIP & Đối chứng\\
+\cfg{GM} & Cùng MIP chọn màu & Gurobi & Đối chứng\\
+\cfg{CS} & Biến nguyên, biến hướng cạnh & OR-Tools CP-SAT & Đối chứng\\
+\hline
 \cfg{H-RD} & Hybrid & Repeated, descending & Mở rộng\\
 \cfg{H-ID} & Hybrid & Incremental, descending & Mở rộng\\
 \cfg{P-IB} & Pairwise & Incremental, binary & Mở rộng\\
 \cfg{O-IB} & Order & Incremental, binary & Mở rộng\\
 \cfg{H-IB} & Hybrid & Incremental, binary & Mở rộng\\
-\bottomrule
+\hline
 \end{tabular}
-\end{table}
+\end{reporttable}
+
 \FloatBarrier
+\Needspace{14\baselineskip}
+\subsection{Bộ dữ liệu GEOM}
+Bộ dữ liệu gồm 33 đồ thị GEOM của COLOR02, có 20--120 đỉnh, thuộc ba họ GEOM, GEOMa và GEOMb \cite{color02}. Mỗi họ có một đồ thị tại từng cỡ 20, 30, \ldots, 120. Bảng~\ref{tab:input} ghi đặc trưng đầu vào, với mật độ bằng $2m/[n(n-1)]$.
+\begin{reporttable}[H]{Đặc trưng của 33 đồ thị COLOR02 GEOM}{tab:input}{Các khoảng ghi giá trị nhỏ nhất và lớn nhất trong họ. Trên cả ba họ, trọng số lớn nhất bằng 9 và $L_0=10$.}
+\input{tables/tab_input.tex}
+\end{reporttable}
 
-%% ===================================================================
-\section{Các phương pháp đối chứng}\label{sec:baselines}
+Các tệp \texttt{.col} được chuyển sang JSON, bỏ cạnh tự khuyên và trọng số đỉnh của biến thể nhiều màu, đổi chỉ số đỉnh về 0 và chuẩn hóa cạnh vô hướng. Trọng số các cạnh còn lại được giữ. Mã băm SHA-256 dùng để đối chiếu tệp đồ thị với bản ghi kết quả. Cả 33 đồ thị đều có trọng số lớn nhất bằng 9 nên $L_0=10$.
 
-\subsection{Mô hình MIP với CPLEX và Gurobi}
+GEOM có mật độ khoảng 0,100--0,115, thấp hơn hai họ có hậu tố a và b, khoảng 0,168--0,215. Miền màu ban đầu cũng thay đổi giữa các họ, với $U_0$ lớn nhất là 70 ở GEOM, 112 ở GEOMa và 110 ở GEOMb. \textbf{Số đỉnh, mật độ và miền màu cùng ảnh hưởng đến kích thước mô hình}. Vì các đặc trưng này cùng thay đổi, phân tích theo nhóm mô tả xu hướng trên bộ GEOM đã chọn. Phụ lục~\ref{app:tables} lưu số liệu từng đồ thị, còn gói nguồn giữ đủ 33 đầu vào để tái phân tích.
 
-Hai engine MIP nhận \emph{cùng} một mô hình assignment. Với $U=U_0$, biến nhị phân $x_{v,i}$ ($1\le i\le U$) và biến nguyên $K\in[L_0,U]$:
+
+\FloatBarrier
+\section{Mô hình SAT và các phương pháp giải}\label{sec:sat}
+\subsection{Biểu diễn BCP bằng SAT}
+SAT tìm một phép gán đúng hoặc sai làm thỏa công thức Boolean. Một literal là biến Boolean hoặc phủ định của biến đó. Mệnh đề (clause) là phép hoặc của các literal, còn công thức dạng chuẩn hội (conjunctive normal form, CNF) là phép và của các mệnh đề. Ký hiệu $\neg$, $\vee$ và $\wedge$ lần lượt chỉ phủ định, hoặc và và. Một CNF khả thỏa khi tồn tại phép gán làm mọi mệnh đề đúng.
+
+Với đồ thị $G$ và ngưỡng $k$, mã hóa $\mathcal E$ tạo công thức $F_{\mathcal E}(G,k)$. Công thức phải bảo toàn bài toán quyết định:
+\begin{equation}\label{eq:sat-equivalence}
+ F_{\mathcal E}(G,k)\ \text{khả thỏa}
+ \quad\Longleftrightarrow\quad
+ \exists c:V\to\{1,\dots,k\}\ \text{thỏa các ràng buộc BCP}.
+\end{equation}
+Chiều thuận bảo đảm phép gán SAT giải mã được thành phép tô hợp lệ. Chiều ngược bảo đảm mỗi phép tô hợp lệ đều biểu diễn được trong công thức. Chứng minh cho Pairwise và Order nằm ở Phụ lục~\ref{app:proof}.
+
+Chương trình dựng CNF, gọi MiniSat22 qua PySAT rồi giải mã kết quả \cite{minisat2003,pysat2018}. SAT là kết quả khả thỏa, UNSAT là kết quả đã chứng minh vô nghiệm. Lời gọi bị ngắt trước khi quyết định xong được xem là chưa có kết luận. \textbf{Mọi nghiệm SAT sau giải mã đều được kiểm tra lại trên đồ thị gốc}, gồm miền màu, khoảng cách trên từng cạnh và giá trị mục tiêu.
+
+\subsection{Mã hóa}
+Ba mã hóa được triển khai cùng dùng miền $\{1,\dots,k\}$. Pairwise biểu diễn trực tiếp lựa chọn màu, Order biểu diễn quan hệ giữa màu và ngưỡng, còn Hybrid liên kết hai cách biểu diễn này.
+
+\subsubsection{Mã hóa Pairwise}
+Đặt $x_{v,i}$ đúng khi đỉnh $v$ nhận màu $i$. Mỗi đỉnh cần ít nhất một lựa chọn đúng (at-least-one, ALO) và nhiều nhất một lựa chọn đúng (at-most-one, AMO). Với mỗi cạnh, cấm mọi cặp màu có độ chênh dưới trọng số:
 \begin{align}
-\min\ & K \label{eq:mip-obj}\\
-\text{s.t.}\ & \textstyle\sum_{i=1}^{U} x_{v,i}=1 && \forall v\in V \label{eq:mip-one}\\
-& \textstyle\sum_{i=1}^{U} i\,x_{v,i}\le K && \forall v\in V \label{eq:mip-k}\\
-& \textstyle x_{u,i}+\sum_{j:\,|i-j|<w(u,v)} x_{v,j}\le 1 && \forall (u,v)\in E,\ 1\le i\le U. \label{eq:mip-edge}
+ &\bigvee_{i=1}^{k}x_{v,i} && \forall v\in V,\label{eq:alo}\\
+ &\neg x_{v,i}\vee\neg x_{v,j}
+ &&\forall v\in V,\ 1\le i<j\le k,\label{eq:amo}\\
+ &\neg x_{u,i}\vee\neg x_{v,j}
+ &&\forall (u,v)\in E,\ 1\le i,j\le k,\ |i-j|<w(u,v).\label{eq:pw-edge}
 \end{align}
-Do \eqref{eq:mip-one}, tổng trên khoảng xung đột của $v$ trong \eqref{eq:mip-edge} chỉ bằng 0 hoặc 1; nếu $u$ chọn màu $i$ thì cả khoảng đó bị cấm. Vì vậy một bất đẳng thức thay cho toàn bộ các cặp cấm tương ứng mà vẫn giữ cùng tập nghiệm nguyên. Mô hình có $nU+1$ biến và $2n+mU$ ràng buộc. Cả hai engine nhận nghiệm tham lam làm MIP start, một luồng, cùng seed và cùng ngân sách. So sánh CPLEX MIP với Gurobi vì vậy là so sánh hai engine trên cùng mô hình, khác với so sánh SAT--MIP vốn khác cả mô hình. 
+ALO loại trường hợp đỉnh không nhận màu. Các mệnh đề AMO loại việc chọn đồng thời hai màu. Kết hợp hai nhóm, mỗi đỉnh có đúng một $x_{v,i}$ đúng và được giải mã thành $c(v)=i$. Mệnh đề cạnh bảo đảm hai màu đã chọn thỏa khoảng cách yêu cầu.
 
-\textbf{Cách engine MIP giải.} CPLEX và Gurobi đều giải theo branch-and-bound kết hợp mặt cắt (branch-and-cut). Trước hết, bước presolve rút gọn mô hình: cố định các biến có giá trị xác định, bỏ ràng buộc thừa và siết hệ số. Sau đó engine giải LP relaxation, tức là bỏ điều kiện nguyên $x_{v,i}\in\{0,1\}$ để được một bài toán quy hoạch tuyến tính; giá trị tối ưu của nó là một cận dưới cho $K$. Các mặt cắt (cutting planes) là những bất đẳng thức đúng với mọi nghiệm nguyên nhưng loại bỏ nghiệm phân số hiện tại, được thêm vào để siết relaxation. Khi nghiệm LP vẫn còn phân số, engine chia nhánh trên một biến phân số và giải tiếp hai bài toán con. Cận dưới toàn cục là cận nhỏ nhất trên các nút còn mở; cận trên là nghiệm nguyên tốt nhất, đến từ MIP start, heuristic hoặc một nút có nghiệm nguyên. Engine kết luận tối ưu khi hai cận gặp nhau. Với mô hình assignment cho các bài toán tô màu, tài liệu chỉ ra hai khó khăn điển hình: LP relaxation thường yếu vì nghiệm phân số có thể dàn trọng số của một đỉnh lên nhiều màu, và có nhiều nghiệm tương đương nhau do đối xứng \cite{malaguti2010}; với BCP, ràng buộc khoảng cách loại phần lớn các hoán đổi màu nhưng vẫn còn phép lật $c\mapsto K+1-c$. Đây là cách giải thích phù hợp với việc hai engine MIP có cận dưới thấp trong thực nghiệm (Mục~\ref{sec:rq4}); báo cáo không khẳng định nguyên nhân vì không thu thập log về cận LP, số mặt cắt và số nút.
-
-\subsection{CP Optimizer và CP-SAT}
-
-\textbf{CP Optimizer} dùng biến nguyên $c_v\in[1,U_0]$ và $K\in[L_0,U_0]$, ràng buộc $|c_u-c_v|\ge w$, $c_v\le K$ và mục tiêu $\min K$, với nghiệm tham lam làm điểm khởi đầu và dung sai tối ưu bằng 0. \textbf{OR-Tools CP-SAT} dùng cùng biến nguyên nhưng biểu diễn mỗi ràng buộc khoảng cách bằng một biến Boolean chọn hướng $c_u-c_v\ge w$ hoặc $c_v-c_u\ge w$, cũng nhận gợi ý nghiệm, một worker và cùng seed \cite{ortools}. CP-SAT là một solver lai (lazy clause generation) riêng, không đồng nhất với nhóm cấu hình MiniSat22.
-
-\textbf{Quy ước trạng thái.} OPTIMAL nghĩa là solver hoặc adapter đã xác nhận tối ưu: với SAT là UNSAT hoàn tất tại $U-1$ hoặc $U=L$; với CP/MIP là trạng thái tối ưu gốc của engine với dung sai 0. FEASIBLE (CP/MIP) và TIMEOUT (SAT) đều giữ một nghiệm hợp lệ nhưng chưa có chứng minh. ERROR không phải UNSAT. Cận dưới của CP/MIP được làm tròn lên số nguyên vì mục tiêu nguyên. Validator độc lập kiểm tra mọi màu, mọi cạnh và giá trị mục tiêu của mọi nghiệm được ghi nhận.
-
-%% ===================================================================
-\section{Thiết kế thực nghiệm}\label{sec:design}
-
-\subsection{Dữ liệu và môi trường}
-
-Dữ liệu gồm 33 đồ thị GEOM của COLOR02 \cite{color02}, 20 đến 120 đỉnh, chia ba họ GEOM, GEOMa, GEOMb. Tệp \texttt{.col} được chuyển sang JSON: bỏ cạnh tự khuyên và trọng số đỉnh (chỉ dùng cho multicoloring), chuyển chỉ số đỉnh về 0, chuẩn hóa cạnh vô hướng; checksum từng tệp được lưu trong manifest. Mọi đồ thị có $w_{\max}=9$ nên $L_0=10$. Bảng~\ref{tab:instances} tóm tắt theo họ và cỡ; Bảng~\ref{tab:instances-full} ở Phụ lục~\ref{app:tables} liệt kê từng đồ thị. Các nhãn ``dễ'' hay ``khó'' không được gán cho hậu tố họ; độ khó được đọc từ kết quả.
-
-\begin{table}[width=\linewidth,cols=9,pos=htbp]
-\caption{Bộ 33 đồ thị GEOM theo họ và cỡ $n$. Mật độ $=2m/[n(n-1)]$. ``Đã đóng'' là số đồ thị mà cận dưới tốt nhất bằng nghiệm tốt nhất trong toàn bộ dữ liệu.}\label{tab:instances}
-\centering\small
-\fittable{tables/tab_instance_groups.tex}
-\end{table}
-\FloatBarrier
-
-Thực nghiệm chạy trên một máy Windows (build 10.0.26200) với CPU \texttt{Intel64 Family 6 Model 186}, 20 CPU logic, 14 lõi vật lý và khoảng 31,69\,GiB RAM; Python 3.11.15, PySAT 1.9.dev21 \cite{pysat2018}, OR-Tools 9.15.6755, DOcplex 2.32.264, CPLEX 22.2.0.1 \cite{cplex} và gurobipy 13.0.3 \cite{gurobi}. \todo{Đối chiếu tên thương mại của CPU trước khi nộp.} Mọi cấu hình dùng cùng đồ thị, cùng nghiệm tham lam đầu vào, cùng $L_0$, một worker/luồng và tổng ngân sách tìm kiếm 90\,s mỗi lượt. Thời gian dựng mô hình không bị giới hạn; với repeated, đây là tổng thời gian dựng qua mọi ngưỡng đã thử. Các lượt chạy tuần tự, không song song.
-
-Thực nghiệm gồm năm đợt, mỗi đợt $33\times 13=429$ lượt (Bảng~\ref{tab:runs}), dùng seed 47, 74, 47, 36 và 113. Đây là năm phép đo trên cùng bộ đồ thị với \emph{bốn} seed khác nhau; hai đợt seed 47 giúp quan sát biến thiên của phép đo, không tạo thêm một seed. Đợt đầu chạy một phần trực tiếp trong tiến trình chính, các đợt sau chạy mỗi lượt trong một tiến trình riêng.
-
-\begin{table}[width=\linewidth,cols=9,pos=htbp]
-\caption{Năm đợt đo sau khôi phục. ``Tiến trình riêng'' là số lượt chạy trong tiến trình cô lập.}\label{tab:runs}
-\centering\small
-\fittable{tables/tab_runs.tex}
-\end{table}
-\FloatBarrier
+Pairwise có $nk$ biến, $n$ mệnh đề ALO và $n\binom{k}{2}$ mệnh đề AMO. Số mệnh đề cạnh bằng tổng số cặp màu bị cấm:
+\begin{equation}
+ N_{\rm edge}^{P}=
+ \sum_{(u,v)\in E}\sum_{i=1}^{k}
+ \left|\left\{j\in\{1,\dots,k\}:|i-j|<w(u,v)\right\}\right|.
+\end{equation}
+Mỗi màu $i$ cấm tối đa $2w_{\max}-1$ màu ở đầu còn lại, với $w_{\max}$ là trọng số lớn nhất. Tổng chi phí biểu diễn có bậc $O(nk^2+mkw_{\max})$. \textbf{Nhóm AMO tăng bậc hai theo miền màu}, nên công thức có thể tốn nhiều thời gian dựng khi $k$ lớn. Ký hiệu $O(f)$ mô tả chặn trên bậc tăng trưởng theo $f$.
 
 \FloatBarrier
-\subsection{Tiêu chí đánh giá}
+\subsubsection{Mã hóa Order}
+Order dùng biến $y_{v,i}$ đúng khi $c(v)\le i$, với $1\le i<k$ \cite{tamura2009}. Quy ước $y_{v,i}=\bot$ khi $i\le0$ và $y_{v,i}=\top$ khi $i\ge k$, trong đó $\bot$ và $\top$ là hằng sai và đúng. Các ngưỡng phải đơn điệu:
+\begin{equation}\label{eq:order}
+ \neg y_{v,i}\vee y_{v,i+1},
+ \qquad v\in V,\quad 1\le i\le k-2.
+\end{equation}
+Điều kiện này buộc một ngưỡng đã đúng thì mọi ngưỡng lớn hơn cũng đúng. Khi thêm hai hằng biên, dãy có đúng một vị trí chuyển từ sai sang đúng. Màu của đỉnh là ngưỡng đúng đầu tiên, kể cả ngưỡng hằng $k$. Vì vậy, chuỗi ngưỡng đã xác định duy nhất một màu.
 
-Với mỗi lượt, $U$ là giá trị nghiệm (trường \texttt{objective}, đã qua validator) và $L=\lceil\texttt{best\_bound}\rceil$ là cận dưới được chứng nhận (không nhỏ hơn $L_0$). Gọi $B(g)$ là $U$ tốt nhất trên đồ thị $g$ qua mọi cấu hình và mọi đợt. Báo cáo dùng các chỉ số sau.
-\begin{itemize}
-\item \textbf{Số lượt OPTIMAL} trên 165 lượt mỗi cấu hình (33 đồ thị $\times$ 5 đợt). Đây là chỉ số chính cho phương pháp chính xác.
-\item \textbf{$\Gapref=100\,(U-B)/B$}: chất lượng nghiệm tương đối so với nghiệm tốt nhất đã biết. $B$ có thể chưa phải tối ưu; $\Gapref=0$ chỉ có nghĩa là khớp tham chiếu.
-\item \textbf{$\Gapcert=100\,(U-L)/U$}: khoảng cận mà chính lượt đó đã chứng nhận. $\Gapcert=0$ khi và chỉ khi lượt đó đóng được khoảng cận.
-\item \textbf{Thời gian}: \texttt{solve\_time\_s} (với SAT là tổng các lời gọi), \texttt{build\_time\_s} và tổng build+solve. Đây là thời gian trôi qua, không phải CPU time; wall time có thể vượt 90\,s vì build không bị giới hạn.
-\item \textbf{Kích thước mô hình} (số biến, số clause) và \textbf{số lời gọi SAT}.
-\end{itemize}
-Báo cáo không đo peak RSS nên không đưa ra kết luận về bộ nhớ; số clause chỉ là chỉ báo kích thước.
+Với cạnh $(u,v)$ trọng số $w$, nếu $c(u)=i$ thì $c(v)\le i-w$ hoặc $c(v)\ge i+w$. Điều kiện $c(u)=i$ tương đương $y_{u,i}\wedge\neg y_{u,i-1}$. Hai phía hợp lệ của màu $v$ lần lượt là $y_{v,i-w}$ và $\neg y_{v,i+w-1}$. Chuyển thành CNF được
+\begin{equation}\label{eq:order-edge}
+ \neg y_{u,i}\vee y_{u,i-1}\vee y_{v,i-w}\vee\neg y_{v,i+w-1},
+ \quad (u,v)\in E,\quad 1\le i\le k.
+\end{equation}
+Nếu $u$ không mang màu $i$, một trong hai literal đầu làm mệnh đề đúng. Nếu $u$ mang màu $i$, mệnh đề buộc màu của $v$ nằm ngoài khoảng bị cấm. Các ngưỡng ngoài miền được thay bằng hằng trước khi lưu công thức.
 
-\subsection{Quy trình đo và xử lý kết quả}
+Với $k\ge2$, Order có $n(k-1)$ biến, $n(k-2)$ mệnh đề đơn điệu và $mk$ mệnh đề cạnh, mỗi mệnh đề cạnh có tối đa bốn literal. Khi miền quá nhỏ gây mâu thuẫn, cài đặt dùng hai mệnh đề đơn vị đối nhau. \textbf{Chi phí biểu diễn tăng tuyến tính theo $k$, ở bậc $O(k(n+m))$}. RQ1 kiểm tra liệu độ gọn này đi cùng cải thiện thời gian và khả năng chứng minh tối ưu hay không.
 
-\textbf{Hai tập dữ liệu.} Chất lượng nghiệm và số lượt OPTIMAL dùng đủ $33\times5=165$ lượt mỗi cấu hình. Thời gian dùng 25 đồ thị $\times$ 5 đợt $=125$ lượt mỗi cấu hình, vì 24 lượt khôi phục của tám đồ thị (GEOM70a, GEOM70b, GEOM80b, GEOM90a, GEOM90b, GEOM100a, GEOM110b, GEOM120b) được chạy lại bằng MiniSat22 trên Linux (WSL2). Các lượt đó vẫn hợp lệ về nghiệm nhưng không được trộn vào thời gian Windows; tám đồ thị bị loại khỏi \emph{mọi} cấu hình và mọi đợt để các so sánh thời gian dùng cùng một tập.
+\subsubsection{Mã hóa Hybrid}
+Hybrid dùng đồng thời biến chọn màu $x$ và biến ngưỡng $y$, dựa trên hướng kết hợp gán và thứ tự trong mô hình tô màu \cite{faber2024}. Chuỗi $y$ thỏa \eqref{eq:order}, còn hai nhóm biến được nối bởi $x_{v,i}\leftrightarrow(y_{v,i}\wedge\neg y_{v,i-1})$. Quan hệ liên kết có ba mệnh đề:
+\begin{equation}\label{eq:channel}
+ \neg x_{v,i}\vee y_{v,i},\qquad
+ \neg x_{v,i}\vee\neg y_{v,i-1},\qquad
+ x_{v,i}\vee\neg y_{v,i}\vee y_{v,i-1}.
+\end{equation}
+Hai mệnh đề đầu buộc màu được chọn phù hợp với ngưỡng. Mệnh đề thứ ba bảo đảm ngưỡng xác định màu nào thì biến chọn màu đó phải đúng. Các hằng biên được xử lý như Order. Mệnh đề cạnh được viết thành
+\begin{equation}\label{eq:hybrid-edge}
+ \neg x_{u,i}\vee y_{v,i-w}\vee\neg y_{v,i+w-1}.
+\end{equation}
+Hybrid có $nk+n(k-1)$ biến. Với $k\ge2$, mỗi đỉnh thêm $3k-2$ mệnh đề liên kết sau xử lý biên. Liên kết hai chiều bảo đảm cách giải mã theo $x$ và $y$ thống nhất, còn \eqref{eq:hybrid-edge} kiểm tra khoảng cách. \textbf{Hybrid rút ngắn mệnh đề cạnh xuống tối đa ba literal nhưng thêm biến và liên kết}. RQ3a đánh giá sự đánh đổi này trên cùng các chế độ chạy.
 
-\textbf{Khôi phục.} 43 lượt được chạy lại: 24 do crash và 19 do máy rơi vào trạng thái ngủ trong lúc đo. Các dòng cũ được giữ trong lịch sử khôi phục, không sửa thời gian cũ; bộ dữ liệu được chọn không còn lượt ERROR. Đây là tỷ lệ sau khôi phục, không phải cam kết rằng solver chưa từng crash. Repo chưa lưu chứng minh UNSAT (ví dụ DRAT) để kiểm tra độc lập; validator kiểm tra nghiệm và tính nhất quán giữa cận và trạng thái.
+\FloatBarrier
+\subsection{Từ bài toán quyết định đến tối ưu hóa}
+Chương trình lưu nghiệm khả thi tốt nhất đang có, gọi là incumbent, cùng giá trị $U$ của nó. Cận dưới $L$ là giá trị đã biết chắc không vượt quá tối ưu. Hai cận duy trì
+\begin{equation}\label{eq:bound-invariant}
+ L\le K^\ast\le U.
+\end{equation}
+Khởi đầu dùng cận $L_0$ và nghiệm tham lam giá trị $U_0$. Khi thử ngưỡng $k$, kết quả SAT cung cấp một phép tô $c$ để cập nhật $U=K(c)\le k$. Kết quả UNSAT loại mọi giá trị không vượt $k$, nên cập nhật $L=k+1$. \textbf{Lời gọi chưa có kết luận giữ nguyên cận dưới}. Chương trình dừng với OPTIMAL khi $L=U$, hoặc trả nghiệm và hai cận đang giữ khi hết giờ.
 
-\textbf{Lỗi crash của MiniSat22 trên Windows.} Cả 24 lượt phải chạy lại trên Linux đều do cùng một loại lỗi: tiến trình giải dừng đột ngột với mã \texttt{0xC0000005} (access violation) bên trong phần mã C của MiniSat22 mà PySAT gọi tới. Lỗi chỉ xuất hiện ở các cấu hình Order và Hybrid (8 lượt \cfg{H-IB}, 5 lượt \cfg{O-RD}, mỗi cấu hình \cfg{H-ID}, \cfg{O-ID}, \cfg{H-RD} 3 lượt, \cfg{O-IB} 2 lượt), không có ở Pairwise hay ở các baseline; theo đợt lần lượt là 4, 2, 6, 4 và 8 lượt, rải trên tám đồ thị của danh sách loại ở trên. Lỗi không phản ánh độ khó của bài toán. Ví dụ, ô GEOM70b $\times$ \cfg{H-IB} được chứng minh tối ưu với $K=47$ sau 6 lời gọi SAT và 0,8--1,8\,s ở bốn đợt đầu, nhưng crash sau 1,2\,s ở đợt 5 (seed 113); chạy lại cùng MiniSat22 trên Linux cho đúng $K=47$ sau 6 lời gọi. Lỗi cũng không đến từ CNF: một encoding sai sẽ làm solver trả về nghiệm hoặc kết quả UNSAT sai chứ không làm tiến trình sập, và mọi nghiệm được ghi nhận đều qua validator. Dữ liệu cho thấy lỗi phụ thuộc phần lớn vào seed: cả bốn ô bị crash ở đợt 1 đều crash lại ở đợt 3 (cùng seed 47), và có ô lặp lại ở ba đợt (GEOM100a $\times$ \cfg{H-ID}, GEOM80b $\times$ \cfg{H-IB}). Điều này phù hợp với việc cực tính khởi tạo theo seed đưa solver vào cùng một đường tìm kiếm chạm lỗi. Tuy vậy, đợt 3 có thêm hai ô crash mà đợt 1 không có, nên lỗi không hoàn toàn tất định. Nhóm không xác định được nguyên nhân gốc bên trong MiniSat22. Sau khi chạy lại, 14 lượt OPTIMAL và 10 lượt TIMEOUT. Chỉ một lượt crash cũng đủ để loại cả đồ thị khỏi tập runtime; GEOM70b bị loại vì đúng một lượt crash ở đợt 5.
+Giảm dần chọn $k=U-1$ để cải thiện nghiệm hiện tại. Nhị phân chọn ngưỡng gần giữa khoảng chưa xác định. Cả hai dùng cùng quy tắc cập nhật cận ở Thuật toán~\ref{alg:search}. Cách dựng công thức và tái sử dụng bộ giải được trình bày ở Mục~\ref{sec:sat-methods}.
+\begin{algorithm}[H]
+\small
+\caption{Tìm giá trị tối ưu BCP qua các bài toán quyết định}\label{alg:search}
+\begin{algorithmic}[1]
+\Require Đồ thị $G$, mã hóa $\mathcal E$, cơ chế thực thi, chiến lược chọn ngưỡng, hạn giải $T$
+\State $c^\ast\gets$ nghiệm tham lam; $U_0\gets K(c^\ast)$; $U\gets U_0$; $L\gets L_0$
+\State $t_{\rm solve}\gets0$; $S\gets$ chưa khởi tạo
+\While{$L<U$}
+ \If{$t_{\rm solve}\ge T$} \State \Return (TIMEOUT, $c^\ast$, $L$, $U$) \EndIf
+ \State Chọn $k=U-1$ hoặc $k=\lfloor(L+U-1)/2\rfloor$
+ \If{Repeated}
+   \State Dựng $F_{\mathcal E}(G,k)$ và bộ giải mới $S$; $A\gets\emptyset$
+ \Else
+   \If{$S$ chưa khởi tạo} \State Dựng $F_{\mathcal E}(G,U_0)$ và bộ giải $S$ \EndIf
+   \State $A\gets$ các giả thiết giới hạn màu không vượt $k$
+ \EndIf
+ \State Gọi $S$ với $A$ trong hạn $T-t_{\rm solve}$; cộng thời gian gọi vào $t_{\rm solve}$
+ \If{SAT} \State Giải mã, kiểm tra $c$; $c^\ast\gets c$; $U\gets K(c)$
+ \ElsIf{UNSAT} \State $L\gets k+1$
+ \Else \State \Return (TIMEOUT, $c^\ast$, $L$, $U$)
+ \EndIf
+\EndWhile
+\State \Return (OPTIMAL, $c^\ast$, $L$, $U$)
+\end{algorithmic}
+\end{algorithm}
 
-\textbf{So sánh theo cặp.} Mỗi so sánh ghép hai cấu hình $A$, $B$ trên cùng đồ thị và cùng đợt (165 cặp). Báo cáo đếm số cặp $A$ tốt hơn / bằng / kém $B$ ($+/=/-$) lần lượt theo: (i) trạng thái OPTIMAL; (ii) giá trị $U$; (iii) thời gian solve, \emph{chỉ} trên các cặp cả hai cùng OPTIMAL trong tập runtime, coi là bằng nhau khi chênh lệch tương đối không quá 10\%. Tỉ số $\mathrm{GM}(t_B/t_A)$ là trung bình nhân của $t_B/t_A$ trên chính các cặp đó, với sàn 0,01\,s; giá trị lớn hơn 1 nghĩa là $A$ nhanh hơn. Một lượt chưa OPTIMAL sau 90\,s là chưa chứng minh xong trong ngân sách, không biết cần bao lâu để xong; vì vậy báo cáo không bỏ các lượt đó khi tính số lượt OPTIMAL và gap, và chỉ so thời gian trên giao các cặp cùng OPTIMAL, có nêu kích thước giao.
+Mỗi lời gọi hoàn tất làm giảm $U$ hoặc tăng $L$ mà vẫn bảo toàn \eqref{eq:bound-invariant}. Khi hai cận gặp nhau, nghiệm đang lưu được xác nhận là tối ưu. Nếu bị ngắt trước thời điểm đó, khoảng $[L,U]$ cho biết miền giá trị tối ưu còn chưa xác định. \textbf{Kết quả cuối cần được đọc cùng cả nghiệm và cận dưới.}
 
-\textbf{Biểu đồ.} Mọi hình được vẽ bằng thư viện cnsplots \cite{cnsplots} từ dữ liệu thô, qua hai script \texttt{report/paper/analysis/analyze.py} và \texttt{figures.py}. Đường cactus chỉ dùng các lượt đã OPTIMAL trong tập runtime; trục thời gian là solve time.
+\FloatBarrier
+\subsection{Các phương pháp SAT}\label{sec:sat-methods}
+Repeated và Incremental quy định cách quản lý công thức và trạng thái bộ giải. Binary quy định cách chọn ngưỡng tiếp theo. Trong bộ đo, RD và ID cùng giảm dần ngưỡng, còn IB kết hợp Incremental với Binary.
 
-%% ===================================================================
+\subsubsection{SAT nhiều lần}
+Ở SAT nhiều lần (Repeated SAT), mỗi ngưỡng $k$ tạo một CNF trên miền $\{1,\dots,k\}$ và một MiniSat22 mới. Khi chuyển ngưỡng, chương trình giải phóng bộ giải cũ, dựng lại mệnh đề và khởi tạo bộ giải. Trong RD, ngưỡng tiếp theo là $U-1$.
+
+Miền nhỏ dần làm công thức các lần sau có thể gọn hơn, nhưng các ràng buộc chung phải được tạo lại và trạng thái tìm kiếm cũ cũng mất. \textbf{Chi phí dựng của Repeated là tổng chi phí qua mọi ngưỡng}. Nếu lời gọi tại $U-1$ trả UNSAT, cận dưới tăng thành $U$ và tối ưu được xác lập. Nếu bị ngắt ở ngưỡng đó, cận dưới có thể vẫn thấp dù nghiệm đã được cải thiện qua nhiều lần trước.
+
+\subsubsection{Incremental SAT}
+Incremental dựng CNF một lần trên miền $\{1,\dots,U_0\}$ rồi giữ cùng một bộ giải. Mỗi ngưỡng $k$ được áp bằng các giả thiết tạm thời (assumptions), chỉ có hiệu lực trong lời gọi đang thực hiện:
+\begin{align}
+ A_P(k)&=\{\neg x_{v,i}:v\in V,\ k<i\le U_0\},\label{eq:assumptions-p}\\
+ A_O(k)&=\{y_{v,k}:v\in V\},\qquad k<U_0.\label{eq:assumptions-o}
+\end{align}
+Pairwise cấm các màu lớn hơn $k$. Order áp điều kiện màu không vượt $k$, còn Hybrid dùng cùng giả thiết ngưỡng như Order. Khi $k=U_0$, tập giả thiết rỗng. Công thức nền và bộ giải được giữ giữa các lời gọi, cho phép tái sử dụng thông tin tìm kiếm \cite{minisat2003,pysat2018}.
+
+Trong ID, ngưỡng vẫn là $U-1$ như RD. So RD với ID vì thế kiểm tra tác động của cách thực thi khi giữ nguyên quy tắc tìm ngưỡng. \textbf{Incremental tránh dựng lại, nhưng các lời gọi vẫn làm việc trên công thức miền $U_0$}. RQ2 xét Build, Solve và Total để đánh giá đồng thời hai tác động này.
+
+\subsubsection{Tìm kiếm nhị phân}
+Binary chọn $k=\lfloor(L+U-1)/2\rfloor$, trong đó $\lfloor a\rfloor$ là số nguyên lớn nhất không vượt $a$. SAT hạ cận trên về nghiệm được tìm, còn UNSAT nâng cận dưới lên $k+1$. Mỗi lời gọi hoàn tất loại một phần khoảng chưa xác định, nhưng thời gian quyết định ở các ngưỡng có thể khác nhau đáng kể. \textbf{Ít lời gọi hơn chưa bảo đảm tổng thời gian thấp hơn hoặc nghiệm tốt hơn}.
+
+Repeated cũng có thể dùng Binary bằng cách dựng CNF mới ở từng ngưỡng. Trong thực nghiệm, Binary được triển khai với Incremental thành IB. Các giả thiết tạm thời cho phép tăng lại ngưỡng sau UNSAT mà vẫn dùng công thức nền. So ID với IB giữ nguyên mã hóa và cơ chế tái sử dụng bộ giải, qua đó đánh giá riêng cách chọn ngưỡng.
+
+Các cấu hình SAT dùng MiniSat22 qua PySAT và một luồng. Hạt giống ngẫu nhiên (seed) điều khiển cực tính khởi tạo, tức giá trị đúng hoặc sai được ưu tiên ban đầu, qua \texttt{set\_phases}. Các phép tô được kiểm tra độc lập sau giải mã. Chứng minh mô hình và kiểm thử đồ thị nhỏ được lưu cùng gói nguồn. Bộ đo chưa có chứng thư để kiểm tra độc lập từng kết luận UNSAT, nên việc xác nhận tối ưu dựa trên kết luận của bộ giải và tính nhất quán giữa nghiệm với cận.
+
+
+\FloatBarrier
+\section{Mô hình quy hoạch nguyên với CPLEX và Gurobi}\label{sec:baselines}
+\FloatBarrier
+\subsection{Biến và ràng buộc}
+Mô hình MIP của BCP dùng biến chọn màu nhị phân và biến mục tiêu nguyên cùng các ràng buộc tuyến tính. CPLEX và Gurobi được dùng để giải cùng một mô hình \cite{cplex,gurobi}.
+
+Giữ miền màu từ 1 đến cận tham lam $U_0$. Đặt $U=U_0$, tạo biến nhị phân $x_{v,i}$ cho mỗi cặp đỉnh--màu và biến nguyên $K\in[L_0,U]$. Biến $x_{v,i}=1$ biểu thị chọn màu $i$ cho $v$. Mô hình là
+\begin{align}
+ \min\quad &K,\label{eq:mip-obj}\\
+ &\sum_{i=1}^{U}x_{v,i}=1 &&\forall v\in V,\label{eq:mip-one}\\
+ &\sum_{i=1}^{U}i\,x_{v,i}\le K &&\forall v\in V,\label{eq:mip-k}\\
+ &x_{u,i}+\sum_{\substack{1\le j\le U\\|i-j|<w(u,v)}}x_{v,j}\le1
+ &&\forall (u,v)\in E,\ 1\le i\le U.\label{eq:mip-edge}
+\end{align}
+Đẳng thức \eqref{eq:mip-one} chọn đúng một màu tại mỗi đỉnh. Vì các biến là nhị phân, tổng có trọng số trong \eqref{eq:mip-k} chính là màu được chọn. \textbf{Cực tiểu hóa $K$ dưới các điều kiện này xác định màu lớn nhất nhỏ nhất có thể dùng.}
+
+Ràng buộc \eqref{eq:mip-edge} gộp các màu không tương thích với màu $i$ của đầu $u$. Khi $x_{u,i}=1$, tổng phía đỉnh $v$ phải bằng 0, loại toàn bộ các màu cách $i$ dưới trọng số cạnh. Khi $x_{u,i}=0$, tổng đó không vượt 1 do điều kiện đúng một màu tại $v$. Như vậy ràng buộc gộp bảo toàn chính xác các tổ hợp nguyên hợp lệ.
+
+\textbf{Mô hình bảo toàn chính xác các phép tô hợp lệ}. Một phép tô tạo nghiệm nhị phân bằng cách đặt biến ứng với màu được chọn bằng 1. Theo chiều ngược, điều kiện đúng một màu cùng các bất đẳng thức cạnh bảo đảm nghiệm nguyên giải mã được thành phép tô BCP.
+
+Mô hình có $nU+1$ biến và $2n+mU$ ràng buộc. Hai nhóm đầu đóng góp mỗi nhóm $n$ ràng buộc, còn mỗi cạnh có một bất đẳng thức cho từng màu của đầu thứ nhất. Việc gộp một khoảng màu vào một bất đẳng thức làm cách đếm khác với CNF Pairwise, nơi mỗi cặp cấm được biểu diễn bằng một mệnh đề. Các số đếm mô tả mô hình khai báo trước xử lý nội bộ.
+
+\FloatBarrier
+\subsection{Cơ chế giải và ý nghĩa của cận}
+Bộ giải MIP có thể xét thư giãn tuyến tính, trong đó các biến nguyên tạm được phép nhận giá trị thực trong miền của chúng. Với bài toán cực tiểu, miền thư giãn bao gồm mọi nghiệm nguyên nên giá trị thư giãn cung cấp một cận dưới. Khi nghiệm thư giãn có thành phần phân số, bộ giải có thể phân nhánh để chia miền tìm kiếm và bổ sung các bất đẳng thức hợp lệ. Quá trình này kết hợp các cận của những nhánh còn mở với nghiệm nguyên tốt nhất đang lưu.
+
+Trong BCP, một phép tô khả thi tạo cận trên $U$. Cận dưới cho biết ít nhất phải dùng đến giá trị mục tiêu nào. Nếu hết thời gian khi hai cận chưa bằng nhau, bộ giải có thể vẫn trả một phép tô hợp lệ cùng khoảng cận. Vì mục tiêu nguyên, cận dưới thực có thể được làm tròn lên trước khi so với $U$, có xét dung sai số của bộ giải. Báo cáo kiểm tra tính nhất quán giữa cận nguyên cuối và trạng thái OPTIMAL.
+
+CPLEX và Gurobi nhận cùng miền ban đầu, cùng nghiệm tham lam khởi tạo, cùng seed theo giao diện của từng bộ giải và một luồng tìm kiếm. Giới hạn giải là 90 giây. Nhờ vậy, có thể đối chiếu CPLEX và Gurobi khi mô hình được giữ như nhau. So với SAT, chênh lệch phản ánh cả biểu diễn ràng buộc và quá trình giải tương ứng.
+
+Dữ liệu hiện lưu nghiệm, cận và thời gian cuối. Các nhật ký chi tiết về giá trị thư giãn ban đầu, số nút phân nhánh và các bất đẳng thức bổ sung chưa có trong bộ đo. Phần kết quả vì thế đánh giá số lượt chứng minh, chất lượng nghiệm và cận cuối. Những phép đo hiện tại chưa xác định được thành phần nội bộ nào tạo ra chênh lệch giữa CPLEX, Gurobi và SAT.
+
+\FloatBarrier
+\section{Mô hình lập trình ràng buộc và CP-SAT}\label{sec:cp}
+\FloatBarrier
+\subsection{Biến và ràng buộc trong CP Optimizer}
+Lập trình ràng buộc (constraint programming, CP) dùng các biến có miền hữu hạn cùng những quan hệ giữa chúng. Với BCP, CP Optimizer tạo biến nguyên $c_v\in\{1,\dots,U_0\}$ cho từng đỉnh và biến $K\in\{L_0,\dots,U_0\}$. Mô hình được viết trực tiếp:
+\begin{align}
+ \min\quad &K,\\
+ |c_u-c_v|&\ge w(u,v) &&\forall (u,v)\in E,\label{eq:cp-distance}\\
+ c_v&\le K &&\forall v\in V.\label{eq:cp-max}
+\end{align}
+Điều kiện \eqref{eq:cp-distance} giữ nguyên ý nghĩa khoảng cách của bài toán. Điều kiện \eqref{eq:cp-max} liên hệ màu với mục tiêu chung. Một phép tô hợp lệ thỏa các quan hệ trên khi chọn $K$ đủ lớn. Ở nghiệm tối ưu, $K$ bằng giá trị lớn nhất của các $c_v$.
+
+\FloatBarrier
+\subsection{Cơ chế lan truyền và tìm kiếm}
+Lan truyền ràng buộc dùng các quan hệ hiện có để thu hẹp miền của biến. Khi một giá trị ở đỉnh này không còn giá trị tương thích ở đỉnh kề, bộ giải có thể loại nó theo cơ chế lan truyền đang sử dụng. Các miền được thu hẹp tiếp tục tác động đến những cạnh khác. Nếu miền của một biến trở thành rỗng, nhánh tìm kiếm hiện tại mâu thuẫn.
+
+Khi suy luận chưa xác định được nghiệm, bộ giải phân nhánh trên các lựa chọn còn lại. Nghiệm tham lam ban đầu cho phép thiết lập sớm một giá trị mục tiêu khả thi. Quá trình tối ưu tiếp tục tìm nghiệm nhỏ hơn và loại các giá trị mục tiêu không thể đạt. Các cấu hình dùng một luồng và dung sai tối ưu bằng 0 theo thiết lập thực nghiệm. Nghiệm trả về được kiểm tra lại bằng cùng hàm khoảng cách trên đồ thị gốc.
+
+\textbf{Mô hình CP gọn hơn ở mức khai báo}, nhưng chi phí giải còn phụ thuộc lan truyền và tìm kiếm. Vì vậy phần thực nghiệm xét cả kết quả giải bên cạnh số biến và ràng buộc.
+
+\FloatBarrier
+\subsection{Bộ giải lai CP-SAT}
+OR-Tools CP-SAT kết hợp biến nguyên, các quan hệ tuyến tính và kỹ thuật học mệnh đề \cite{ortools}. Với mỗi cạnh $e=(u,v)$, mô hình thêm biến Boolean $b_e$ chọn một trong hai hướng:
+\begin{align}
+ b_e=1&\ \Rightarrow\ c_u-c_v\ge w(u,v),\\
+ b_e=0&\ \Rightarrow\ c_v-c_u\ge w(u,v).
+\end{align}
+Một trong hai chiều luôn được chọn. Nếu phép tô thỏa trị tuyệt đối thì chiều của hiệu màu xác định một giá trị thích hợp cho $b_e$. Ngược lại, bất đẳng thức được kích hoạt bảo đảm trị tuyệt đối đạt ít nhất trọng số. Do đó hai ràng buộc có điều kiện biểu diễn đúng quan hệ khoảng cách.
+
+CP-SAT cũng nhận gợi ý từ nghiệm tham lam, một luồng và ngân sách giải 90 giây. CP-SAT được trình bày riêng trong các bảng vì cách biểu diễn cạnh và cơ chế giải khác CP Optimizer. Khi đánh giá, báo cáo dùng cùng tiêu chuẩn kiểm tra phép tô, cùng định nghĩa giá trị mục tiêu và khoảng cận như các cấu hình SAT/MIP.
+
+\FloatBarrier
+\section{Thiết kế thực nghiệm và chỉ số đánh giá}\label{sec:design}
+\FloatBarrier
+\subsection{Môi trường và quy trình thực nghiệm}
+Bộ đo gồm 33 đồ thị COLOR02 GEOM và 13 cấu hình ở Bảng~\ref{tab:configs}. Một lượt là một lần thực thi một cấu hình trên một đồ thị. Một đợt đo có $33\times13=429$ lượt. Năm đợt tạo 2\,145 lượt, tương ứng 165 lượt cho mỗi cấu hình. Mỗi đồ thị xuất hiện năm lần trong dữ liệu của một cấu hình, nên cần phân biệt số lượt chạy với số bài toán đầu vào.
+
+Máy chính dùng Intel Core i7-13700H, 14 lõi vật lý, 20 bộ xử lý logic và khoảng 31,69 GiB RAM, chạy Windows 11 build 26200. GiB là đơn vị dung lượng bằng $2^{30}$ byte. Mỗi bộ giải được cấu hình một luồng tìm kiếm. Thông tin mô tả môi trường của từng lượt chạy được gọi là metadata. Các phiên bản được ghi trong thông tin này gồm Python 3.11.15, PySAT 1.9.dev21, OR-Tools 9.15.6755, DOcplex 2.32.264, CPLEX 22.2.0.1 và gurobipy 13.0.3.
+
+Năm đợt dùng seed 47, 74, 47, 36 và 113. Seed là giá trị khởi tạo cho những lựa chọn có yếu tố ngẫu nhiên theo giao diện của cấu hình. Hai đợt seed 47 là hai phép đo lặp. Với SAT, seed tác động đến cực tính ban đầu như đã nêu ở Mục~\ref{sec:sat}. Các bộ giải khác có cơ chế dùng seed riêng, nên cùng số seed tạo cách thiết lập thống nhất ở chương trình gọi, còn tác động cụ thể vẫn phụ thuộc bộ giải.
+
+Các lượt được thực thi tuần tự theo thứ tự cấu hình cố định. Một phần đợt đầu chạy theo cơ chế khác với các lượt cô lập về sau. Điều này cùng những lượt phải khôi phục được ghi rõ trong Phụ lục~\ref{app:runs}. Dữ liệu đầu vào, cận tham lam và nghiệm khởi tạo được dùng chung giữa các cấu hình. Khi so sánh hai cấu hình, nhóm ghép các lượt chạy trên cùng đồ thị và cùng đợt. Tổng thời gian thực thi của 2\,145 lượt được giữ lại là 81\,219,10 giây (khoảng 22 giờ 33 phút), tính bằng tổng Wall và không gồm các lượt cũ đã được thay thế khi đo lại.
+
+\FloatBarrier
+\subsection{Phạm vi đo thời gian và tập đánh giá}\label{sec:process}
+\textbf{Ngân sách 90 giây áp dụng cho pha giải.} Với SAT, thời gian các lời gọi quyết định được cộng dồn trong một lượt, còn thời gian tạo CNF và khởi tạo bộ giải được ghi vào pha dựng. Với Repeated, pha dựng cộng tất cả các lần tạo lại theo ngưỡng. Vì vậy một lượt có thể mất hơn 90 giây toàn bộ chương trình dù giới hạn pha giải được tôn trọng.
+
+\textbf{Sau các lần khôi phục, đánh giá nghiệm và số lượt tối ưu dùng đủ 165 lượt mỗi cấu hình.} Có 43 lượt được đo lại, gồm 19 lượt chịu ảnh hưởng máy ngủ và 24 lượt Order/Hybrid dừng bất thường trong thư viện native trên Windows. Nhóm 24 lượt được phục hồi bằng cùng phiên bản PySAT/MiniSat22 trong Docker Linux qua WSL2. Kết quả cuối của nhóm này gồm 14 OPTIMAL và 10 TIMEOUT.
+
+Để so thời gian trên cùng môi trường, mọi đồ thị có ít nhất một lượt phục hồi Linux đều bị loại khỏi tất cả cấu hình và mọi đợt. Tám đồ thị gồm GEOM70a, GEOM90a, GEOM100a, GEOM70b, GEOM80b, GEOM90b, GEOM110b và GEOM120b. \textbf{Tập thời gian còn 25 đồ thị, tức 125 lượt mỗi cấu hình.} Nhờ loại chung, mọi cấu hình được so thời gian trên cùng một tập đồ thị.
+
+Việc lọc đồng thời thu hẹp phạm vi kết luận về tốc độ. Các đồ thị bị loại có nhiều trường hợp lớn hoặc khó, nên kết quả trên 25 đồ thị cần được đọc cùng số liệu chất lượng trên đủ 33 đồ thị. Trong các bảng và chú thích, mẫu số 165 gắn với chất lượng hoặc chứng nhận, còn 125 gắn với thời gian. Trong tập 125 lượt này, hệ số tốc độ chỉ dùng những cặp mà cả hai cấu hình đã chứng minh tối ưu.
+
+\FloatBarrier
+\subsection{Trạng thái kết thúc và chất lượng nghiệm}
+OPTIMAL, viết gọn OPT trong bảng, nghĩa là tối ưu đã được kết luận và giá trị mục tiêu khớp cận dưới nguyên trong dữ liệu. Với SAT, điều này xảy ra khi cận gặp nhau, thường sau một kết quả UNSAT tại ngưỡng ngay dưới nghiệm đang giữ. FEASIBLE chỉ có nghiệm khả thi và chưa có kết luận tối ưu. TIMEOUT chỉ việc hết ngân sách giải. Bộ dữ liệu này vẫn lưu một nghiệm khả thi cho mọi lượt TIMEOUT.
+
+FEASIBLE và TIMEOUT được gọi chung là các lượt chưa OPTIMAL trong phần phân tích. ERROR chỉ lỗi thực thi, có ý nghĩa khác với UNSAT hoặc chưa đạt tối ưu. Năm tệp kết quả cuối sau khôi phục không có ERROR. Số này mô tả dữ liệu cuối cùng, còn lịch sử lượt dừng bất thường được giữ riêng để truy nguyên quy trình.
+
+Với lượt chạy trên đồ thị $g$, đặt $U$ là màu lớn nhất của nghiệm được kiểm tra, $L$ là cận dưới sau làm tròn nguyên. Đặt $B(g)$ là giá trị nhỏ nhất qua mọi phép tô được lưu trên đồ thị đó trong 13 cấu hình và năm đợt. Định nghĩa hai chỉ số:
+\begin{equation}\label{eq:gaps}
+ G_{\rm ref}=100\,\frac{U-B(g)}{B(g)},\qquad
+ G_{\rm cert}=100\,\frac{U-L}{U}.
+\end{equation}
+$G_{\rm ref}$ là sai lệch nghiệm so với tham chiếu nội bộ của nghiên cứu. Giá trị 0 cho biết lượt đã khớp nghiệm tốt nhất được quan sát. Trên đồ thị đã có cận trùng nhau, $B(g)$ còn được xác lập là tối ưu. Trên đồ thị còn mở, một nghiệm tốt hơn trong tương lai sẽ thay đổi giá trị tham chiếu.
+
+$G_{\rm cert}$ là khoảng cách tương đối giữa hai cận của chính lượt chạy. Giá trị càng nhỏ cho biết khoảng chưa xác định càng hẹp so với nghiệm đang giữ. \textbf{Khớp tham chiếu và thu hẹp khoảng cận là hai tiêu chí cần được đánh giá riêng}.
+
+\FloatBarrier
+\subsection{Phép đo và phương pháp tổng hợp}
+Thời gian dựng mô hình được ký hiệu Build, thời gian giải là Solve, và tổng hai pha là Total:
+\begin{equation}
+ t_{\rm Total}=t_{\rm Build}+t_{\rm Solve}.
+\end{equation}
+Wall là thời gian toàn lượt, bao gồm thêm chi phí khởi động tiến trình, nạp thư viện, trao đổi dữ liệu và dọn tài nguyên theo cách thực thi. Mọi phép đo là thời gian trôi qua. Do các thư viện CP/MIP và SAT có cách dựng, nạp mô hình khác nhau, thời gian từng pha được hiểu theo các thao tác đã đo trong chương trình.
+
+Trung bình cộng (average, Avg) phản ánh tổng chi phí chia cho số lượt, chịu ảnh hưởng lớn khi nhiều lượt gần 90 giây. Trung vị (median, Med) là giá trị giữa sau sắp thứ tự, hoặc trung bình hai giá trị giữa nếu số lượt chẵn. Trung vị mô tả vị trí trung tâm nhưng có thể bằng gần ngưỡng 90 giây khi quá nửa số lượt hết giờ. Khi đó đây là thời gian quan sát đến lúc dừng.
+
+Các phép so sánh theo cặp ghép cùng đồ thị và đợt. Ký hiệu $+/=/-$ đếm số cặp mà cấu hình đứng trước tốt hơn, bằng hoặc kém cấu hình đứng sau. Với trạng thái, chỉ OPTIMAL được coi là đã chứng minh. Với chất lượng, giá trị $U$ nhỏ hơn là tốt hơn. Trong đếm thắng/hòa/thua về Solve, hai số đo lệch không quá 10\% số lớn hơn được coi là hòa sau khi áp sàn thời gian.
+
+Hệ số thời gian dùng trung bình nhân (geometric mean, GM) của tỷ số từng cặp. Chỉ chọn $q$ cặp thuộc tập Windows mà cả hai cấu hình đều OPTIMAL, đặt $\tilde t=\max(t,0{,}01\,\mathrm{s})$, rồi tính
+\begin{equation}\label{eq:gm}
+ \operatorname{GM}(t_B/t_A)
+ =\exp\left(\frac1q\sum_{j=1}^{q}
+       \ln\frac{\tilde t_{B,j}}{\tilde t_{A,j}}\right).
+\end{equation}
+$\ln$ là logarit tự nhiên và $\exp$ là hàm mũ. Hệ số lớn hơn 1 nghĩa là $A$ nhanh hơn trên tập giao đã chọn. Sàn 0,01 giây giảm ảnh hưởng các tỷ số của số đo rất nhỏ. Nó được dùng thống nhất cho hệ số và hiển thị trục thời gian.
+
+\textbf{GM của các tỷ số khác với tỷ số hai trung bình cộng}. Trong kết quả, Total trung bình trên đủ 125 lượt được đặt cạnh GM trên các cặp cùng OPT để đánh giá cả chi phí toàn lô và tốc độ ghép cặp.
+
+Số biến và mệnh đề được đếm tại cùng miền $U_0$ để kiểm tra chi phí biểu diễn. Bộ dữ liệu chưa đo đỉnh bộ nhớ thường trú (resident set size, RSS). Các số đếm mô hình vì thế được dùng để giải thích cấu trúc công thức. Năm đợt lặp lại cùng 33 đồ thị và bốn seed phân biệt, nên các lượt không tạo 165 đầu vào độc lập. Báo cáo dùng thống kê mô tả, phân tích theo cặp và các trường hợp điển hình.
+
+
+\clearpage
 \section{Kết quả và thảo luận}\label{sec:results}
-
-Năm đợt có tổng cộng 1\,348 lượt OPTIMAL, 321 FEASIBLE, 476 TIMEOUT và 0 ERROR; mọi lượt có nghiệm hợp lệ. 27/33 đồ thị có ít nhất một lượt OPTIMAL và đều đã đóng khoảng cận. Đây là số đồ thị được chứng minh tối ưu \emph{trong thực nghiệm của nhóm}, không phải kỷ lục mới của y văn. Sáu đồ thị còn mở là GEOM100a, GEOM110a, GEOM120a, GEOM100b, GEOM110b và GEOM120b, với khoảng $[L^\ast,B]$ lần lượt là $[62,67]$, $[64,69]$, $[74,82]$, $[68,71]$, $[54,77]$ và $[60,84]$. Bảng~\ref{tab:overall} tổng hợp 13 cấu hình; Hình~\ref{fig:heatmap} cho thấy số đợt OPTIMAL theo từng đồ thị, và Bảng~\ref{tab:matrix} ở Phụ lục~\ref{app:tables} ghi cùng dữ liệu kèm dấu hiệu nghiệm chưa đạt $B$.
-
-\begin{table}[width=\linewidth,cols=10,pos=htbp]
-\caption{Tổng hợp 13 cấu hình. OPT, FEAS/TO, ``Khớp $B$'' và gap dùng 165 lượt mỗi cấu hình; thời gian (TV: trung vị, TB: trung bình) dùng 125 lượt của tập runtime. FEAS/TO gộp FEASIBLE của CP/MIP và TIMEOUT của SAT.}\label{tab:overall}
-\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\fittable{tables/tab_overall.tex}
-\end{table}
 \FloatBarrier
+\subsection{Tổng quan kết quả}
+Năm đợt cho 1\,348 lượt OPTIMAL, 321 FEASIBLE và 476 TIMEOUT. Trên 27 trong 33 đồ thị, ít nhất một cấu hình chứng minh được giá trị tối ưu. Sáu đồ thị còn mở thuộc hai họ GEOMa và GEOMb ở cỡ 100--120 đỉnh. Bảng~\ref{tab:proofs} trình bày hai đơn vị đếm: một lượt là một lần chạy, còn một đồ thị chỉ được đếm một lần dù cấu hình chứng minh thành công ở cả năm đợt.
+\begin{reporttable}{Khả năng chứng minh tối ưu và khớp nghiệm tham chiếu của 13 cấu hình}{tab:proofs}{Hai cột giữa đếm trên 165 lượt mỗi cấu hình, cột cuối đếm trên 33 đồ thị. So sánh 13 cấu hình theo từng cột, giá trị lớn hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\input{tables/tab_proofs.tex}
+\end{reporttable}
 
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=0.86\linewidth]{figures/fig_heatmap.pdf}
-\caption{Số đợt (trên 5) mỗi cấu hình chứng minh tối ưu trên từng đồ thị. Đường đỏ ngăn 8 cấu hình gốc với 5 cấu hình mở rộng; đường xám ngăn ba họ GEOM, GEOMa, GEOMb. Dấu $\dagger$ đánh dấu đồ thị ngoài tập runtime.}
-\label{fig:heatmap}
-\end{figure}
-\FloatBarrier
+O-RD có nhiều lượt OPT nhất, đạt 134/165. O-ID đạt 133/165 và tìm được nghiệm khớp $B$ ở 147 lượt. Chênh 14 lượt cho thấy việc tìm thấy giá trị tốt nhất đã quan sát vẫn có thể để ngỏ câu hỏi tối ưu. CP-SAT có 125 lượt OPT, nhiều nhất trong bốn đối chứng. Ma trận ở Phụ lục~\ref{app:tables} cho biết các lượt này thuộc đồ thị nào và có lặp lại qua năm đợt hay không.
 
-Bảng~\ref{tab:bands} chia số lượt OPTIMAL theo cỡ đồ thị và theo họ. Với $n\le 40$, gần như mọi cấu hình chứng minh được mọi lượt. Khác biệt xuất hiện từ $n=50$ và rõ rệt ở họ GEOMa, GEOMb dày hơn.
 
-\begin{table}[width=\linewidth,cols=8,pos=htbp]
-\caption{Số lượt OPTIMAL theo cỡ $n$ và theo họ đồ thị (năm đợt).}\label{tab:bands}
-\centering\small
-\fittable{tables/tab_bands.tex}
-\end{table}
-\FloatBarrier
+\topic{Sự khác biệt theo kích thước và họ đồ thị}
+Tổng số lượt OPT cho biết cấu hình nào giải được nhiều hơn. Để hiểu sự khác biệt xuất hiện từ đâu, cần xem thêm từng nhóm đồ thị. Bảng~\ref{tab:bands} chia theo ba khoảng số đỉnh và ba họ GEOM. Mỗi nhóm theo cỡ có cùng số đồ thị ở cả ba họ, còn mỗi họ có đủ 11 kích thước.
+\begin{reporttable}{Số lượt OPTIMAL theo cỡ và họ đồ thị trên đầy đủ năm đợt}{tab:bands}{Mẫu số đã ghi riêng cho từng nhóm. So sánh 13 cấu hình trong từng cột, số lượt OPT lớn hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\input{tables/tab_bands.tex}
+\end{reporttable}
 
-\subsection{RQ1: ảnh hưởng của encoding}\label{sec:rq1}
+Ở 20--40 đỉnh, các cấu hình gốc đạt 45/45 lượt, riêng CPLEX MIP đạt 40/45. Nhóm nhỏ chủ yếu cho thấy các mô hình đều có khả năng xử lý những đầu vào này trong hạn. Khác biệt rõ hơn ở 50--80 đỉnh, khi O-RD và O-ID đạt 60/60 nhưng P-RD và P-ID chỉ đạt 25/60 và 26/60. Với 90--120 đỉnh, Order giảm dần giữ 28--29 lượt OPT, còn Pairwise chỉ có 1--2 lượt. Vì vậy lợi thế về tổng số chứng nhận của Order được tạo chủ yếu ở hai nhóm lớn hơn.
 
-Các cặp chính giữ nguyên cơ chế và chiến lược, chỉ đổi encoding: \cfg{O-RD} với \cfg{P-RD} và \cfg{O-ID} với \cfg{P-ID} (thêm \cfg{O-IB} với \cfg{P-IB} để kiểm tra). Bảng~\ref{tab:rq1} cho thấy Order không thua Pairwise ở bất kỳ cặp nào: Order chứng minh thêm 60--63 cặp mà Pairwise không chứng minh được, có $U$ tốt hơn ở 75--80 cặp, và trên 71--73 cặp cả hai cùng OPTIMAL thì Order nhanh hơn ở 50--57 cặp, bằng ở 16--21 cặp, chưa lần nào chậm hơn. Trung bình nhân tỉ số thời gian solve là 8,7 lần (repeated) và 12,1 lần (incremental). Theo cỡ (Bảng~\ref{tab:bands}), Pairwise chỉ chứng minh 25--26/60 lượt ở $n=50$--$80$ và 1--2/60 lượt ở $n=90$--$120$, trong khi Order đạt 60/60 và 28--29/60. Bảng~\ref{tab:rq1groups} chi tiết thêm theo cỡ và theo họ đồ thị. Trên nhóm $n=20$--$40$, hai encoding cùng chứng minh 45/45 lượt và cùng giải gần như tức thì (solve trung vị dưới 0,03\,s), dù CNF của Pairwise đã lớn hơn khoảng 12 lần. Khoảng cách mở rộng theo cỡ: ở $n=50$--$80$, Order chứng minh 60/60 lượt với solve trung vị 0,04--0,06\,s, còn Pairwise 25--26/60 với 23--48\,s; ở $n=90$--$120$, Order chứng minh 28--29/60, Pairwise 1--2/60 và chạm ngân sách 90\,s. Theo họ, GEOM thưa là nơi Pairwise khá nhất (36--37/55), còn trên GEOMa và GEOMb dày hơn, Pairwise chỉ chứng minh 15--21/55 so với 38--40/55 của Order, và $\overline{\Gapref}$ của Pairwise tăng từ 0,27--0,45\% lên 2,8--3,3\%. Thời gian build của \cfg{P-RD} tăng nhanh nhất theo cỡ (trung bình 0,24\,s, 3,05\,s và 31,6\,s ở ba nhóm cỡ), vì repeated phải dựng lại CNF Pairwise ở mỗi ngưỡng.
-\begin{table}[width=\linewidth,cols=7,pos=htbp]
-\caption{RQ1: so sánh theo cặp Order ($A$) với Pairwise ($B$). $+/=/-$: số cặp đồ thị--đợt $A$ tốt hơn/bằng/kém $B$. ``Cả hai OPT'' và ``Cả hai chưa OPT'' đếm trên mọi cặp (165); ``Cùng OPT'' là số cặp cả hai cùng OPTIMAL trong tập runtime, và cột Solve, GM chỉ tính trên các cặp đó.}\label{tab:rq1}
-\centering\small
-\fittable{tables/tab_rq1.tex}
-\end{table}
-\FloatBarrier
+Theo họ dữ liệu, O-ID đạt 55/55 trên GEOM, 40/55 trên GEOMa và 38/55 trên GEOMb. Pairwise ID tương ứng đạt 37/55, 15/55 và 21/55. Kết quả phù hợp với việc các họ có hậu tố chứa nhiều cạnh hơn và miền màu rộng hơn. Trong họ GEOM, Order giảm dần chứng minh mọi đồ thị ở cả năm đợt. Trong họ GEOMa, các cấu hình này giải mọi lượt đến GEOM90a nhưng chưa chứng minh GEOM100a--GEOM120a.
 
-\begin{table}[width=\linewidth,cols=9,pos=htbp]
-\caption{RQ1: Pairwise và Order theo cỡ $n$ và theo họ đồ thị. ``Lượt'' là số lượt của nhóm (số đồ thị $\times$ 5 đợt); OPT và $\overline{\mathrm{Gap}}_{\mathrm{ref}}$ tính trên các lượt đó. Build TB (trung bình) và Solve TV (trung vị) chỉ tính trên các lượt thuộc tập runtime của nhóm. ``Clause tại $U_0$'' là trung vị số clause của encoding khi dựng ở miền $K=U_0$ trên các đồ thị của nhóm. ĐT: đồ thị.}\label{tab:rq1groups}
-\centering\footnotesize
-\fittable{tables/tab_rq1_groups.tex}
-\end{table}
-\FloatBarrier
+Ma trận phụ lục làm rõ biến thiên còn lại. Trên GEOM90b, O-RD đạt 4/5 lượt và O-ID đạt 3/5, trong khi CP-SAT chưa có lượt OPTIMAL. Một trường hợp cận ngân sách như vậy có thể làm tổng năm đợt chênh một vài lượt. Phân tích các RQ tiếp theo vì thế sử dụng ghép cặp để kiểm tra đúng những lần một cấu hình thành công còn cấu hình kia chưa hoàn tất.
 
-Khác biệt về kích thước phù hợp với giải thích trên. Dựng lại cả ba encoding ở cùng miền $K=U_0$ (Bảng~\ref{tab:sizes}, Hình~\ref{fig:cnf}), số biến của Pairwise và Order gần bằng nhau ($nk$ so với $n(k-1)$), nhưng Pairwise có nhiều hơn 7,2--13,1 lần số clause (trung vị 12,3 lần), lên tới khoảng 2,27 triệu clause trên đồ thị lớn nhất. Phần lớn chênh lệch đến từ nhóm AMO $O(nk^2)$ và các clause cạnh $O(mkw)$ mà Order thay bằng $O(nk+mk)$. Hình~\ref{fig:paired}(A) cho thấy cấu trúc theo cặp: hầu như mọi điểm nằm trên đường chéo, và một dải điểm nằm ở trần 90\,s của Pairwise trong khi Order đã chứng minh xong dưới 30\,s. Báo cáo dùng cụm ``phù hợp với giải thích'' vì chưa thu số propagation hay conflict để chứng minh trực tiếp cơ chế.
-
-\begin{table}[width=\linewidth,cols=7,pos=htbp]
-\caption{Kích thước CNF của ba encoding khi dựng ở cùng miền $K=U_0$ trên 33 đồ thị (chỉ đếm, không giải).}\label{tab:sizes}
-\centering\small
-\fittable{tables/tab_sizes.tex}
-\end{table}
-\FloatBarrier
-
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_cnf_size.pdf}
-\caption{Số biến (A) và số clause (B) tại $K=U_0$ theo $m\cdot U_0$, thang log hai trục. Pairwise và Order có số biến gần trùng nhau nhưng số clause cách nhau khoảng một bậc độ lớn.}
-\label{fig:cnf}
-\end{figure}
-\FloatBarrier
-
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_paired_scatter.pdf}
-\caption{Thời gian solve theo cặp đồ thị--đợt trong tập runtime, thang log, sàn 0,01\,s. (A) \cfg{O-ID} và \cfg{P-ID}; (B) \cfg{O-ID} và CP-SAT. Điểm phía trên đường chéo nghĩa là \cfg{O-ID} nhanh hơn; đường chấm gạch đỏ là ngân sách 90\,s.}
-\label{fig:paired}
-\end{figure}
-\FloatBarrier
 
 \FloatBarrier
-\textbf{Trả lời RQ1.} Trên GEOM với ngân sách 90\,s, Order vượt trội Pairwise ở cả ba tiêu chí: chứng minh tối ưu (134 so với 71 lượt ở repeated), chất lượng nghiệm và thời gian, đồng thời nhỏ hơn khoảng một bậc độ lớn về số clause. Khoảng cách rõ nhất ở $n\ge 50$; với $n\le 40$, hai encoding chứng minh như nhau. Ngoại lệ đáng chú ý là kích thước CNF không quyết định hết độ khó: GEOM80 có CNF Pairwise khoảng 278 nghìn clause tại $U_0$ nhưng thưa (mật độ 0,11) và vẫn được Pairwise chứng minh ở cả 10 lượt (\cfg{P-RD} và \cfg{P-ID} qua năm đợt), trong khi GEOM50a có CNF nhỏ hơn (khoảng 214 nghìn clause) nhưng dày (mật độ 0,19) thì không lượt nào chứng minh được. Đối chiếu nhận định thứ nhất: lợi thế thời gian của Order là số đo trực tiếp (nhanh hơn ở 50--57 cặp, không chậm hơn ở cặp nào), không được suy ra từ việc mô hình nhỏ hơn. Kích thước mô hình một mình không dự báo được tốc độ: Hybrid có số biến gấp đôi và nhiều hơn 46\% số clause so với Order nhưng solve tương đương (Mục~\ref{sec:rq3}), còn CP Optimizer có mô hình nhỏ nhất nhưng chỉ chứng minh 94/165 lượt (Mục~\ref{sec:rq4}).
+\subsection{RQ1. Thay Pairwise bằng Order ở cùng chế độ chạy}\label{sec:rq1}
 
-\subsection{RQ2: hiệu quả của incremental SAT}\label{sec:rq2}
 
-Các cặp chính là \cfg{P-ID}/\cfg{P-RD}, \cfg{O-ID}/\cfg{O-RD} và (mở rộng) \cfg{H-ID}/\cfg{H-RD}; chiến lược luôn là descending. Bảng~\ref{tab:rq2} và Bảng~\ref{tab:rq2pairs} cho thấy incremental hầu như không đổi khả năng chứng minh: Pairwise 73 (incremental) so với 71 (repeated); Order 133 so với 134; Hybrid 131 so với 132, mỗi encoding chỉ có 1--4 cặp khác trạng thái. Trên 165 cặp của mỗi encoding, cả hai cấu hình cùng chứng minh tối ưu ở 70 cặp (Pairwise), 133 cặp (Order) và 131 cặp (Hybrid), và cùng chưa chứng minh được ở 91, 31 và 33 cặp; các so sánh thời gian chỉ dùng các cặp cùng OPTIMAL trong tập runtime (70, 110 và 110 cặp). Thay đổi lớn nằm ở thời gian build: trung bình từ 10,04\,s xuống 0,36\,s với Pairwise, 1,09\,s xuống 0,06\,s với Order, 1,94\,s xuống 0,07\,s với Hybrid. Trên tập runtime, build chiếm 20\%, 9\% và 15\% tổng build+solve của ba cấu hình repeated, nhưng dưới 1\% với incremental.
+RQ1 kiểm tra mã hóa khi các thành phần còn lại được cố định. Ba cặp O-RD/P-RD, O-ID/P-ID và O-IB/P-IB cùng dùng MiniSat22, cùng quy tắc chọn ngưỡng và cùng cách quản lý bộ giải trong từng cặp. Trước hết, nhóm so kích thước công thức trên cùng miền màu, sau đó xét kết quả của quá trình tìm tối ưu.
 
-\begin{table}[width=\linewidth,cols=9,pos=htbp]
-\caption{RQ2: repeated và incremental (descending). Thời gian tính trên 125 lượt của tập runtime (giây; TV: trung vị, TB: trung bình); OPT, lời gọi SAT và gap trên 165 lượt.}\label{tab:rq2}
-\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\fittable{tables/tab_rq2.tex}
-\end{table}
-\FloatBarrier
+\topic{Kích thước công thức tại cùng cận trên}
 
-\begin{table}[width=\linewidth,cols=7,pos=htbp]
-\caption{RQ2: so sánh theo cặp incremental ($A$) với repeated ($B$). Cột Solve và GM tính trên thời gian solve; xem chú thích Bảng~\ref{tab:rq1}.}\label{tab:rq2pairs}
-\centering\small
-\fittable{tables/tab_rq2_pairs.tex}
-\end{table}
-\FloatBarrier
+Đầu tiên, dựng cả ba mã hóa trên cùng $U_0$ của từng đồ thị để loại ảnh hưởng của việc thử các ngưỡng khác nhau. Bảng~\ref{tab:encoding} dùng trung vị trên 33 công thức của mỗi mã hóa.
+\begin{reporttable}{Kích thước trung vị của CNF tại miền màu ban đầu $U_0$}{tab:encoding}{Mỗi đồ thị đóng góp một công thức cho mỗi mã hóa. So sánh ba mã hóa theo từng cột, số biến hoặc mệnh đề ít hơn được đánh dấu. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\input{tables/tab_encoding.tex}
+\end{reporttable}
 
-Thời gian \emph{solve} thì không cải thiện rõ: trung bình nhân tỉ số là 0,91 với Pairwise (incremental chậm hơn một chút, nhanh hơn ở 17 cặp nhưng chậm hơn ở 27 cặp), 1,06 với Order và 1,12 với Hybrid. Khi tính cả build, tỉ số build+solve nghiêng về incremental: 1,74 (Pairwise), 2,02 (Order) và 2,67 (Hybrid). Điều này phù hợp với đánh đổi đã nêu ở Mục~\ref{sec:sat}: incremental tránh dựng lại nhưng mỗi lời gọi làm việc trên miền $U_0$ lớn hơn. Hình~\ref{fig:rq2solve} vẽ riêng thời gian solve theo từng cặp: với cả ba encoding, phần lớn điểm nằm sát đường chéo, và với Pairwise có nhiều điểm nằm phía trên đường chéo (incremental chậm hơn) hơn phía dưới. Nếu chỉ nhìn solve, lợi ích của incremental gần như không thấy được; lợi ích đó nằm ở thời gian build (Hình~\ref{fig:build}). Hình~\ref{fig:build} cho thấy khoảng cách build tăng theo cỡ đồ thị; trường hợp cực đoan là GEOM120a với \cfg{P-RD}, mỗi đợt dựng khoảng 2,25 triệu clause qua 25--26 ngưỡng, tốn 30--165\,s build và wall time tới 256\,s, trong khi \cfg{P-ID} chỉ tốn 1,4--4,7\,s build với số lời gọi tương đương (24--26) và cùng trạng thái TIMEOUT.
+Số biến của Pairwise và Order chỉ chênh 80 ở trung vị, nhưng số mệnh đề giảm từ 290\,715 xuống 23\,421. Tính tỷ số ngay trên từng đồ thị rồi lấy trung vị cho kết quả 12,3 lần. Pairwise cấm riêng từng cặp màu quá gần và sinh các cặp AMO. Order biểu diễn mỗi cặp cạnh--màu bằng một mệnh đề ngưỡng. Sự khác nhau trong cách đếm giải thích độ chênh về kích thước. Tuy nhiên, GEOM80 có khoảng 278 nghìn mệnh đề Pairwise và được chứng minh trong mọi đợt ở cả hai chế độ giảm dần, còn GEOM50a có khoảng 214 nghìn mệnh đề nhưng Pairwise chưa chứng minh được lượt nào. Số mệnh đề đơn lẻ do đó chưa dự báo đủ độ khó.
 
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_build_dumbbell.pdf}
-\caption{Thời gian build trung vị qua năm đợt của repeated (xanh) và incremental (đỏ) trên 25 đồ thị của tập runtime, thang log. (A) Pairwise; (B) Order. Đồ thị xếp theo $n$ tăng dần từ dưới lên.}
-\label{fig:build}
-\end{figure}
-\FloatBarrier
 
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_rq2_solve.pdf}
-\caption{Thời gian solve của repeated (trục ngang) và incremental (trục dọc) theo từng cặp đồ thị--đợt trong tập runtime, thang log, sàn 0,01\,s. (A) Pairwise; (B) Order; (C) Hybrid. Điểm phía trên đường chéo nghĩa là incremental chậm hơn; đường chấm gạch đỏ là ngân sách 90\,s.}
-\label{fig:rq2solve}
-\end{figure}
-\FloatBarrier
+\topic{Khả năng chứng minh và thời gian trên các cặp hoàn tất}
+Bảng~\ref{tab:encpairs} đặt kết quả ở từng chế độ cạnh nhau. Cột thắng/hòa/thua theo OPT còn cho biết tổng số lượt cao hơn có đến từ những cặp khác nhau hay bao gồm toàn bộ những cặp Pairwise đã giải được. Cột cùng OPT ghi số cặp thực sự được dùng để tính hệ số thời gian.
 
-\FloatBarrier
-\textbf{Trả lời RQ2.} Incremental SAT giảm tổng chi phí chủ yếu nhờ loại bỏ việc dựng lại CNF: build giảm hơn một bậc độ lớn (trung bình 10,04\,s xuống 0,36\,s với Pairwise, 1,09\,s xuống 0,06\,s với Order trên tập runtime) và tổng build+solve nhanh hơn 1,7--2,7 lần trên các cặp cùng OPTIMAL của tập runtime. Incremental không làm thay đổi đáng kể khả năng chứng minh (73 so với 71, 133 so với 134 và 131 so với 132 lượt) và gần như không đổi chất lượng nghiệm: $U$ bằng nhau ở 111/165 cặp với Pairwise và 152/165 cặp với Order và Hybrid. Với Pairwise, incremental cho nghiệm tốt hơn ở 31 cặp và kém hơn ở 23 cặp; với Order và Hybrid thì kém hơn nhẹ (tốt hơn ở 5 và 3 cặp, kém hơn ở 8 và 10 cặp). $\overline{\Gapref}$ vì vậy gần như giữ nguyên (2,21\% so với 2,15\% với Pairwise; 0,14\% so với 0,16\% với Order). Đúng như nhận định thứ hai, việc giữ miền $U_0$ có lúc làm solve khó hơn: \cfg{P-ID} solve chậm hơn \cfg{P-RD} ở 27 cặp và chỉ nhanh hơn ở 17 cặp (trung bình nhân 0,91); với Order và Hybrid, incremental chậm hơn ở 14 và 10 trên 110 cặp cùng OPTIMAL, dù tính chung vẫn nhỉnh hơn (1,06 và 1,12). Log hiện tại không đủ để quy lợi ích cho learned clauses; muốn khẳng định điều đó cần thêm instrumentation.
 
-\subsection{RQ3: giá trị của các mở rộng}\label{sec:rq3}
+\begin{reporttable}{Order (O) so với Pairwise (P) theo từng chế độ}{tab:encpairs}{OPT dùng 165 cặp. Cột cùng OPT và tỷ số Solve dùng giao các cặp Windows cùng chứng minh tối ưu. Tỷ số lớn hơn 1 nghiêng về Order. Đánh dấu OPT tốt nhất và nhì giữa P và O trong từng hàng. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\input{tables/tab_enc_pairs.tex}
+\end{reporttable}
 
-Hai mở rộng được đánh giá bằng các cặp chỉ khác đúng một yếu tố. Với Hybrid, mỗi cặp giữ nguyên cơ chế và chiến lược tìm kiếm, chỉ đổi encoding: \cfg{H-RD}/\cfg{O-RD}, \cfg{H-ID}/\cfg{O-ID} và \cfg{H-IB}/\cfg{O-IB}. Với tìm kiếm nhị phân, mỗi cặp giữ nguyên encoding và chế độ incremental, chỉ đổi chiến lược: \cfg{O-IB}/\cfg{O-ID}, \cfg{H-IB}/\cfg{H-ID}, cùng \cfg{P-IB}/\cfg{P-ID} làm mốc phụ. Bảng~\ref{tab:rq3pairs} ghi kết quả so sánh theo cặp; Bảng~\ref{tab:rq3} ghi số lời gọi SAT và gap cuối.
+Trong Bảng~\ref{tab:encpairs}, Order chứng minh thêm 63 cặp ở RD, 60 ở ID và 61 ở IB, không có cặp nào chỉ Pairwise chứng minh được. Ở ID, 73 cặp Windows cùng hoàn tất cho tỷ số thời gian P/O bằng 12,13. Như vậy, lợi thế của Order xuất hiện cả về số lượt chứng minh lẫn thời gian trên các cặp cùng hoàn tất. Số liệu xác nhận công thức nhỏ hơn và kết quả tốt hơn trên bộ GEOM. Việc tách riêng ảnh hưởng của lan truyền và học mệnh đề đòi hỏi bộ đếm nội bộ của bộ giải.
 
-\begin{table}[width=\linewidth,cols=7,pos=htbp]
-\caption{RQ3: so sánh theo cặp. Trên: Hybrid ($A$) với Order ($B$) cùng chế độ. Dưới: binary ($A$) với descending ($B$) trong incremental của cùng encoding.}\label{tab:rq3pairs}
-\centering\small
-\fittable{tables/tab_rq3_pairs.tex}
-\end{table}
-\FloatBarrier
 
-\textbf{Hybrid: chi phí của biến liên kết.} Hybrid giữ nguyên chuỗi đơn điệu và clause khoảng cách của Order, nhưng thêm $nk$ biến gán $x_{v,i}$ và khoảng $3nk$ clause channeling \eqref{eq:channel} để nối chúng với biến ngưỡng. Bảng~\ref{tab:rq3hybrid} tách kích thước tại $K=U_0$: trên đồ thị trung vị, số biến tăng từ 4\,160 lên 8\,400 và số clause từ 23\,421 lên 35\,137, toàn bộ phần tăng là 12\,560 clause channeling; tính theo từng đồ thị, Hybrid có số biến gấp khoảng 2 lần và nhiều hơn trung vị 46\% số clause so với Order. Đổi lại, clause khoảng cách của Hybrid ngắn hơn một literal. Chi phí dựng mô hình tăng rõ ở chế độ repeated (build trung bình 1,94\,s so với 1,09\,s), còn ở incremental gần như không đổi (0,07\,s so với 0,06\,s) vì CNF chỉ được dựng một lần.
+\topic{Chênh lệch xuất hiện trên những nhóm nào}
+Bảng~\ref{tab:sizegroups} giữ lại bốn cấu hình Pairwise/Order giảm dần và chia theo số đỉnh. Cột lượt thời gian giúp phân biệt mẫu dùng cho Build/Solve với mẫu dùng cho OPT và sai lệch nghiệm.
+\begin{reporttable}{Pairwise và Order theo cỡ đồ thị}{tab:sizegroups}{OPT và sai lệch dùng mọi lượt trong nhóm; Build Avg và Solve Med chỉ dùng số lượt Windows ghi ở cột tương ứng. Xếp hạng bốn cấu hình trong từng nhóm cỡ. OPT lớn hơn, Build, Solve và sai lệch nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\input{tables/tab_size_groups.tex}
+\end{reporttable}
 
-\begin{table}[width=\linewidth,cols=9,pos=htbp]
-\caption{RQ3: kích thước mô hình của Order và Hybrid tại $K=U_0$ (trung vị trên 33 đồ thị) và thời gian build trung bình trên tập runtime theo ba chế độ. Clause channeling là phần Hybrid thêm vào để nối biến gán với biến ngưỡng.}\label{tab:rq3hybrid}
-\centering\small
-\fittable{tables/tab_rq3_hybrid_cost.tex}
-\end{table}
-\FloatBarrier
+Ở nhóm 20--40 đỉnh, cả bốn cấu hình đều chứng minh đủ 45 lượt. Thời gian giải còn rất ngắn nên thay đổi kích thước công thức chưa làm khác số lượt hoàn tất. Đây là lý do cần có những nhóm lớn hơn khi đánh giá mô hình chính xác bằng giới hạn thời gian.
 
-\textbf{Hybrid: lợi ích so với Order.} Phần thêm vào không đem lại lợi ích về chứng minh. Hybrid gần như hòa với Order về số lượt OPTIMAL (1/161/3, 1/161/3 và 1/163/1 theo ba chế độ) và về $U$ (Bảng~\ref{tab:rq3pairs}). Xét theo từng đồ thị, không có đồ thị nào Hybrid chứng minh được nhiều lượt hơn Order; trên 32 đồ thị số lượt bằng nhau, và trên GEOM90b Hybrid còn chứng minh ít hơn 2 lượt ở cả repeated lẫn incremental descending (Hình~\ref{fig:heatmap}). GEOM90b vì vậy là trường hợp điển hình cho việc thêm biến mà không thêm lợi ích. Về nghiệm khi hết giờ, \cfg{H-ID} kém \cfg{O-ID} ở 11 cặp và chỉ tốt hơn ở 6 cặp. Về thời gian solve, Hybrid nhỉnh hơn nhẹ ở repeated và incremental descending (trung bình nhân 1,04 và 1,09) nhưng chậm hơn ở binary (0,89); ở hai chế độ descending, khoảng một nửa số cặp nằm trong ngưỡng hòa và phần còn lại chia cho hai phía (24/53/33 và 26/58/26).
+Ở 50--80 đỉnh, thời gian Solve trung vị của P-ID là 47,96 giây, còn O-ID là 0,04 giây. Khác biệt đi cùng 26/60 so với 60/60 lượt OPT. Với 90--120 đỉnh, trung vị Pairwise gần 90 giây vì phần lớn lượt đã chạm ngân sách. Đồng thời, Build trung bình của P-RD tăng tới 31,61 giây, so với 3,36 giây của O-RD trên tập thời gian tương ứng. Chênh lệch ở nhóm lớn vì thế bao gồm cả chi phí tạo công thức và việc hoàn tất tìm kiếm.
 
-\textbf{Tìm kiếm nhị phân: số lời gọi, chứng minh và chất lượng nghiệm.} Binary giữ nguyên số lượt OPTIMAL (lệch tối đa 3 cặp) và giảm số lời gọi SAT trung vị từ 10 xuống 5 với Order và Hybrid, từ 9 xuống 2 với Pairwise (Bảng~\ref{tab:rq3}). Tuy vậy, nghiệm khi hết giờ kém hơn: $U$ của \cfg{O-IB} tệ hơn \cfg{O-ID} ở 28 cặp và chỉ tốt hơn ở 2 cặp; $\overline{\Gapref}$ tăng từ 0,16\% lên 1,87\% (Order), từ 0,21\% lên 2,06\% (Hybrid) và từ 2,15\% lên 13,67\% (Pairwise). Ngược lại, binary cho cận dưới được chứng nhận tốt hơn hẳn: $\overline{\Gapcert}$ giảm từ 16,80\% xuống 4,01\% (Order) và từ 17,84\% xuống 4,08\% (Hybrid), vì mỗi lần UNSAT ở ngưỡng giữa đều nâng $L$, trong khi descending chỉ nâng $L$ ở lần UNSAT cuối cùng. Trên cả sáu đồ thị chưa đóng, cận dưới tốt nhất trong toàn bộ dữ liệu đều đến từ \cfg{O-IB} hoặc \cfg{H-IB}. Về thời gian, trên các cặp cùng OPTIMAL có solve trên 0,05\,s, thời gian trung vị cho mỗi lời gọi của binary dài gấp 2,1 lần (Order) và 2,9 lần (Hybrid) so với descending, nên ít lời gọi hơn không có nghĩa là nhanh hơn; riêng Pairwise thì ngược lại (0,54 lần). Hình~\ref{fig:gap} cho thấy hai chiều của đánh đổi này trên các lượt chưa OPTIMAL.
+Các số đếm theo nhóm không cố định riêng mật độ hay miền màu. Chúng xác định nơi sự khác biệt xuất hiện trong bộ đầu vào đã đo. Để tách tác động của một đặc trưng đồ thị, cần một thiết kế thay đổi đặc trưng đó trong khi kiểm soát các đặc trưng còn lại.
 
-\textbf{Tìm kiếm nhị phân: các trường hợp ít lời gọi nhưng hết giờ.} Mọi cặp mà \cfg{O-IB} cho nghiệm kém \cfg{O-ID} đều thuộc sáu đồ thị còn mở và GEOM90b, và ở tất cả các cặp đó \cfg{O-IB} kết thúc bằng TIMEOUT. Trường hợp rõ nhất là GEOM110b và GEOM120b: \cfg{O-IB} chỉ thực hiện 2 lời gọi rồi hết giờ ở một ngưỡng giữa khoảng, nên giữ nghiệm kém hơn \cfg{O-ID} 19--20 và 25 màu, trong khi \cfg{O-ID} đi qua 21--26 ngưỡng gần nghiệm và cải thiện dần. Trên GEOM100a, GEOM110a và GEOM120a, \cfg{O-IB} dừng sau 4 lời gọi với nghiệm kém hơn 3--5 màu (ví dụ GEOM110a: $U=74$ so với 69--70), nhưng đã nâng cận dưới lên 62--74 trong khi \cfg{O-ID} vẫn giữ $L=10$. GEOM90b cho thấy hai chiến lược thất bại theo hai kiểu khác nhau: ở ba đợt, \cfg{O-IB} hết giờ với khoảng cận $[68,70]$ trong khi \cfg{O-ID} chứng minh $K^\ast=69$; ở hai đợt còn lại, \cfg{O-IB} chứng minh được $69$ sau 7 lời gọi còn \cfg{O-ID} hết giờ với $U=69$ nhưng $L=10$.
+\keyresult{Order có công thức ít mệnh đề hơn và chứng minh nhiều lượt hơn Pairwise trong cả ba chế độ khảo sát.}
+\textbf{Trên các cặp Windows cùng hoàn tất, hệ số Solve cũng nghiêng về Order.} Kết quả trả lời RQ1 trong cùng bộ giải MiniSat22, với chênh lệch rõ nhất từ nhóm 50 đỉnh trở lên.
 
-\begin{table}[width=\linewidth,cols=6,pos=htbp]
-\caption{RQ3: binary so với descending trong incremental (165 lượt mỗi cấu hình). ``Gap$_{\mathrm{ref}}$ TB khi chưa OPT'' chỉ tính các lượt chưa OPTIMAL.}\label{tab:rq3}
-\centering\small
-\fittable{tables/tab_rq3.tex}
-\end{table}
-\FloatBarrier
-
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_gap.pdf}
-\caption{Phân bố $\Gapref$ (A) và $\Gapcert$ (B) trên các lượt chưa OPTIMAL của từng cấu hình (vạch đen: trung vị). Các cấu hình SAT descending có $\Gapcert$ cao vì cận dưới chỉ được nâng ở lần UNSAT cuối; các cấu hình binary có $\Gapcert$ thấp nhưng $\Gapref$ cao hơn.}
-\label{fig:gap}
-\end{figure}
-\FloatBarrier
-
-\textbf{Ảnh hưởng của độ khó.} Hình~\ref{fig:heatmap} cho kết quả theo từng đồ thị và cấu hình. Để đọc theo độ khó, Bảng~\ref{tab:rq3difficulty} chia 33 đồ thị thành ba nhóm theo chính kết quả đo: \emph{dễ} là 9 đồ thị mà cả 13 cấu hình đều chứng minh tối ưu ở mọi đợt (GEOM20--GEOM60, GEOM20a--GEOM30a, GEOM20b, GEOM30b); \emph{khó nhưng đã giải} là 18 đồ thị mà ít nhất một lượt chứng minh được nhưng không phải mọi cấu hình đều chứng minh ở mọi đợt; \emph{còn mở} là 6 đồ thị chưa lượt nào chứng minh được. Trên nhóm dễ, Hybrid, binary và Order hòa hoàn toàn (45/45 lượt, gap bằng 0), nên mọi khác biệt của các mở rộng chỉ xuất hiện trên đồ thị khó. Trên nhóm khó nhưng đã giải, khác biệt về chứng minh rất nhỏ (Order 88--89/90, Hybrid 86--87/90, binary 87/90), nhưng binary gần như đóng được khoảng cận ở các lượt chưa xong ($\overline{\Gapcert}$ 0,1\% so với 1,0--3,8\% của descending). Trên nhóm còn mở, đánh đổi của binary rõ nhất: nghiệm kém hơn ($\overline{\Gapref}$ 10,1--11,2\% so với 0,8--1,1\%) nhưng khoảng cận hẹp hơn nhiều (21,8--22,1\% so với 86,7\%). Pairwise làm mốc phụ cho thấy binary không bù được encoding yếu: \cfg{P-IB} chỉ chứng minh 26/90 lượt trên nhóm khó (\cfg{P-ID} 28/90) và có $\overline{\Gapref}$ 34,2\% trên nhóm còn mở.
-
-\begin{table}[width=\linewidth,cols=10,pos=htbp]
-\caption{RQ3: kết quả theo nhóm độ khó. Dễ: cả 13 cấu hình chứng minh mọi đợt; khó, đã giải: có ít nhất một lượt chứng minh nhưng không phải mọi cấu hình đều chứng minh ở mọi đợt; còn mở: không lượt nào chứng minh. OPT là số lượt OPTIMAL trên số lượt của nhóm; gap tính bằng \%. ĐT: đồ thị.}\label{tab:rq3difficulty}
-\centering\small
-\fittable{tables/tab_rq3_difficulty.tex}
-\end{table}
-\FloatBarrier
-
-\textbf{Giới hạn của log.} Các file kết quả chỉ ghi trạng thái cuối, nghiệm cuối, cận cuối, tổng thời gian và số lời gọi SAT của mỗi lượt. Chúng không lưu chuỗi các ngưỡng đã thử cùng kết quả SAT/UNSAT/unknown của từng ngưỡng, nghiệm theo thời gian, hay số conflict và propagation của solver. Vì vậy báo cáo không vẽ được đường hội tụ của $U$ và $L$ theo thời gian, không xác định được chính xác ngưỡng mà \cfg{O-IB} bị hết giờ trên GEOM110b hay GEOM120b, và không kiểm chứng trực tiếp được vì sao lời gọi ở ngưỡng giữa khó hơn. Các giải thích về cơ chế CDCL ở trên vì vậy chỉ là giải thích phù hợp với số liệu cuối; muốn kiểm chứng cần ghi thêm log theo từng ngưỡng hoặc chạy case study riêng.
 
 \FloatBarrier
-\textbf{Trả lời RQ3.} Hybrid không cải thiện Order trên GEOM trong ngân sách 90\,s: biến liên kết làm số biến tăng gấp đôi và thêm trung vị 12\,560 clause channeling nhưng không tăng số lượt chứng minh (1/161/3 so với Order), không đồ thị nào được chứng minh nhiều hơn, và nghiệm khi hết giờ của \cfg{H-ID} kém \cfg{O-ID} ở 11 cặp, chỉ tốt hơn ở 6 cặp. Tìm kiếm nhị phân giảm số ngưỡng phải thử (trung vị 10 xuống 5 lời gọi với Order và Hybrid, 9 xuống 2 với Pairwise) và, đúng như nhận định thứ ba, phải đánh đổi ở hai chỗ. Thứ nhất là chất lượng nghiệm khi hết giờ: \cfg{O-IB} kém \cfg{O-ID} ở 28 cặp, nặng nhất là 25 màu trên GEOM120b khi chỉ kịp 2 lời gọi. Thứ hai là độ khó của từng lời gọi: thời gian trung vị mỗi lời gọi của binary dài gấp 2,1 lần (Order) và 2,9 lần (Hybrid) so với descending, vì các ngưỡng giữa khoảng thường khó hơn các ngưỡng sát nghiệm hiện có; riêng Pairwise thì ngược lại (0,54 lần). Mọi khác biệt chỉ xuất hiện trên đồ thị khó; trên 9 đồ thị dễ, các mở rộng và Order hòa hoàn toàn. Binary search không tăng số lượt chứng minh tối ưu, nhưng đổi chất lượng nghiệm khi hết giờ lấy cận dưới mạnh hơn: nó phù hợp khi mục tiêu là thu hẹp khoảng cận trên đồ thị khó, còn descending phù hợp khi cần nghiệm tốt nhất trong thời gian giới hạn. Vì ma trận hiện tại không có repeated binary, báo cáo không kết luận về binary dưới chế độ repeated.
+\subsection{RQ2. Chi phí dựng lại và giữ bộ giải}\label{sec:rq2}
 
-\subsection{RQ4: so sánh với các baseline}\label{sec:rq4}
 
-Xét tám cấu hình gốc, Order (\cfg{O-RD} 134, \cfg{O-ID} 133 lượt OPTIMAL) đứng đầu, tiếp theo là CP-SAT (125), CP Optimizer (94), Pairwise (71--73), Gurobi (70) và CPLEX MIP (50). Đường cactus ở Hình~\ref{fig:cactus}(A) cho cùng thứ hạng trên tập runtime: Order chứng minh 110/125 cặp, CP-SAT 107, CP Optimizer 91, Pairwise 71--73, Gurobi 70, CPLEX MIP 50. Bảng~\ref{tab:rq4} dùng \cfg{O-ID} làm cấu hình SAT tham chiếu; đây là lựa chọn trình bày sau khi đã xem dữ liệu, không phải lựa chọn đăng ký trước. \cfg{O-ID} không thua bất kỳ baseline nào về số lượt chứng minh: hơn CP-SAT 8 cặp, CP Optimizer 39, Gurobi 63 và CPLEX MIP 83. Trên các cặp cùng OPTIMAL, \cfg{O-ID} nhanh hơn CP-SAT ở 102/107 cặp (trung bình nhân 4,7 lần) và nhanh hơn các baseline còn lại ở mọi cặp (Hình~\ref{fig:paired}(B)).
+RQ2 giữ nguyên cách mã hóa và cùng chọn $k=U-1$. Một bên tạo CNF và MiniSat22 mới ở mỗi ngưỡng, còn bên kia dùng lại công thức nền qua các giả thiết tạm thời. Nếu chỉ xét Solve, phần dựng lại vốn là chi phí đặc trưng của Repeated sẽ bị bỏ qua. Do đó phần này xem cả Build, Solve và Total.
 
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_cactus.pdf}
-\caption{Số cặp đồ thị--đợt được chứng minh tối ưu theo thời gian solve trên tập runtime (25 đồ thị $\times$ 5 đợt $=125$ cặp), thang log. (A) Tám cấu hình gốc; (B) chín cấu hình SAT. Số trong ngoặc là số cặp OPTIMAL. Đường chấm gạch đỏ là ngân sách 90\,s.}
-\label{fig:cactus}
-\end{figure}
-\FloatBarrier
+\topic{Chi phí dựng và tổng thời gian của cả tập}
 
-\begin{table}[width=\linewidth,cols=7,pos=htbp]
-\caption{RQ4: so sánh theo cặp giữa \cfg{O-RD}/\cfg{O-ID} và các baseline, cùng hai cặp giữa các baseline. Xem chú thích Bảng~\ref{tab:rq1}.}\label{tab:rq4}
-\centering\small
-\fittable{tables/tab_rq4_pairs.tex}
-\end{table}
-\FloatBarrier
+Bảng~\ref{tab:cost} giữ nguyên mã hóa và chiến lược giảm dần. Mỗi thời gian trung bình dùng cả các lượt chưa hoàn tất trong 125 lượt Windows, nhờ đó một cấu hình thường hết giờ vẫn được phản ánh trong tổng chi phí.
+\begin{reporttable}{Dựng lại (RD) so với giữ bộ giải (ID)}{tab:cost}{Build, Solve và Total là trung bình cộng trên 125 lượt Windows. OPT đếm trên 165 lượt. Các cột thời gian được làm tròn độc lập. Xếp hạng RD và ID riêng cho mỗi mã hóa. OPT lớn hơn, thời gian nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\input{tables/tab_cost.tex}
+\end{reporttable}
 
-Các baseline có điểm mạnh riêng. CP-SAT có $U$ tốt hơn \cfg{O-ID} ở 3 cặp (GEOM100a và GEOM110b ở đợt 1, GEOM120b ở đợt 5) và chứng minh GEOM90a, GEOM80b ở 4/5 đợt, nơi CP Optimizer và hai MIP đều không chứng minh được. Trong nhóm không dùng binary search, CP-SAT cho cận dưới mạnh nhất trên sáu đồ thị chưa đóng (trung vị 49, so với 27 của Gurobi và CP Optimizer và 10 của SAT descending), nên có $\overline{\Gapcert}$ thấp nhất trong tám cấu hình gốc (8,54\%). Hai engine MIP trên cùng mô hình cho kết quả khác nhau rõ: Gurobi chứng minh hơn CPLEX MIP 20 cặp và nhanh hơn 2,7 lần trên các cặp cùng OPTIMAL, nhưng cả hai đều có $\overline{\Gapref}$ cao (11,2\% và 17,4\%) và trung vị thời gian solve lớn (25\,s với Gurobi, 90\,s với CPLEX MIP). CP-SAT vượt CP Optimizer 31 cặp về chứng minh. Hai cặp baseline này cần được đọc khác nhau. Gurobi và CPLEX MIP giải \emph{cùng} mô hình assignment \eqref{eq:mip-obj}--\eqref{eq:mip-edge} với cùng nghiệm khởi đầu, nên chênh lệch giữa chúng phản ánh engine. Ngược lại, CP Optimizer (ràng buộc $|c_u-c_v|\ge w$) và CP-SAT (biến Boolean chọn hướng cho mỗi cạnh) khác nhau cả về mô hình lẫn engine, nên chênh lệch 31 cặp giữa chúng không thể quy riêng cho engine hay cho cách mô hình hóa.
+Ở Pairwise, thời gian dựng giảm từ 10,036 xuống 0,357 giây. Pha giải trung bình tăng nhẹ, từ 40,510 lên 40,816 giây, nhưng tổng hai pha vẫn giảm hơn 9 giây mỗi lượt. Ở Order, Build giảm từ 1,087 xuống 0,063 giây, trong khi tổng giảm từ 12,249 xuống 11,537 giây, khoảng 5,8\%. Ở Hybrid, Build giảm từ 1,936 xuống 0,073 giây. Số lượt OPT chỉ thay đổi từ một đến hai lượt cho từng mã hóa.
 
-Bảng~\ref{tab:rq4crit} gom tám cấu hình gốc theo từng tiêu chí. Ngoài số lượt chứng minh, bảng có thêm ba tiêu chí: khả năng mở rộng (số lượt OPTIMAL trên 12 đồ thị có $n\ge 90$), độ ổn định giữa các đợt (số đồ thị mà số lượt OPTIMAL hoặc giá trị $U$ thay đổi giữa năm đợt) và tổng thời gian thực (số lượt có wall time vượt 100\,s). Cột cuối ghi kích thước mô hình trung vị. Kích thước chỉ dùng để giải thích, không dùng để xếp hạng, vì một clause, một ràng buộc tuyến tính và một ràng buộc CP có sức nặng khác nhau.
 
-\begin{table}[width=\linewidth,cols=11,pos=htbp]
-\caption{RQ4: tám cấu hình gốc theo từng tiêu chí (năm đợt). OPT trên 165 lượt; ``OPT $n{\ge}90$'' trên 60 lượt của 12 đồ thị 90--120 đỉnh; gap trên 165 lượt; Solve TV (trung vị) và Build TB (trung bình) trên 125 lượt của tập runtime; ``Wall $>100$\,s'' đếm trên 165 lượt; ``ĐT đổi OPT'' và ``ĐT đổi $U$'' là số đồ thị (trên 33) mà số lượt OPTIMAL, hoặc giá trị $U$, khác nhau giữa các đợt; ``Biến / ràng buộc'' là trung vị (với SAT là số clause).}\label{tab:rq4crit}
-\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\fittable{tables/tab_rq4_criteria.tex}
-\end{table}
-\FloatBarrier
+Tính theo tỷ trọng của Total trung bình, pha dựng chiếm xấp xỉ 19,9\% ở P-RD, 8,9\% ở O-RD và 14,7\% ở H-RD. Khi giữ bộ giải, các tỷ trọng tương ứng đều dưới 1\%. Phần tiết kiệm này đến từ việc dùng lại cùng một CNF nền qua nhiều ngưỡng, và rõ hơn ở những công thức tốn thời gian dựng.
 
-Bảng~\ref{tab:rq4ext} là bảng thứ hai, đặt năm cấu hình mở rộng cạnh \cfg{O-ID} (cấu hình SAT tham chiếu) và CP-SAT (baseline mạnh nhất), trên cùng 33 đồ thị, cùng năm đợt và cùng ngân sách 90\,s. Bốn mở rộng dựa trên Order hoặc Hybrid đều chứng minh 131--132/165 lượt, ngang \cfg{O-ID} (133) và hơn CP-SAT (125); trên các đồ thị $n\ge 90$ chúng đạt 26--27/60, so với 28/60 của \cfg{O-ID} và 24/60 của CP-SAT. Khác biệt rõ nhất nằm ở hai tiêu chí chất lượng. Hai cấu hình tìm kiếm nhị phân \cfg{O-IB} và \cfg{H-IB} có $\overline{\Gapcert}$ chỉ 4,0--4,1\%, thấp nhất trong cả 13 cấu hình và thấp hơn CP-SAT (8,5\%), nhưng $\overline{\Gapref}$ là 1,9--2,1\%, cao hơn CP-SAT (0,40\%) và \cfg{O-ID} (0,16\%). Hybrid descending gần như trùng Order ($\overline{\Gapref}$ 0,15--0,21\%, $\overline{\Gapcert}$ 17,3--17,8\%). Về chi phí, \cfg{H-RD} phải dựng lại CNF lớn hơn của Hybrid ở mỗi ngưỡng nên có build trung bình 1,94\,s, lâu nhất 24\,s và 11 lượt có wall time vượt 100\,s, còn các mở rộng incremental đều build dưới 0,1\,s trung bình và không lượt nào vượt 100\,s. Các mở rộng ổn định như Order: số lượt OPTIMAL chỉ thay đổi giữa các đợt trên một đồ thị (GEOM90b), và $U$ của các cấu hình binary chỉ thay đổi trên 2 đồ thị. \cfg{P-IB} cho thấy mở rộng không bù được encoding yếu: chỉ 71/165 lượt và 1/60 trên đồ thị lớn, tương tự Pairwise gốc. Như vậy, khi đưa cả năm mở rộng vào, kết luận của RQ4 chỉ đổi ở một tiêu chí: nếu cần khoảng cận được chứng nhận hẹp nhất khi hết giờ, \cfg{O-IB} và \cfg{H-IB} vượt CP-SAT, với cái giá là nghiệm kém hơn.
+Tuy nhiên, số lượt chứng minh chỉ thay đổi nhẹ. P-ID tăng hai lượt so với P-RD, còn O-ID và H-ID mỗi cấu hình giảm một lượt so với RD. Phần ngân sách dành cho giải không tăng nhờ tiết kiệm Build trong thiết kế này, vì hạn 90 giây chỉ trừ Solve. Giảm Build trực tiếp làm chương trình hoàn tất sớm hơn về tổng thời gian, nhưng lợi ích về số chứng nhận còn phụ thuộc tìm kiếm trên công thức được giữ lại.
 
-\begin{table}[width=\linewidth,cols=11,pos=htbp]
-\caption{RQ4, bảng thứ hai: năm cấu hình mở rộng (dưới đường kẻ) đặt cạnh \cfg{O-ID} và CP-SAT (trên đường kẻ), theo cùng các tiêu chí và cùng cách tính như Bảng~\ref{tab:rq4crit}.}\label{tab:rq4ext}
-\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\fittable{tables/tab_rq4_criteria_ext.tex}
-\end{table}
-\FloatBarrier
+\topic{Hệ số thời gian khi cả hai cấu hình hoàn tất}
+Bảng~\ref{tab:incpairs} bổ sung hệ số trên đúng các cặp cùng OPTIMAL. Hai hệ số dùng cùng cỡ giao để tách tác động của việc cộng thêm Build.
+\begin{reporttable}{Incremental ($A$) so với Repeated ($B$)}{tab:incpairs}{GM Solve và GM Total dùng các cặp Windows cùng OPT; giá trị lớn hơn 1 nghĩa là $A$ nhanh hơn.}
+\input{tables/tab_incremental_pairs.tex}
+\end{reporttable}
+
+
+Trên 70 cặp Pairwise cùng đạt OPT, tỷ số RD/ID của Solve bằng 0,91 và của Total bằng 1,74. Với 110 cặp Order cùng đạt OPT, hai tỷ số lần lượt là 1,06 và 2,02. Với Hybrid, chúng là 1,12 và 2,67 trên 110 cặp. Hệ số 2,02 của Order và mức giảm 5,8\% ở bảng có thể cùng đúng: hệ số đầu ghép tỷ số từng cặp hoàn tất rồi lấy trung bình nhân, còn mức giảm sau so hai trung bình trên toàn tập thời gian. Trong các phép đo này, lợi ích rõ nhất của Incremental là giảm thời gian dựng mô hình.
+
+
+Hai phép tổng hợp cần được giữ cùng nhau khi lựa chọn phương pháp. Với một lô gồm nhiều lượt hết giờ, chi phí 90 giây ở các lượt đó có trọng số lớn trong trung bình toàn lô. Với các lượt cả hai chứng minh được, chi phí dựng lại có thể chiếm phần lớn tổng của một lượt ngắn. Chính vì vậy hệ số Total trên tập giao có thể lớn hơn nhiều mức giảm thời gian trung bình của cả lô.
+
+\keyresult{Incremental SAT giảm rõ chi phí dựng lại; mức cải thiện Solve và số lượt chứng minh phụ thuộc mã hóa.}
+Trong thiết lập đã đo, lợi ích về Total hiện diện ở cả ba mã hóa, còn số OPT chỉ thay đổi một đến hai lượt. Đây là câu trả lời cho RQ2 khi cả hai phía dùng cùng chiến lược giảm dần.
+
 
 \FloatBarrier
-\textbf{Trả lời RQ4.} Trên GEOM với ngân sách 90\,s, không có cấu hình nào tốt nhất ở mọi tiêu chí.
-\begin{itemize}
-\item \emph{Khi cần chứng minh tối ưu}, Order là lựa chọn tốt nhất: \cfg{O-RD} và \cfg{O-ID} chứng minh 134 và 133 trên 165 lượt, so với 125 của CP-SAT, 94 của CP Optimizer, 70 của Gurobi và 50 của CPLEX MIP. Về chứng minh, \cfg{O-ID} không thua baseline nào ở cặp nào; về thời gian, nó nhanh hơn CP-SAT ở 102/107 cặp cùng OPTIMAL (trung bình nhân 4,7 lần).
-\item \emph{Khi đồ thị lớn}, khoảng cách rõ nhất: trên 60 lượt của các đồ thị 90--120 đỉnh, Order chứng minh 28--29 lượt, CP-SAT 24, CP Optimizer 13, Gurobi 3, Pairwise 1--2 và CPLEX MIP 0.
-\item \emph{Khi cần nghiệm tốt lúc hết giờ}, Order và CP-SAT gần ngang nhau: $\overline{\Gapref}$ là 0,14--0,16\% với Order và 0,40\% với CP-SAT. Trên sáu đồ thị còn mở, Order đạt nghiệm tốt nhất ở cả sáu, CP-SAT ở năm (riêng GEOM110a, CP-SAT dừng ở 71 so với 69 của Order); CP-SAT chỉ cho $U$ tốt hơn \cfg{O-ID} ở 3 cặp, còn \cfg{O-ID} tốt hơn ở 19 cặp. Hai engine MIP kém rõ ($\overline{\Gapref}$ 11,2\% và 17,4\%): CPLEX MIP giữ nguyên nghiệm tham lam ban đầu ở 111/115 lượt chưa OPTIMAL.
-\item \emph{Khi cần thu hẹp khoảng cận lúc chưa chứng minh xong}, CP-SAT tốt nhất trong tám cấu hình gốc ($\overline{\Gapcert}=8{,}5\%$) và cho cận dưới tốt nhất trên năm trong sáu đồ thị còn mở (đồ thị còn lại là Gurobi), vì nó nâng cận dưới liên tục trong lúc tìm kiếm. Order descending chỉ nâng cận dưới ở lần UNSAT cuối nên $\overline{\Gapcert}$ còn 16,3--16,8\%; muốn bù cần tìm kiếm nhị phân (\cfg{O-IB} đạt 4,0\%, Mục~\ref{sec:rq3}).
-\item \emph{Khi chi phí dựng mô hình và tổng thời gian quan trọng}, \cfg{O-ID} rẻ nhất: build trung bình 0,06\,s, lâu nhất 0,8\,s, và không lượt nào có wall time vượt 100\,s. \cfg{O-RD} phải dựng lại CNF ở mỗi ngưỡng (trung bình 1,09\,s, lâu nhất 19\,s, 6 lượt vượt 100\,s); \cfg{P-RD} tệ nhất (trung bình 10,0\,s, lâu nhất 165\,s, 48 lượt vượt 100\,s, wall tới 256\,s). Các baseline build trung bình 0,17--0,76\,s và không lượt nào vượt quá 101,2\,s.
-\item \emph{Về độ ổn định giữa các đợt}, Order ổn định nhất: chỉ GEOM90b có số lượt OPTIMAL thay đổi giữa các đợt, và $U$ thay đổi trên 6 đồ thị; CP-SAT là 3 và 7, CP Optimizer 4 và 8, Gurobi 2 và 20, Pairwise 1--2 và 15--18. CPLEX MIP có $U$ thay đổi trên chỉ 3 đồ thị, nhưng đó là do nó hầu như không cải thiện được nghiệm ban đầu, không phải một ưu điểm.
-\item \emph{Về kích thước mô hình}, CP Optimizer và CP-SAT dùng biến nguyên nên mô hình nhỏ nhất (trung vị 71 biến / 429 ràng buộc và 430 / 792), trong khi SAT và MIP phải nhị phân hóa miền màu (khoảng 4\,100--4\,200 biến; Order khoảng 23\,000 clause, Pairwise khoảng 290\,000, MIP 20\,121 ràng buộc). Mô hình nhỏ không bảo đảm giải nhanh: CP Optimizer có mô hình nhỏ nhất nhưng chỉ chứng minh 94 lượt.
-\item \emph{Giới hạn của Order} là cận dưới yếu khi hết giờ (đã nêu ở trên) và lỗi crash của MiniSat22 trên Windows ở 24 lượt Order/Hybrid (Mục~\ref{sec:design}); CP-SAT và các baseline thương mại không gặp lỗi này. Ngoài thực nghiệm, CPLEX và Gurobi cần giấy phép thương mại (có bản học thuật), còn PySAT và OR-Tools là mã nguồn mở.
-\end{itemize}
-Đúng như nhận định thứ tư, thứ hạng đổi theo độ khó và tiêu chí. Trên chín đồ thị $n\le 40$, mọi cấu hình gần như hòa (45/45 lượt OPTIMAL, riêng CPLEX MIP 40/45); khi xét khoảng cận được chứng nhận, CP-SAT đứng trên Order; Pairwise, cũng là SAT, xếp sau CP Optimizer ở hầu hết các tiêu chí và gần ngang Gurobi về số lượt chứng minh (71--73 so với 70). Mỗi dòng vì vậy là một cặp mô hình--engine cụ thể, không đại diện cho toàn bộ họ SAT, CP hay ILP, và kết quả không cho phép kết luận SAT luôn tốt hơn CP hay MIP.
+\subsection{RQ3a. Chi phí biểu diễn và kết quả của Hybrid}\label{sec:rq3}
 
-\subsection{Thảo luận và giới hạn}
 
-\textbf{Ba trường hợp tiêu biểu.} Bảng~\ref{tab:cases} ghi cận ban đầu, cận cuối, trạng thái và thời gian qua năm đợt cho ba đồ thị minh họa ba nhận xét chính của báo cáo.
-\begin{enumerate}
-\item \emph{Pairwise repeated tốn chi phí dựng lại mô hình} (GEOM120a, $L_0=10$, $U_0=112$, nghiệm tốt nhất đã biết $B=82$). \cfg{P-RD} dựng lại CNF khoảng 2,25 triệu clause ở 25--26 ngưỡng, tốn 30--165\,s build và 121--256\,s wall time, rồi kết thúc TIMEOUT ở cả năm đợt với $U=87$--$88$ và $L=10$. \cfg{P-ID} cũng TIMEOUT với $U=86$--$89$, nhưng chỉ tốn 1,4--4,7\,s build và 92--95\,s wall time.
-\item \emph{Tìm kiếm nhị phân cùng số lượt chứng minh nhưng nghiệm kém hơn} (GEOM110a, $L_0=10$, $U_0=96$, $B=69$). Cả \cfg{O-ID} và \cfg{O-IB} đều chưa chứng minh được ở đợt nào và đều dùng hết 90\,s solve. \cfg{O-ID} đi qua 27--28 ngưỡng và dừng ở $U=69$--$70$ nhưng $L$ vẫn là 10; \cfg{O-IB} chỉ qua 4 ngưỡng, dừng ở $U=74$ nhưng đã nâng $L$ lên 64. Trên GEOM110b, đánh đổi còn rõ hơn: \cfg{O-IB} dừng sau 2 lời gọi với $U=97=U_0$, tức không cải thiện được nghiệm tham lam ban đầu, dù đã chứng nhận $L=54$.
-\item \emph{CP-SAT cạnh tranh tốt} (GEOM110b, $L_0=10$, $U_0=97$, $B=77$). Không cấu hình nào chứng minh được đồ thị này. CP-SAT đạt $U=77$ ở bốn trong năm đợt (đợt còn lại là 79) và chứng nhận $L=41$ ở mọi đợt, trong khi \cfg{O-ID} đạt $U=77$--$78$ nhưng $L$ vẫn là 10; CP Optimizer dừng ở $U=78$--$80$ và Gurobi ở 96--97. Trên GEOM90a ($U_0=84$, $K^\ast=63$), CP-SAT chứng minh tối ưu ở bốn đợt sau 26--70\,s, trong khi CP Optimizer và hai engine MIP không chứng minh được đợt nào và CPLEX MIP còn giữ nguyên $U=84$; \cfg{O-ID} vẫn nhanh hơn (cả năm đợt, 6--19\,s).
-\end{enumerate}
+Hybrid thay đổi biểu diễn nhưng giữ được các cặp đối chứng theo RD, ID và IB. Việc đánh giá cần kiểm tra đồng thời phần công thức thêm vào và kết quả đạt được. Mệnh đề cạnh ngắn hơn có thể thay đổi suy luận, trong khi các biến và liên kết bổ sung làm công thức lớn hơn. Các số đo dưới đây xác định kết quả tổng hợp của thay đổi đó.
 
-\begin{table}[width=\linewidth,cols=7,pos=htbp]
-\caption{Ba trường hợp tiêu biểu qua năm đợt. $L_0$, $U_0$: cận ban đầu; $B$: nghiệm tốt nhất đã biết; $U$, $L$: cận cuối của cấu hình (khoảng qua năm đợt); thời gian tính bằng giây.}\label{tab:cases}
-\centering\footnotesize
-\begin{tabular}{@{}llllrrl@{}}
-\toprule
-Trường hợp & Đồ thị ($L_0$/$U_0$/$B$) & Mã & Trạng thái & $U$ & $L$ & Thời gian\\
-\midrule
-(1) Build lớn & GEOM120a (10/112/82) & \cfg{P-RD} & 5 TIMEOUT & 87--88 & 10 & build 30--165; wall 121--256\\
- & & \cfg{P-ID} & 5 TIMEOUT & 86--89 & 10 & build 1,4--4,7; wall 92--95\\
-\addlinespace
-(2) Binary & GEOM110a (10/96/69) & \cfg{O-ID} & 5 TIMEOUT & 69--70 & 10 & solve 90; 27--28 lời gọi\\
- & & \cfg{O-IB} & 5 TIMEOUT & 74 & 64 & solve 90; 4 lời gọi\\
-\addlinespace
-(3) CP-SAT & GEOM110b (10/97/77) & \cfg{CS} & 5 FEASIBLE & 77--79 & 41 & solve 90\\
- & & \cfg{O-ID} & 5 TIMEOUT & 77--78 & 10 & solve 90; 20--21 lời gọi\\
- & & \cfg{O-IB} & 5 TIMEOUT & 97 & 54 & solve 90; 2 lời gọi\\
-\bottomrule
-\end{tabular}
-\end{table}
+\topic{Chi phí của liên kết gán màu và ngưỡng}
+
+Bảng~\ref{tab:encoding} cho thấy Hybrid có 8\,400 biến và 35\,137 mệnh đề ở trung vị, so với 4\,160 và 23\,421 của Order. Số mệnh đề chỉ dùng để liên kết hai nhóm biến có trung vị 12\,560. Các trung vị thành phần được tính riêng trên từng phân bố nên tổng của chúng có thể khác trung vị của tổng. Bảng~\ref{tab:hybrid} kiểm tra liệu phần biểu diễn thêm có đi cùng cải thiện về kết quả khi chế độ chạy được giữ cố định.
+\begin{reporttable}{Hybrid (H) so với Order (O)}{tab:hybrid}{Build là trung bình trên 125 lượt Windows. Hai cột OPT và phép đếm ghép cặp dùng 165 lượt mỗi cấu hình. Xếp hạng O và H trong từng hàng. OPT lớn hơn, Build nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\input{tables/tab_hybrid.tex}
+\end{reporttable}
+
+Dựng lại ở từng ngưỡng làm chi phí liên kết hiện rõ nhất. Build trung bình tăng từ 1,087 lên 1,936 giây, trong khi số OPT giảm từ 134 xuống 132. Ở RD và ID, Hybrid đều chứng minh được một cặp mà Order còn mở nhưng bỏ lỡ ba cặp theo chiều ngược lại. Ở IB, tổng số OPT bằng nhau và mỗi bên chứng minh thêm đúng một cặp riêng. Bằng chứng cho thấy phần biểu diễn Hybrid có chi phí đo được và chưa tạo mức tăng ổn định về số chứng nhận.
+
+
+\topic{Chất lượng nghiệm và tính ổn định của lợi ích}
+Về nghiệm cuối, H-ID tốt hơn O-ID ở 6 cặp và kém hơn ở 11 cặp. 148 cặp còn lại bằng nhau. Trong IB, Hybrid tốt hơn Order ở một cặp và kém hơn ở hai cặp. Các thay đổi về chất lượng vì thế cũng có cả hai chiều. Kết hợp với việc mỗi chế độ chỉ có một vài cặp khác trạng thái OPT, dữ liệu chưa cho thấy một cải thiện ổn định từ phần liên kết thêm.
+
+Trên giao Windows cùng OPT, GM Solve của H-RD/O-RD theo chiều thời gian Order chia Hybrid bằng 1,04, và ở ID bằng 1,09. Đến IB, hệ số còn 0,89. Sự thay đổi chiều giữa các chế độ cho thấy kết quả của Hybrid cần được gắn với cả cơ chế thực thi và chiến lược chọn ngưỡng. Bộ đếm xung đột, số lần lan truyền và thời gian từng ngưỡng sẽ giúp kiểm tra cụ thể vai trò của liên kết trong những khác biệt này.
+
+\keyresult{Hybrid tăng chi phí biểu diễn và chưa tạo lợi ích nhất quán so với Order trên bộ GEOM đã đo.}
+Kết luận RQ3a dựa trên cả chi phí dựng lẫn các cặp kết quả theo ba chế độ. Các cặp Hybrid tốt hơn và kém hơn đều được tính để phản ánh đầy đủ kết quả.
+
+
 \FloatBarrier
+\subsection{RQ3b. Tìm kiếm nhị phân thay đổi nghiệm và cận như thế nào?}
 
-Ngoài ba trường hợp trên, GEOM90b là đồ thị duy nhất mà kết quả Order thay đổi giữa các đợt: \cfg{O-RD} chứng minh ở 4/5 đợt, \cfg{O-ID} ở 3/5, \cfg{O-IB} ở 2/5, Hybrid ở 1--2/5. Đây là bằng chứng rằng cực tính khởi tạo theo seed có thể quyết định việc chứng minh xong trước ngân sách ở các đồ thị nằm sát ranh giới, và là lý do báo cáo không gọi các khác biệt một cặp ở RQ2 và RQ3 là có ý nghĩa.
 
-Bảng~\ref{tab:threats} tóm tắt các giới hạn chính.
+RQ3b giữ nguyên mã hóa và cùng dùng Incremental, chỉ thay $k=U-1$ bằng ngưỡng giữa khoảng cận. Một lời gọi UNSAT ở giữa khoảng có thể nâng cận dưới sớm. Một lời gọi khó cũng có thể dùng gần hết ngân sách trước khi tìm thêm nghiệm. Phần này vì thế xét ba bằng chứng liên tiếp, gồm số lời gọi và OPT, phân bố nghiệm cuối, rồi khoảng cận.
 
-\begin{table}[width=\linewidth,cols=3,pos=htbp]
-\caption{Các giới hạn của nghiên cứu và cách giảm ảnh hưởng.}\label{tab:threats}
-\centering\small
-\begin{tabular}{@{}p{0.15\linewidth}p{0.38\linewidth}p{0.4\linewidth}@{}}
-\toprule
-Loại & Vấn đề & Cách giảm ảnh hưởng\\
-\midrule
-Đo lường & Ngân sách giới hạn solve, không giới hạn build; không đo peak RSS; ranh giới adapter khác nhau giữa engine. & Báo cáo build, solve và wall riêng; không kết luận về RAM hay CPU time.\\
-Nội tại & MiniSat22 crash ở 24 lượt Order/Hybrid trên Windows (phụ thuộc seed, nguyên nhân gốc chưa rõ), phải chạy lại trên Linux; đợt đầu một phần không cô lập tiến trình; 43 lượt chạy lại do crash/ngủ máy. & Chạy mỗi lượt trong tiến trình riêng để crash không làm mất kết quả khác; so thời gian chỉ trên 25 đồ thị cùng môi trường; giữ lịch sử khôi phục; tách build và solve.\\
-Thống kê & 33 đồ thị, năm đợt nhưng bốn seed; các lượt cùng đồ thị không độc lập. & Ghép theo đồ thị và đợt; báo cáo số cặp $+/=/-$ và trung bình nhân; không dùng p-value.\\
-Bên ngoài & Chỉ GEOM 20--120 đỉnh, $w_{\max}=9$, ngân sách 90\,s, một luồng. & Không suy rộng cho mọi BCP hay chế độ tài nguyên; đề xuất bộ dữ liệu khác và hạn dài hơn.\\
-Chọn cấu hình & \cfg{O-ID} được chọn làm tham chiếu sau khi xem dữ liệu. & Nêu rõ là lựa chọn hậu nghiệm; báo cáo đủ 13 cấu hình.\\
-\bottomrule
-\end{tabular}
-\end{table}
+\topic{Số lời gọi và số chứng nhận}
+
+Bảng~\ref{tab:policy} so sánh hai quy tắc thử ngưỡng khi cùng giữ bộ giải. Hai cột cuối chỉ dùng những cặp mà cả ID và IB còn mở. Nhờ vậy, hai chiến lược được so chất lượng trên đúng cùng một lượt chạy.
+\begin{reporttable}{Số lời gọi SAT trung vị và số OPT trên 165 lượt mỗi chế độ}{tab:policy}{Hai cột cuối đếm số cặp ID tốt hơn, bằng hoặc kém IB trên phần giao còn mở. Nghiệm và khoảng cận càng nhỏ càng tốt. Chỉ xếp hạng hai cột OPT của ID và IB trong từng hàng. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\input{tables/tab_policy.tex}
+\end{reporttable}
+
+Ở Order và Hybrid, số lời gọi trung vị giảm từ 10 xuống 5 khi chia đôi khoảng cận. Ở Pairwise, con số giảm từ 9 xuống 2, nhưng số lượt OPT giảm từ 73 xuống 71. Một lần gọi khó ở gần giữa khoảng có thể dùng phần lớn ngân sách. Do đó số lời gọi ít hơn chưa đủ để kết luận tìm kiếm nhanh hơn hoặc nghiệm tốt hơn.
+
+
+\topic{Chất lượng nghiệm ở các lượt chưa chứng minh tối ưu}
+Hình~\ref{fig:ref} trả lời liệu nghiệm cuối còn cách giá trị tham chiếu bao xa. Mỗi cấu hình có tập lượt chưa OPT riêng, nên phân bố trong hình được đặt cạnh phép đếm trên phần giao ở Bảng~\ref{tab:policy}. Các điểm ngoài râu vẫn được hiển thị để người đọc nhận diện trường hợp sai lệch lớn.
+
+
+\begin{reportfigure}
+\centering\includegraphics[width=.93\linewidth]{figures/ref.pdf}
+\caption{Sai lệch nghiệm $G_{\rm ref}$ trên các lượt chưa đạt OPT. Mỗi hộp ứng với một cấu hình, $n$ bên cạnh tên là số lượt. Vạch giữa là trung vị, hộp trải từ tứ phân vị thứ nhất đến thứ ba. Râu có giới hạn 1,5 lần khoảng tứ phân vị và các điểm ngoài râu được hiển thị.}\label{fig:ref}
+\end{reportfigure}
+
+Hình~\ref{fig:ref} cho thấy sai lệch trung vị của O-ID là 1,19\% trên 32 lượt còn mở, so với 7,25\% của O-IB trên 33 lượt. Các hộp có thể chứa những đồ thị khác nhau. Khi ghép đúng 30 cặp cùng còn mở, giảm dần cho nghiệm tốt hơn ở 25, bằng ở 3 và kém ở 2 cặp. Với Hybrid, kết quả tương ứng là 31/1/1 trên 33 cặp. Với Pairwise, giảm dần thắng 82/91 cặp cùng còn mở. H-RD còn có trung vị sai lệch bằng 0\% trên 33 lượt chưa đạt OPT, cho thấy có thể khớp tham chiếu trước khi đóng được cận.
+
+
+Trung vị chỉ mô tả phần giữa của phân bố. Trên GEOM120b, O-IB có ba lượt đạt $U=84$ nhưng hai lượt còn lại giữ $U=110$, trong khi O-ID đạt $U=85$ ở những lượt tương ứng. Chênh 25 đơn vị trong hai lượt là lý do cần đọc cả các giá trị ở xa trung tâm. Nhật ký cuối cho biết số lời gọi đã thử, nhưng thời gian dành cho từng ngưỡng chưa được lưu để mô tả đầy đủ trình tự dẫn đến kết quả.
+
+\topic{Khoảng cận và tiến triển của chứng minh}
+Hình~\ref{fig:cert} dùng cùng thứ tự cấu hình để đối chiếu khoảng cận tương đối. Một cấu hình có sai lệch nghiệm nhỏ ở hình trước vẫn có thể nằm ở vùng khoảng cận cao nếu cận dưới chưa được nâng lên.
+
+
+\begin{reportfigure}
+\centering\includegraphics[width=.93\linewidth]{figures/cert.pdf}
+\caption{Khoảng cận $G_{\rm cert}$ trên các lượt chưa đạt OPT. Giá trị nhỏ biểu thị hai cận của chính lượt chạy nằm gần nhau hơn. Mẫu của từng cấu hình và quy ước hộp, râu, điểm ngoài râu giống Hình~\ref{fig:ref}.}\label{fig:cert}
+\end{reportfigure}
+
+Trong Hình~\ref{fig:cert}, trung vị của O-ID là 86,30\%, còn O-IB là 13,89\%. Trên cùng 30 cặp còn mở thuộc sáu đồ thị, nhị phân thu hẹp khoảng cận ở cả 30 cặp và nâng trung vị cận dưới từ 10 lên 63. GEOM110a minh họa hai tác động đồng thời. Qua năm đợt, O-ID giữ $U=69$--70 và $L=10$, còn O-IB giữ $U=74$ và $L=64$. O-ID tìm được nghiệm tốt hơn 4--5 đơn vị, nhưng O-IB loại thêm 54 giá trị ở đầu dưới. Với Hybrid, IB cũng cho khoảng cận hẹp hơn ở cả 33 cặp cùng mở. Với Pairwise, kết quả gần như chia đều, ID hẹp hơn ở 45 cặp và IB hẹp hơn ở 46 cặp. Vì vậy, kết luận về ưu thế thu hẹp cận của nhị phân gắn với Order và Hybrid.
+
+
+GEOM110b là một trường hợp thứ hai. O-IB thử hai ngưỡng và giữ $U=97$, $L=54$. O-ID thử 20--21 ngưỡng và đạt $U=77$--78 nhưng $L$ vẫn bằng 10. Các giá trị cuối cho thấy một phía ưu tiên cải thiện nghiệm sát cận trên, phía kia đã loại được một phần lớn miền thấp. Hai cấu hình vẫn chưa chứng minh được giá trị tối ưu ở đồ thị này.
+
+Khi so phân bố chưa OPT, cỡ mẫu thay đổi vì mỗi cấu hình có thể giải được những lượt khác nhau. Để so trực tiếp hai chiến lược, nhóm chỉ ghép những lượt mà cả hai cùng chưa đạt OPT. Với Order, 30 cặp cùng mở thuộc sáu đồ thị, còn với Hybrid có 33 cặp. Vì vậy số cặp cho biết số phép đo được so, đồng thời cần nhớ rằng các lần lặp chia sẻ cùng đầu vào.
+
+\topic{Thời gian chứng minh của chín cấu hình SAT}
+Hình~\ref{fig:sat} trình bày riêng ba mã hóa để dễ so sánh RD, ID và IB trong từng nhóm, mỗi cấu hình vẫn dùng 125 lượt Windows. Tại một mốc $t$, trục đứng đếm những lượt đạt OPT với Solve không vượt $t$. Lượt chưa OPT giữ trong mẫu số nhưng chưa đóng góp vào chiều cao đường.
+
+
+\begin{reportfigure}
+\centering\includegraphics[width=.98\linewidth]{figures/sat.pdf}
+\caption{Số lượt đã chứng minh tối ưu theo thời gian giải, trình bày riêng theo ba mã hóa. Trong mỗi đồ thị, các đường liền màu xanh dương, cam và xanh lá lần lượt là RD, ID và IB. Ba đồ thị dùng cùng thang trục. Mỗi cấu hình có 125 lượt Windows. Trục thời gian theo logarit, sàn hiển thị 0,01 giây. Số trong ngoặc là tổng lượt OPT.}\label{fig:sat}
+\end{reportfigure}
+
+Ở mốc 1 giây của Hình~\ref{fig:sat}, sáu cấu hình Order và Hybrid đã chứng minh 100--104 lượt, còn ba cấu hình Pairwise đạt 50--56. Tại 90 giây, sáu cấu hình Order và Hybrid đều đạt 110/125. Pairwise đạt 71--73/125. Việc các đường kết thúc ở cùng độ cao chỉ cho biết tổng số lượt bằng nhau. Hình~\ref{fig:cert} cho thấy các chiến lược đạt cùng tổng vẫn có thể trả về các khoảng cận rất khác nhau trên các lượt còn mở.
+
+
+Ở miền thời gian rất nhỏ, sàn hiển thị 0,01 giây làm một số đường có bước tăng ngay tại cùng vị trí. Những bước này gộp nhiều số đo dưới độ phân giải được dùng để so. Trong mỗi đồ thị, RD, ID và IB được phân biệt bằng màu. Những đoạn gần trùng nhau thể hiện kết quả tương tự ở mốc đó. Để so chính xác từng cấu hình, cần đọc thêm kết quả ghép cặp và hai cận cuối.
+
+\keyresult{Nhị phân giảm số lời gọi trung vị, nhưng kết quả về nghiệm và chứng nhận thay đổi theo mã hóa.}
+Trong Order và Hybrid, nhị phân thu hẹp khoảng cận trên mọi cặp cùng mở, còn giảm dần thường cho nghiệm tốt hơn. Với Pairwise, ưu thế khoảng cận gần như chia đều. Như vậy RQ3b xác định cụ thể sự đánh đổi của từng mã hóa giữa chất lượng nghiệm, khoảng cận và số chứng nhận.
+
+
 \FloatBarrier
+\subsection{RQ4. Order so với bốn cấu hình đối chứng}\label{sec:rq4}
+O-ID được giữ làm mốc cho cả bốn phép so sánh vì có chi phí dựng thấp và số lượt tối ưu gần O-RD. Mốc này được chọn sau khi quan sát bộ dữ liệu nên kết quả mang tính mô tả. Bảng~\ref{tab:controls} ghép O-ID với từng đối chứng trên cùng đồ thị và đợt.
 
-%% ===================================================================
-\section{Kết luận và hướng phát triển}\label{sec:conclusion}
+\begin{reporttable}{So sánh O-ID với từng đối chứng}{tab:controls}{OPT lớn đếm trên 60 lượt ở cỡ 90--120 đỉnh. Tỷ số Solve là thời gian của đối chứng chia thời gian O-ID rồi lấy trung bình nhân trên các cặp Windows cùng OPT. Cột cuối là khoảng cận trung bình của đối chứng trên 165 lượt. Xếp hạng bốn đối chứng theo OPT, OPT lớn và khoảng cận. Hai cột OPT lớn hơn và khoảng cận nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\input{tables/tab_controls.tex}
+\end{reporttable}
 
-Báo cáo đã cài đặt và đánh giá hai encoding SAT theo yêu cầu (Pairwise, Order) với hai cơ chế (SAT nhiều lần, incremental), bốn baseline (CP Optimizer, CPLEX MIP, Gurobi, CP-SAT) và hai mở rộng (Hybrid, tìm kiếm nhị phân) trên 33 đồ thị GEOM, 2\,145 lượt. Về RQ1, Order chứng minh tối ưu gần gấp đôi Pairwise (134 so với 71 lượt ở repeated), không thua ở cặp nào và nhanh hơn 8--12 lần trên các cặp cùng chứng minh, với số clause nhỏ hơn khoảng 12 lần. Về RQ2, incremental SAT không tăng số lượt chứng minh nhưng giảm thời gian build hơn một bậc độ lớn và làm tổng build+solve nhanh hơn 1,7--2,7 lần. Về RQ3, Hybrid không cải thiện Order; tìm kiếm nhị phân đổi nghiệm khi hết giờ kém hơn lấy cận dưới mạnh hơn và cho cận dưới tốt nhất trên cả sáu đồ thị còn mở. Về RQ4, Order incremental chứng minh nhiều hơn và nhanh hơn cả bốn baseline; CP-SAT là baseline mạnh nhất.
+Trên 165 lượt, O-ID đạt 133 OPT, hơn CP-SAT 8, CP Optimizer 39, Gurobi MIP 63 và CPLEX MIP 83 lượt. Cả bốn phép so sánh đều không có cặp nào chỉ đối chứng đạt OPT. Trên 60 lượt ở cỡ 90--120 đỉnh, O-ID đạt 28, lần lượt cao hơn bốn đối chứng 4, 15, 25 và 28 lượt. Trong 107 cặp Windows mà O-ID và CP-SAT cùng chứng minh tối ưu, tỷ số Solve là 4,69. Các tỷ số lớn hơn của hai bộ giải MIP chỉ áp dụng cho tập giao nhỏ hơn của từng bộ giải.
 
-Hướng phát triển gồm: đo lại trong một môi trường và một chế độ cô lập thống nhất; thử backend SAT khác như CaDiCaL hoặc Glucose để tránh lỗi crash của MiniSat22 trên Windows; thêm seed và bộ đồ thị khác, ngân sách dài hơn cho sáu đồ thị còn mở; ghi log theo từng ngưỡng, conflicts và peak RSS để phân tích cơ chế; khảo sát các encoding AMO khác như sequential counter \cite{sinz2005} cho Pairwise và chiến lược lai descending--binary nhằm giữ cả nghiệm tốt lẫn cận dưới mạnh.
 
-%% ===================================================================
-\section*{Đóng góp của các tác giả (CRediT)}
-\printcredits
+Có thể đọc phép so sánh với CP-SAT cụ thể như sau. Trong 165 cặp, 8 cặp chỉ O-ID đạt OPT, còn 157 cặp bằng nhau về trạng thái. Một phần các cặp bằng là cả hai đều chưa OPT nên không tham gia phép tính GM. Trên 107 cặp Windows cùng đạt OPT, O-ID nhanh hơn theo quy tắc chênh 10\% ở 102 cặp và hòa ở 5 cặp. Hệ số 4,69 vì thế mô tả tốc độ trên chính những trường hợp cả hai đã giải xong.
 
-\section*{Data Availability}
-Mã nguồn, dữ liệu đồ thị, năm tệp kết quả thô, các tệp tổng hợp và script phân tích được lưu tại \url{https://github.com/kmt74/bandwith-coloring-problem} \cite{repo}. Năm đợt đo được công bố ở commit \texttt{ced1d3b} (merge vào \texttt{main} tại \texttt{6097441}; bộ dữ liệu chuẩn được giữ ở \texttt{597290f}); checksum và biên bản kiểm tra nằm trong \texttt{results/diagnostics/five-experiments-audit.json}. Mọi bảng và hình trong báo cáo được tạo lại bằng
-\texttt{python report/paper/analysis/analyze.py} rồi \texttt{python report/paper/analysis/figures.py}. Đồ thị GEOM lấy từ COLOR02 \cite{color02}; nguồn không nêu rõ giấy phép dữ liệu.
+\topic{Tốc độ hoàn tất trong tập Windows}
 
-%% ===================================================================
+
+\begin{reportfigure}
+\centering\includegraphics[width=.93\linewidth]{figures/base.pdf}
+\caption{Số lượt đã chứng minh tối ưu theo thời gian giải của tám cấu hình gốc. Mỗi đường dùng 125 lượt Windows. Trục ngang chỉ tính Solve. Mốc 90 giây là ngân sách giải, số trong ngoặc là số lượt OPT trên tập này.}\label{fig:base}
+\end{reportfigure}
+
+Tại mốc 1 giây trong Hình~\ref{fig:base}, O-RD chứng minh được 102 lượt, O-ID đạt 101, còn CP-SAT đạt 84. Đến 90 giây, O-ID đạt 110 và CP-SAT đạt 107. Khoảng cách giữa hai đường giảm từ 17 lượt xuống 3 lượt. O-ID vì thế có lợi thế rõ hơn ở những mốc thời gian sớm. CP Optimizer kết thúc ở 91 lượt, Gurobi MIP ở 70 và CPLEX MIP ở 50.
+
+
+Các đường tích lũy giúp đọc thêm sự khác biệt ở từng mốc thời gian. Với O-ID và CP-SAT, chênh lệch 17 lượt ở mốc 1 giây chỉ còn 3 lượt khi hết hạn 90 giây. Như vậy, nếu cần kết quả sớm thì lợi thế của O-ID thể hiện rõ hơn, còn khi chờ đủ hạn thì CP-SAT hoàn tất thêm nhiều lượt và thu hẹp khoảng cách. Hình này dùng Solve trên 25 đồ thị Windows, còn chi phí dựng đã được xét riêng ở RQ2.
+
+\topic{Nghiệm cuối và khoảng cận của các đối chứng}
+Bảng~\ref{tab:quality} tổng hợp hai tiêu chí chất lượng cùng số lượt khớp tham chiếu. Các trung bình sai lệch tính cả những lượt OPT có giá trị 0, nên một phần khác biệt phản ánh số lượt đã đóng được cận.
+\begin{reporttable}{Chất lượng nghiệm và khoảng cận trên 165 lượt mỗi cấu hình}{tab:quality}{Giá trị tham chiếu $B$ được lấy từ toàn bộ bộ đo của từng đồ thị. Xếp hạng năm cấu hình theo từng cột. OPT và khớp B lớn hơn, sai lệch và khoảng cận nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\input{tables/tab_solution_quality.tex}
+\end{reporttable}
+
+
+Ở tiêu chí khoảng cận, CP-SAT cho kết quả tốt hơn O-ID tính trung bình trên 165 lượt, với 8,54\% so với 16,80\%. Về nghiệm cuối, O-ID đạt giá trị $U$ nhỏ hơn CP-SAT ở 19 cặp, bằng ở 143 và lớn hơn ở 3 cặp. Vì vậy, dù O-ID có lợi thế về số lượt chứng minh, CP-SAT vẫn đáng cân nhắc khi cần một khoảng cận hẹp lúc dừng. Hai tiêu chí cho thấy rõ hơn điểm mạnh của từng cấu hình.
+
+
+CP Optimizer khớp tham chiếu ở 129 lượt nhưng chỉ có 94 OPT. CP-SAT khớp ở 140 lượt và đạt 125 OPT. Hai số đếm minh họa rằng khả năng tìm đến nghiệm tốt và khả năng xác nhận nó vẫn khác nhau cả trong nhóm đối chứng. CPLEX MIP có 51 lượt khớp tham chiếu và 50 OPT, đồng thời sai lệch nghiệm trung bình cao trên phần còn lại. Vì vậy nhận xét về một cấu hình phải xét cả phạm vi đã giải và chất lượng ở các lượt chưa hoàn tất.
+
+So riêng hai mô hình MIP dùng cùng ràng buộc, Gurobi đạt 70 OPT còn CPLEX đạt 50. Trên 50 cặp Windows cùng OPT, tỷ số thời gian CPLEX/Gurobi bằng 2,73. Đây là bằng chứng bổ sung về ảnh hưởng của bộ giải khi mô hình khai báo được giữ nguyên. So O-ID với mỗi bộ giải MIP vẫn phản ánh thay đổi đồng thời mô hình và bộ giải.
+
+\keyresult{O-ID chứng minh nhiều lượt hơn bốn đối chứng trong bộ đo; CP-SAT có kết quả gần nhất về số chứng nhận và có khoảng cận trung bình thấp hơn O-ID.}
+Nhìn chung, O-ID có lợi thế về số lượt chứng minh và thời gian giải, còn CP-SAT cho khoảng cận cuối hẹp hơn tính trung bình. Phạm vi thời gian là tập Windows và giao hoàn tất đã định nghĩa, còn phạm vi chất lượng là đủ 33 đồ thị sau khôi phục.
+
+
+\FloatBarrier
+\subsection{Phạm vi diễn giải và giới hạn}
+Các phép so sánh trên cùng đồ thị và đợt giảm sai khác do đầu vào, nhưng năm lần lặp chỉ dùng bốn seed và các cấu hình chạy theo thứ tự cố định. Tám đồ thị bị loại khỏi phép đo thời gian có cả những trường hợp lớn, nên tỷ số tốc độ trên 25 đồ thị chưa đại diện cho toàn bộ 33 đồ thị. Tham chiếu $B(g)$ có thể được cập nhật nếu tìm thấy nghiệm tốt hơn trên sáu đồ thị còn mở. Những kết quả dùng $B(g)$ cần đọc theo bộ đo công bố.
+
+Dữ liệu ghi lại nghiệm và cận cuối, chưa lưu diễn biến thời gian ở từng ngưỡng, số lần lan truyền hay số xung đột. Vì thế có thể đối chiếu được kích thước công thức, chi phí dựng và kết quả, còn việc quy chênh lệch thời gian cho một cơ chế nội bộ cụ thể cần thêm phép đo. Các nghiệm khả thi đã được kiểm tra trên từng cạnh. Các kết quả UNSAT dựa trên kết luận của bộ giải. Bộ dữ liệu chưa kèm chứng thư để kiểm tra độc lập từng lần chứng minh vô nghiệm.
+
+
+Một hạn chế khác là các cấu hình luôn chạy theo cùng thứ tự. Trạng thái máy có thể thay đổi trong một đợt, và hai đợt seed 47 cũng khác nhau một phần về chế độ thực thi. Các phép đo hiện có cho thấy mức biến thiên, nhưng chưa xác định được riêng ảnh hưởng của từng yếu tố. Chạy một đợt xác nhận với cùng cơ chế cô lập và thứ tự được xáo trộn sẽ giúp kiểm tra độ ổn định của chênh lệch thời gian.
+
+Việc chọn O-ID làm tham chiếu và phân nhóm đồ thị theo mức thành công đều dựa trên bộ khảo sát hiện có. Các lựa chọn này phù hợp để mô tả kết quả trên bộ dữ liệu đã khảo sát. Khi dùng chúng để đề xuất một cấu hình cho đầu vào mới, cần xác nhận trên tập kiểm tra khác. Việc tăng số lần lặp trên cùng đồ thị chủ yếu giúp đánh giá biến thiên, còn mở rộng tính đại diện cần thêm đồ thị.
+
+\clearpage
+\section{Kết luận và hướng phát triển}\label{sec:conclusion}\label{sec:conclusion}
+\subsection{Kết quả chính và ý nghĩa}
+\textbf{Order là mã hóa hiệu quả nhất trong ba cách biểu diễn SAT được khảo sát khi xét đồng thời kích thước công thức và số lượt chứng minh tối ưu.} Trên cùng chế độ giảm dần, Order chứng minh thêm 60--63 lượt so với Pairwise trong 165 lượt mỗi cấu hình. Số mệnh đề trung vị tại cùng miền $U_0$ giảm từ 290\,715 xuống 23\,421. Chênh lệch cho thấy cách biểu diễn khoảng cách bằng ngưỡng phù hợp hơn với bộ GEOM đã đo. Các số đếm công thức giải thích được chi phí biểu diễn, còn đóng góp riêng của lan truyền và học mệnh đề vẫn cần thêm nhật ký bộ giải.
+
+\textbf{Incremental chủ yếu giúp giảm chi phí dựng lại.} Với Order, Build trung bình giảm từ 1,087 xuống 0,063 giây, còn Total trung bình trên 125 lượt Windows giảm khoảng 5,8\%. Số lượt OPT thay đổi từ 134 xuống 133. Điều này phù hợp với thiết kế chỉ giới hạn pha Solve ở 90 giây, nên thời gian Build tiết kiệm được trực tiếp làm giảm thời gian thực thi, còn số chứng nhận phụ thuộc tìm kiếm. Hybrid thêm biến và mệnh đề liên kết nhưng chưa tạo lợi ích ổn định ở các chế độ đã xét.
+
+\textbf{Giảm dần và nhị phân đáp ứng hai mục tiêu khác nhau khi chưa đủ thời gian chứng minh tối ưu.} Trong 30 cặp Order cùng còn mở, giảm dần cho nghiệm tốt hơn ở 25 cặp, còn nhị phân cho khoảng cận hẹp hơn ở cả 30. Vì vậy, lựa chọn chiến lược nên gắn với việc cần một phép tô tốt để sử dụng hay cần đánh giá mức cải thiện còn có thể đạt. Trong nhóm đối chứng, O-ID đạt nhiều lượt OPT hơn, còn CP-SAT có khoảng cận trung bình thấp hơn. Các kết quả này hỗ trợ lựa chọn cấu hình theo tiêu chí cụ thể trong phạm vi bộ dữ liệu khảo sát.
+
+\subsection{Giới hạn hiện tại}
+\textbf{Kết luận về tốc độ chỉ áp dụng cho tập 25 đồ thị Windows đã lọc}. Tám đồ thị có lượt phục hồi Linux bị loại chung khỏi phép so thời gian, trong đó có các trường hợp lớn. Kết quả nghiệm và chứng nhận vẫn dùng đủ 33 đồ thị sau khôi phục. Thứ tự chạy cố định, một phần khác biệt về chế độ cô lập và việc lặp lại cùng đồ thị cũng hạn chế khả năng tách riêng các nguồn biến thiên.
+
+Bộ đo gồm một họ benchmark với ba nhóm GEOM, một giới hạn 90 giây và một luồng. O-ID được chọn làm mốc sau khi quan sát dữ liệu. \textbf{Khả năng khái quát sang đầu vào, ngân sách và bộ giải khác cần được kiểm tra thêm}. Tham chiếu $B(g)$ trên sáu đồ thị còn mở cũng có thể thay đổi khi tìm được nghiệm tốt hơn.
+
+Dữ liệu mới lưu kết quả cuối và số lời gọi, chưa có thời gian từng ngưỡng, bộ đếm xung đột, lan truyền hoặc đỉnh RSS. Một số bản ghi chưa xác định đầy đủ trạng thái mã đã chạy, và chưa lưu chứng thư UNSAT. Các giới hạn này ảnh hưởng đến việc giải thích nguyên nhân chênh lệch và kiểm chứng độc lập toàn bộ quá trình chứng minh.
+
+\subsection{Hướng phát triển}
+\textbf{Trước hết cần một đợt đo xác nhận với quy trình thống nhất}, dùng cùng hệ điều hành, tiến trình cô lập, thứ tự chạy được xáo trộn và bản chụp mã có mã băm. Đợt đo này giúp kiểm tra lại lợi thế thời gian trên đủ 33 đồ thị và đánh giá độ ổn định của các cặp sát giới hạn. Đo thêm đỉnh RSS sẽ bổ sung cơ sở lựa chọn khi bộ nhớ cũng là một ràng buộc.
+
+\textbf{Nhật ký theo từng ngưỡng là cơ sở để thiết kế chiến lược tìm kiếm kết hợp}. Cần ghi ngưỡng thử, SAT/UNSAT, thời gian, nghiệm và cận sau mỗi lần gọi, kèm số xung đột và lan truyền. Từ đó có thể nghiên cứu bắt đầu bằng giảm dần để cải thiện nghiệm, rồi chuyển sang nhị phân khi cần nâng cận dưới. Quy tắc chuyển phải được cố định trước và đánh giá trên tập kiểm tra riêng.
+
+\textbf{Mở rộng dữ liệu và bộ giải sẽ giúp xác định phạm vi lợi ích của Order và Incremental}. Có thể khảo sát các mức trọng số, mật độ và ngân sách khác, đồng thời đối chiếu thêm bộ giải SAT hoặc các mã hóa AMO khác cho Pairwise. Cuối cùng, lưu chứng thư UNSAT và dùng bộ kiểm tra độc lập sẽ tăng khả năng xác nhận các kết quả tối ưu. Những hướng này lần lượt giải quyết giới hạn về đo lường, giải thích cơ chế và tính khái quát của thực nghiệm hiện tại.
+
+
+\section*{Đóng góp của các tác giả}
+Khúc Minh Tiến phụ trách hạ tầng, dữ liệu, chạy thực nghiệm và kiểm chứng kết quả. Đoàn Trọng Nghĩa phụ trách các mã hóa SAT, kiểm thử vét cạn và phân tích kết quả. Nguyễn Ngọc Thắng phụ trách mô hình CP/MIP, đối chiếu bộ giải và trực quan hóa. Các tác giả cùng xây dựng và rà soát báo cáo.
+
+\section*{Tuyên bố xung đột lợi ích}
+Các tác giả tuyên bố không có xung đột lợi ích tài chính hay quan hệ cá nhân có thể ảnh hưởng đến nội dung báo cáo.
+
+\section*{Dữ liệu và khả năng tái lập}
+Kho mã gốc là \url{https://github.com/kmt74/bandwith-coloring-problem} \cite{repo}. Năm đợt đo được công bố tại commit \texttt{ced1d3b}, hợp nhất ở \texttt{6097441} và giữ lại ở \texttt{597290f}. Các mã này xác định bản công bố dữ liệu.
+
+Gói nguồn đi kèm lưu năm tệp JSONL gốc, 33 đồ thị, biên bản kiểm tra mã băm, chương trình phân tích và mã của các mô hình. Lệnh \texttt{python report/paper/analysis/analyze.py} kiểm tra dữ liệu, đếm lại kích thước mô hình và sinh bảng. Lệnh \texttt{python report/paper/analysis/figures.py} tạo bốn hình kết quả dạng PDF vector bằng cnsplots và Matplotlib \cite{cnsplots}. Sơ đồ ở Hình~\ref{fig:example} dùng TikZ. Hướng dẫn biên dịch và phiên bản thư viện nằm trong \texttt{report/paper/README.md}.
+
+Trong thông tin môi trường, 2\,121 lượt có cờ \texttt{git\_dirty=true} và 24 lượt thiếu mã commit. Mã nguồn đi kèm cùng các mã băm cho phép tái phân tích các bản ghi, nhưng chưa xác định được đầy đủ trạng thái thư mục mã tại thời điểm chạy từng lượt.
+
+\section*{Tuyên bố về việc sử dụng AI tạo sinh}
+Nhóm sử dụng Claude để hỗ trợ viết mã phân tích, vẽ hình và soạn bản nháp, đồng thời sử dụng ChatGPT/Codex để hỗ trợ biên tập, tái tạo bảng và hình, kiểm tra số liệu và dàn trang. Các công cụ này không tạo thêm kết quả benchmark. Các tác giả chịu trách nhiệm rà soát nội dung, nguồn trích dẫn và số liệu trước khi nộp.
+
+\clearpage
 \appendix
-
-\section{Chứng minh Mệnh đề~\ref{prop:correct}}\label{app:proof}
-
+\clearpage
+\section{Chứng minh tính đúng đắn của hai mã hóa}\label{app:proof}
 \begin{pf}
-\textbf{Pairwise, chiều thuận.} Cho phép tô hợp lệ $c$ với $c(v)\le k$, đặt $x_{v,i}$ đúng khi và chỉ khi $c(v)=i$. Mỗi đỉnh có đúng một biến đúng nên \eqref{eq:alo} và \eqref{eq:amo} thỏa. Với cạnh $(u,v)$ và cặp $(i,j)$ có $|i-j|<w$, không thể cùng có $c(u)=i$ và $c(v)=j$ vì $c$ thỏa \eqref{eq:bcp}; vậy \eqref{eq:pw-edge} thỏa.
-\textbf{Pairwise, chiều ngược.} Cho mô hình $\mu$ của CNF. Theo \eqref{eq:alo} và \eqref{eq:amo}, mỗi $v$ có đúng một $i$ với $x_{v,i}$ đúng; đặt $c(v)=i\in[1,k]$. Nếu cạnh $(u,v)$ vi phạm, tức $|c(u)-c(v)|<w$, thì clause \eqref{eq:pw-edge} với $(i,j)=(c(u),c(v))$ bị vi phạm, mâu thuẫn.
+\par\medskip\noindent\textbf{Pairwise, chiều thuận.}\par\nopagebreak[4] Cho phép tô hợp lệ $c$ với $c(v)\le k$, đặt $x_{v,i}$ đúng khi và chỉ khi $c(v)=i$. Mỗi đỉnh có đúng một biến đúng nên \eqref{eq:alo} và \eqref{eq:amo} thỏa. Với cạnh $(u,v)$ và cặp $(i,j)$ có $|i-j|<w$, không thể cùng có $c(u)=i$ và $c(v)=j$ vì $c$ thỏa \eqref{eq:bcp}; vậy \eqref{eq:pw-edge} thỏa.
+\par\medskip\noindent\textbf{Pairwise, chiều ngược.}\par\nopagebreak[4] Cho mô hình $\mu$ của CNF. Theo \eqref{eq:alo} và \eqref{eq:amo}, mỗi $v$ có đúng một $i$ với $x_{v,i}$ đúng; đặt $c(v)=i\in[1,k]$. Nếu cạnh $(u,v)$ vi phạm, tức $|c(u)-c(v)|<w$, thì mệnh đề \eqref{eq:pw-edge} với $(i,j)=(c(u),c(v))$ bị vi phạm, mâu thuẫn.
 
-\textbf{Order, chiều thuận.} Cho $c$ hợp lệ, đặt $y_{v,i}$ đúng khi và chỉ khi $c(v)\le i$. Các giá trị này đơn điệu theo $i$ nên \eqref{eq:order} thỏa, và khớp với hằng ở hai đầu vì $1\le c(v)\le k$. Xét clause \eqref{eq:order-edge} với $(u,v)$ và $i$. Nếu $c(u)\ne i$ thì $\neg y_{u,i}$ hoặc $y_{u,i-1}$ đúng. Nếu $c(u)=i$ thì $|i-c(v)|\ge w$, tức $c(v)\le i-w$ (literal $y_{v,i-w}$ đúng) hoặc $c(v)\ge i+w$ (literal $\neg y_{v,i+w-1}$ đúng). Vậy mọi clause thỏa.
-\textbf{Order, chiều ngược.} Cho mô hình $\mu$. Với mỗi $v$, dãy $y_{v,0}=\bot, y_{v,1},\dots,y_{v,k-1}, y_{v,k}=\top$ đơn điệu theo \eqref{eq:order}, nên có đúng một chỉ số $i$ mà $y_{v,i}$ đúng và $y_{v,i-1}$ sai; đặt $c(v)=i$, khi đó $c(v)\le j\iff y_{v,j}$ với mọi $j$. Giả sử cạnh $(u,v)$ vi phạm, $i=c(u)$ và $i-w<c(v)<i+w$. Khi đó $y_{u,i}$ đúng, $y_{u,i-1}$ sai, $y_{v,i-w}$ sai và $y_{v,i+w-1}$ đúng, nên clause \eqref{eq:order-edge} tại $i$ bị vi phạm, mâu thuẫn. Phép thay literal ngoài miền bằng hằng không đổi giá trị chân lý nên lập luận trên vẫn đúng sau khi rút gọn clause.
+\par\medskip\noindent\textbf{Order, chiều thuận.}\par\nopagebreak[4] Cho $c$ hợp lệ, đặt $y_{v,i}$ đúng khi và chỉ khi $c(v)\le i$. Các giá trị này đơn điệu theo $i$ nên \eqref{eq:order} thỏa, và khớp với hằng ở hai đầu vì $1\le c(v)\le k$. Xét mệnh đề \eqref{eq:order-edge} với $(u,v)$ và $i$. Nếu $c(u)\ne i$ thì $\neg y_{u,i}$ hoặc $y_{u,i-1}$ đúng. Nếu $c(u)=i$ thì $|i-c(v)|\ge w$, tức $c(v)\le i-w$ (literal $y_{v,i-w}$ đúng) hoặc $c(v)\ge i+w$ (literal $\neg y_{v,i+w-1}$ đúng). Vậy mọi mệnh đề thỏa.
+\par\medskip\noindent\textbf{Order, chiều ngược.}\par\nopagebreak[4] Cho mô hình $\mu$. Với mỗi $v$, dãy $y_{v,0}=\bot, y_{v,1},\dots,y_{v,k-1}, y_{v,k}=\top$ đơn điệu theo \eqref{eq:order}, nên có đúng một chỉ số $i$ mà $y_{v,i}$ đúng và $y_{v,i-1}$ sai; đặt $c(v)=i$, khi đó $c(v)\le j\iff y_{v,j}$ với mọi $j$. Giả sử cạnh $(u,v)$ vi phạm, $i=c(u)$ và $i-w<c(v)<i+w$. Khi đó $y_{u,i}$ đúng, $y_{u,i-1}$ sai, $y_{v,i-w}$ sai và $y_{v,i+w-1}$ đúng, nên mệnh đề \eqref{eq:order-edge} tại $i$ bị vi phạm, mâu thuẫn. Phép thay literal ngoài miền bằng hằng không đổi giá trị chân lý nên lập luận trên vẫn đúng sau khi rút gọn mệnh đề.
 \end{pf}
 
 Với incremental, assumptions $\neg x_{v,i}$ ($i>k$) hoặc $y_{v,k}$ chính xác là điều kiện $c(v)\le k$, nên CNF miền $U_0$ kèm assumptions tương đương CNF miền $k$ về tính thỏa được. Lập luận cho Hybrid tương tự Order, với channeling \eqref{eq:channel} buộc $x_{v,i}$ đúng khi và chỉ khi $c(v)=i$.
 
-% Hai bảng phụ lục rất cao: sang trang mới để tiêu đề không bị kẹt một mình ở cuối trang.
+\FloatBarrier
+\section{Các đợt đo và lượt khôi phục}\label{app:runs}
+\begin{reporttable}{Năm đợt đo sau khôi phục}{tab:runs}{Mỗi đợt có 33 đồ thị và 13 cấu hình. Tiến trình riêng: số lượt được thực thi trong một tiến trình cô lập.}
+\input{tables/tab_runs.tex}
+\end{reporttable}
+
+Mỗi đợt có đủ 429 cặp đồ thị--cấu hình sau khôi phục. Hai đợt dùng cùng seed 47 lần lượt đạt 268 và 275 OPT, cho thấy seed chưa giải thích hết biến thiên. Trong 2\,145 lượt có 1\,887 lượt chạy trong tiến trình cô lập. Đợt đầu dùng chế độ thực thi khác cho một phần số lượt.
+
+Mười chín lượt được đo lại do máy ngủ và 24 lượt Order hoặc Hybrid được đo lại do tiến trình MiniSat22 trên Windows dừng bất thường. Hai mươi bốn lượt sau dùng cùng phiên bản PySAT/MiniSat22 trong Docker Linux qua WSL2, cho 14 OPTIMAL và 10 TIMEOUT. Bảng~\ref{tab:runs} mô tả kết quả cuối cùng. Trạng thái lỗi và thời gian cũ được lưu trong lịch sử khôi phục. Phân tích thời gian áp dụng quy tắc loại chung ở Mục~\ref{sec:process}.
+
 \clearpage
-\section{Bảng chi tiết}\label{app:tables}
+\section{Chi tiết đồ thị và khả năng chứng minh}\label{app:tables}
+\begin{reporttable}{Chi tiết 33 đồ thị}{tab:instances-full}{$B$ là nghiệm tốt nhất, $L^\ast$ là cận dưới lớn nhất qua mọi lượt; $\ast$ chỉ đã xác định tối ưu, $\dagger$ chỉ ngoài tập đo thời gian. $\bar w$ là trọng số cạnh trung bình.}
+\input{tables/tab_instances_full.tex}
+\end{reporttable}
 
-\begin{table}[width=\linewidth,cols=11,pos=htbp]
-\caption{Chi tiết 33 đồ thị. $B$: nghiệm tốt nhất qua mọi cấu hình và đợt; $L^\ast$: cận dưới tốt nhất được chứng nhận; $^\ast$: đã đóng ($B=L^\ast$); $^\dagger$: ngoài tập runtime.}\label{tab:instances-full}
-\centering\footnotesize
-\fittable{tables/tab_instances_full.tex}
-\end{table}
-\FloatBarrier
+Bảng~\ref{tab:instances-full} đối chiếu cận ở cấp đồ thị. Dấu $\ast$ chỉ $B=L^\ast$, còn sáu dòng không có dấu này vẫn có khoảng chưa đóng. Với GEOM110a, nghiên cứu đã thu được $64\le K^\ast\le69$. GEOM110b là $54\le K^\ast\le77$ và GEOM120b là $60\le K^\ast\le84$. $B$ và $L^\ast$ được lấy qua mọi cấu hình nên không nhất thiết đến từ cùng một lượt. Khoảng cận này tổng hợp thông tin tốt nhất thu được từ bộ đo. Đây là cơ sở để tách chỉ số so tham chiếu $G_{\rm ref}$ khỏi khoảng cận riêng của từng lượt $G_{\rm cert}$.
 
-\begin{table}[width=\linewidth,cols=14,pos=htbp]
-\caption{Số đợt (trên 5) mỗi cấu hình chứng minh tối ưu trên từng đồ thị. Số in đậm: chứng minh ở cả năm đợt; $\uparrow$: nghiệm tốt nhất của cấu hình qua năm đợt vẫn lớn hơn $B$.}\label{tab:matrix}
-\centering\scriptsize\setlength{\tabcolsep}{3.2pt}
-\fittable{tables/tab_matrix.tex}
-\end{table}
-\FloatBarrier
+\noindent Bảng~\ref{tab:matrix} dùng để truy nguyên các tổng ở phần kết quả: số 5 chỉ chứng minh trong cả năm đợt, số 0 chỉ chưa có đợt chứng minh. Mũi tên $\uparrow$ còn cho biết nghiệm tốt nhất của cấu hình vẫn lớn hơn $B$; số 0 không có mũi tên nghĩa là đã khớp nghiệm tham chiếu trong ít nhất một đợt nhưng chưa chứng minh.
 
-\bibliographystyle{model1-num-names}
-\bibliography{refs}
+\begin{reporttable}{Số đợt (trên 5) mỗi cấu hình chứng minh tối ưu trên từng đồ thị}{tab:matrix}{$\uparrow$ chỉ nghiệm tốt nhất của cấu hình qua năm đợt vẫn lớn hơn $B$; $\dagger$ chỉ ngoài tập đo thời gian. Xếp hạng các cấu hình trong từng hàng. Chỉ đánh dấu những số lượt dương. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\input{tables/tab_matrix.tex}
+\end{reporttable}
 
+\clearpage
+\begingroup\raggedright\bibliographystyle{cas-model2-names}\bibliography{refs}\endgroup
 \end{document}

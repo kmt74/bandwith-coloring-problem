@@ -1,27 +1,15 @@
-# Scientific report
+# Báo cáo và tài liệu thực nghiệm
 
-The current experiment compares **9 SAT + 4 CP/MIP configurations** on
-**33 GEOM graphs**. SAT uses pairwise/order/hybrid with repeated descending,
-incremental descending and incremental binary.
+Tài liệu chính của Bài tập lớn 2 nằm trong `paper/`:
 
-- [Experiment protocol](experiment_protocol.md): settings and reproducible commands.
-- [Model details](model_details.md): SAT, CP and assignment MIP formulations.
-- [Result index](../results/README.md): five verified 429-run experiments and provenance.
-- [Combined report](../results/diagnostics/coursework-comparison-report.md): all five measured runs, with 165 quality results per method.
-- [Dataset index](../data/README.md): current GEOM data and source checksums.
+- [Báo cáo PDF](paper/main.pdf): phương pháp, thiết kế, kết quả, giới hạn và hướng phát triển.
+- [Bản thảo LaTeX](paper/main.tex) và [hướng dẫn tái tạo](paper/README.md).
+- [Chi tiết mô hình](model_details.md): Pairwise, Order, Hybrid, CP và MIP.
+- [Quy trình thực nghiệm](experiment_protocol.md): chạy, tiếp tục checkpoint, kiểm tra và tổng hợp.
+- [Chỉ mục kết quả](../results/README.md): năm đợt, 2.145 bản ghi và lịch sử khôi phục.
+- [Biên bản năm đợt](../results/diagnostics/five-experiments-audit.json): checksum và đối chiếu nguồn.
+- [Nguồn dữ liệu](../data/README.md): 33 đồ thị GEOM và phép chuyển đổi.
 
-Run `scripts/run_coursework_13.py` for the full selected matrix. Five
-experiments are stored separately, with 429 selected results each and
-seeds **47, 74, 47, 36, 113** (four distinct seeds). All 1,485 selected SAT
-results use MiniSat22. Four, two, six, four and eight jobs in the respective
-experiments were recovered on Linux after native crashes. Per-experiment
-Windows runtime reports use 29, 31, 28, 29 and 27 graphs. The combined report
-uses their common **25-graph cohort**, with 125 timing results per method.
-Quality summaries retain all 165 results per method. Consult the
-[five-experiment audit](../results/diagnostics/five-experiments-audit.json)
-for source checksums, retained recovery history and standby checks.
+Báo cáo so sánh 13 cấu hình trên 33 đồ thị, lặp năm đợt với seed 47, 74, 47, 36, 113. Chất lượng dùng 165 lượt/cấu hình. So sánh thời gian dùng cùng 25 đồ thị Windows, tức 125 lượt/cấu hình, để tách các lượt khôi phục Linux khỏi phép so tốc độ. Tổng Wall của 2.145 bản ghi cuối là 81.219,10 giây, không gồm lượt đã thay thế.
 
-The older [SAT expansion proposal](sat_expansion_plan.md) describes an
-exploratory matrix, not the current selection. Historical short checks
-are separate from the full experiments. Include the repository
-and raw JSONL in Data Availability when preparing the paper.
+Dữ liệu gốc và biên bản khôi phục được giữ trong `results/`. Các kế hoạch thăm dò, bảng và hình đã được thay thế không còn nằm trong bộ tài liệu hiện tại.

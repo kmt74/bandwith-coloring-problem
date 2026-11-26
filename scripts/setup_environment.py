@@ -34,7 +34,10 @@ def main(argv=None):
         uv = shutil.which("uv")
         if not uv:
             parser.error("uv is not installed or is not on PATH")
-        result = subprocess.run([uv, "sync", "--all-extras", "--frozen", "--python", "3.11"], cwd=ROOT)
+        # A regular wheel avoids setuptools' locale-dependent editable .pth
+        # encoding on Windows when the checkout path contains Vietnamese text.
+        result = subprocess.run([uv, "sync", "--all-extras", "--frozen",
+                                 "--no-editable", "--python", "3.11"], cwd=ROOT)
         if result.returncode:
             return result.returncode
     if not interpreter.is_file():

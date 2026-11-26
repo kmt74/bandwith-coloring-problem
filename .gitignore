@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 results/raw/*.resume.lock
+results/raw/local-*.jsonl
 *.egg-info/
 build/
 dist/

@@ -1,0 +1,35 @@
+{
+  "rows": 2145,
+  "statuses": {
+    "TIMEOUT": 476,
+    "OPTIMAL": 1348,
+    "FEASIBLE": 321
+  },
+  "excluded_runtime": [
+    "GEOM70a",
+    "GEOM90a",
+    "GEOM100a",
+    "GEOM70b",
+    "GEOM80b",
+    "GEOM90b",
+    "GEOM110b",
+    "GEOM120b"
+  ],
+  "optimal_by_method": {
+    "P-RD": 71,
+    "P-ID": 73,
+    "O-RD": 134,
+    "O-ID": 133,
+    "CP": 94,
+    "CM": 50,
+    "GM": 70,
+    "CS": 125,
+    "H-RD": 132,
+    "H-ID": 131,
+    "P-IB": 71,
+    "O-IB": 132,
+    "H-IB": 132
+  },
+  "metadata_dirty": 2121,
+  "metadata_missing_commit": 24
+}
