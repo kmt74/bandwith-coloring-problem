@@ -1,0 +1,15 @@
+\begin{tabular}{@{}llccrrrcc@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{Mọi cặp} & \multicolumn{3}{c}{Tập runtime}\\
+\cmidrule(lr){5-6}\cmidrule(l){7-9}
+$A$ & $B$ & OPT ($+/=/-$) & $U$ ($+/=/-$) & Cả hai OPT & Cả hai chưa OPT & Cùng OPT & Solve ($+/=/-$) & $\mathrm{GM}(t_B/t_A)$\\
+\midrule
+H-RD & O-RD & 1/161/3 & 7/151/7 & 131 & 30 & 110 & 24/53/33 & 1.04\\
+H-ID & O-ID & 1/161/3 & 6/148/11 & 130 & 31 & 110 & 26/58/26 & 1.09\\
+H-IB & O-IB & 1/163/1 & 1/162/2 & 131 & 32 & 110 & 5/61/44 & 0.89\\
+\midrule
+P-IB & P-ID & 1/161/3 & 1/81/83 & 70 & 91 & 70 & 38/22/10 & 1.53\\
+O-IB & O-ID & 2/160/3 & 2/135/28 & 130 & 30 & 110 & 29/59/22 & 1.06\\
+H-IB & H-ID & 1/164/0 & 2/132/31 & 131 & 33 & 110 & 9/58/43 & 0.86\\
+\bottomrule
+\end{tabular}
