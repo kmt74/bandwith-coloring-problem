@@ -280,7 +280,7 @@ Mô hình có $nU+1$ biến và $2n+mU$ ràng buộc. Hai nhóm đầu đóng g�
 
 \FloatBarrier
 \subsection{Cơ chế giải và ý nghĩa của cận}
-Bộ giải MIP có thể xét thư giãn tuyến tính, trong đó các biến nguyên tạm được phép nhận giá trị thực trong miền của chúng. Với bài toán cực tiểu, miền thư giãn bao gồm mọi nghiệm nguyên nên giá trị thư giãn cung cấp một cận dưới. Khi nghiệm thư giãn có thành phần phân số, bộ giải có thể phân nhánh để chia miền tìm kiếm và bổ sung các bất đẳng thức hợp lệ. Quá trình này kết hợp các cận của những nhánh còn mở với nghiệm nguyên tốt nhất đang lưu.
+Bộ giải MIP có thể xét thư giãn tuyến tính, trong đó các biến nguyên tạm được phép nhận giá trị thực trong miền của chúng. Với bài toán cực tiểu, miền thư giãn bao gồm mọi nghiệm nguyên nên giá trị thư giãn cung cấp một cận dưới. Khi nghiệm thư giãn có thành phần phân số, bộ giải có thể phân nhánh để chia miền tìm kiếm và bổ sung các bất đẳng thức hợp lệ. Quá trình này kết hợp các cận của những nhánh còn mở với nghiệm nguyên tốt nhất đang lưu \cite{wolsey1998}.
 
 Trong BCP, một phép tô khả thi tạo cận trên $U$. Cận dưới cho biết ít nhất phải dùng đến giá trị mục tiêu nào. Nếu hết thời gian khi hai cận chưa bằng nhau, bộ giải có thể vẫn trả một phép tô hợp lệ cùng khoảng cận. Vì mục tiêu nguyên, cận dưới thực có thể được làm tròn lên trước khi so với $U$, có xét dung sai số của bộ giải. Báo cáo kiểm tra tính nhất quán giữa cận nguyên cuối và trạng thái OPTIMAL.
 
@@ -302,22 +302,22 @@ Lập trình ràng buộc (constraint programming, CP) dùng các biến có mi�
 
 \FloatBarrier
 \subsection{Cơ chế lan truyền và tìm kiếm}
-Lan truyền ràng buộc dùng các quan hệ hiện có để thu hẹp miền của biến. Khi một giá trị ở đỉnh này không còn giá trị tương thích ở đỉnh kề, bộ giải có thể loại nó theo cơ chế lan truyền đang sử dụng. Các miền được thu hẹp tiếp tục tác động đến những cạnh khác. Nếu miền của một biến trở thành rỗng, nhánh tìm kiếm hiện tại mâu thuẫn.
+Lan truyền ràng buộc dùng các quan hệ hiện có để thu hẹp miền của biến. Khi một giá trị ở đỉnh này không còn giá trị tương thích ở đỉnh kề, bộ giải có thể loại nó theo cơ chế lan truyền đang sử dụng. Các miền được thu hẹp tiếp tục tác động đến những cạnh khác. Nếu miền của một biến trở thành rỗng, nhánh tìm kiếm hiện tại mâu thuẫn \cite{rossi2006}.
 
-Khi suy luận chưa xác định được nghiệm, bộ giải phân nhánh trên các lựa chọn còn lại. Nghiệm tham lam ban đầu cho phép thiết lập sớm một giá trị mục tiêu khả thi. Quá trình tối ưu tiếp tục tìm nghiệm nhỏ hơn và loại các giá trị mục tiêu không thể đạt. Các cấu hình dùng một luồng và dung sai tối ưu bằng 0 theo thiết lập thực nghiệm. Nghiệm trả về được kiểm tra lại bằng cùng hàm khoảng cách trên đồ thị gốc.
+Khi suy luận chưa xác định được nghiệm, bộ giải phân nhánh trên các lựa chọn còn lại \cite{rossi2006}. Nghiệm tham lam ban đầu cho phép thiết lập sớm một giá trị mục tiêu khả thi. Quá trình tối ưu tiếp tục tìm nghiệm nhỏ hơn và loại các giá trị mục tiêu không thể đạt. Các cấu hình dùng một luồng và dung sai tối ưu bằng 0 theo thiết lập thực nghiệm. Nghiệm trả về được kiểm tra lại bằng cùng hàm khoảng cách trên đồ thị gốc.
 
 \textbf{Mô hình CP gọn hơn ở mức khai báo}, nhưng chi phí giải còn phụ thuộc lan truyền và tìm kiếm. Vì vậy phần thực nghiệm xét cả kết quả giải bên cạnh số biến và ràng buộc.
 
 \FloatBarrier
 \subsection{Bộ giải lai CP-SAT}
-OR-Tools CP-SAT kết hợp biến nguyên, các quan hệ tuyến tính và kỹ thuật học mệnh đề \cite{ortools}. Với mỗi cạnh $e=(u,v)$, mô hình thêm biến Boolean $b_e$ chọn một trong hai hướng:
+OR-Tools CP-SAT kết hợp biến nguyên, các quan hệ tuyến tính và kỹ thuật học mệnh đề \cite{perron2023}. Với mỗi cạnh $e=(u,v)$, mô hình thêm biến Boolean $b_e$ chọn một trong hai hướng:
 \begin{align}
  b_e=1&\ \Rightarrow\ c_u-c_v\ge w(u,v),\\
  b_e=0&\ \Rightarrow\ c_v-c_u\ge w(u,v).
 \end{align}
 Một trong hai chiều luôn được chọn. Nếu phép tô thỏa trị tuyệt đối thì chiều của hiệu màu xác định một giá trị thích hợp cho $b_e$. Ngược lại, bất đẳng thức được kích hoạt bảo đảm trị tuyệt đối đạt ít nhất trọng số. Do đó hai ràng buộc có điều kiện biểu diễn đúng quan hệ khoảng cách.
 
-CP-SAT cũng nhận gợi ý từ nghiệm tham lam, một luồng và ngân sách giải 90 giây. CP-SAT được trình bày riêng trong các bảng vì cách biểu diễn cạnh và cơ chế giải khác CP Optimizer. Khi đánh giá, báo cáo dùng cùng tiêu chuẩn kiểm tra phép tô, cùng định nghĩa giá trị mục tiêu và khoảng cận như các cấu hình SAT/MIP.
+CP-SAT cũng nhận gợi ý từ nghiệm tham lam, một luồng và ngân sách giải 90 giây qua giao diện OR-Tools \cite{ortools}. CP-SAT được trình bày riêng trong các bảng vì cách biểu diễn cạnh và cơ chế giải khác CP Optimizer. Khi đánh giá, báo cáo dùng cùng tiêu chuẩn kiểm tra phép tô, cùng định nghĩa giá trị mục tiêu và khoảng cận như các cấu hình SAT/MIP.
 
 \FloatBarrier
 \section{Thiết kế thực nghiệm và chỉ số đánh giá}\label{sec:design}
@@ -325,7 +325,7 @@ CP-SAT cũng nhận gợi ý từ nghiệm tham lam, một luồng và ngân sá
 \subsection{Môi trường và quy trình thực nghiệm}
 Bộ đo gồm 33 đồ thị COLOR02 GEOM và 13 cấu hình ở Bảng~\ref{tab:configs}. Một lượt là một lần thực thi một cấu hình trên một đồ thị. Một đợt đo có $33\times13=429$ lượt. Năm đợt tạo 2\,145 lượt, tương ứng 165 lượt cho mỗi cấu hình. Mỗi đồ thị xuất hiện năm lần trong dữ liệu của một cấu hình, nên cần phân biệt số lượt chạy với số bài toán đầu vào.
 
-Máy chính dùng Intel Core i7-13700H, 14 lõi vật lý, 20 bộ xử lý logic và khoảng 31,69 GiB RAM, chạy Windows 11 build 26200. GiB là đơn vị dung lượng bằng $2^{30}$ byte. Mỗi bộ giải được cấu hình một luồng tìm kiếm. Thông tin mô tả môi trường của từng lượt chạy được gọi là metadata. Các phiên bản được ghi trong thông tin này gồm Python 3.11.15, PySAT 1.9.dev21, OR-Tools 9.15.6755, DOcplex 2.32.264, CPLEX 22.2.0.1 và gurobipy 13.0.3.
+Máy chính dùng Intel Core i7-13700H, 14 lõi vật lý, 20 bộ xử lý logic và khoảng 31,69 GiB RAM, chạy Windows 11 build 26200.\footnote{Metadata của Python ghi \texttt{Windows-10-10.0.26200-SP0}; build 26200 tương ứng Windows 11 25H2 theo \href{https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information}{thông tin phát hành của Microsoft}.} GiB là đơn vị dung lượng bằng $2^{30}$ byte. Mỗi bộ giải được cấu hình một luồng tìm kiếm. Thông tin mô tả môi trường của từng lượt chạy được gọi là metadata. Các phiên bản được ghi trong thông tin này gồm Python 3.11.15, PySAT 1.9.dev21, OR-Tools 9.15.6755, DOcplex 2.32.264, CPLEX 22.2.0.1 và gurobipy 13.0.3.
 
 Năm đợt dùng seed 47, 74, 47, 36 và 113. Seed là giá trị khởi tạo cho những lựa chọn có yếu tố ngẫu nhiên theo giao diện của cấu hình. Hai đợt seed 47 là hai phép đo lặp. Với SAT, seed tác động đến cực tính ban đầu như đã nêu ở Mục~\ref{sec:sat}. Các bộ giải khác có cơ chế dùng seed riêng, nên cùng số seed tạo cách thiết lập thống nhất ở chương trình gọi, còn tác động cụ thể vẫn phụ thuộc bộ giải.
 
@@ -335,9 +335,9 @@ Các lượt được thực thi tuần tự theo thứ tự cấu hình cố đ
 \subsection{Phạm vi đo thời gian và tập đánh giá}\label{sec:process}
 \textbf{Ngân sách 90 giây áp dụng cho pha giải.} Với SAT, thời gian các lời gọi quyết định được cộng dồn trong một lượt, còn thời gian tạo CNF và khởi tạo bộ giải được ghi vào pha dựng. Với Repeated, pha dựng cộng tất cả các lần tạo lại theo ngưỡng. Vì vậy một lượt có thể mất hơn 90 giây toàn bộ chương trình dù giới hạn pha giải được tôn trọng.
 
-\textbf{Sau các lần khôi phục, đánh giá nghiệm và số lượt tối ưu dùng đủ 165 lượt mỗi cấu hình.} Có 43 lượt được đo lại, gồm 19 lượt chịu ảnh hưởng máy ngủ và 24 lượt Order/Hybrid dừng bất thường trong thư viện native trên Windows. Nhóm 24 lượt được phục hồi bằng cùng phiên bản PySAT/MiniSat22 trong Docker Linux qua WSL2. Kết quả cuối của nhóm này gồm 14 OPTIMAL và 10 TIMEOUT.
+\textbf{Sau các lần khôi phục, đánh giá nghiệm và số lượt tối ưu dùng đủ 165 lượt mỗi cấu hình.} Có 43 lượt được đo lại, gồm 19 lượt chịu ảnh hưởng máy ngủ và 24 lượt Order/Hybrid dừng bất thường trong thư viện native trên Windows. Nhóm 24 lượt được phục hồi bằng cùng phiên bản PySAT/MiniSat22 trong Docker Linux qua WSL2. Cấu hình container và lệnh chạy được lưu tại \href{https://github.com/kmt74/bandwith-coloring-problem/blob/3ab3577/docker/minisat22/Dockerfile}{\nolinkurl{docker/minisat22/Dockerfile}} và \href{https://github.com/kmt74/bandwith-coloring-problem/blob/3ab3577/scripts/rerun_full_minisat22_docker.ps1}{\nolinkurl{scripts/rerun_full_minisat22_docker.ps1}} của kho mã \cite{repo}. Metadata của 24 lượt này ghi Linux qua WSL2 và khoảng 15,46 GiB RAM, so với 31,69 GiB trên Windows. Kết quả cuối của nhóm này gồm 14 OPTIMAL và 10 TIMEOUT.
 
-Để so thời gian trên cùng môi trường, mọi đồ thị có ít nhất một lượt phục hồi Linux đều bị loại khỏi tất cả cấu hình và mọi đợt. Tám đồ thị gồm GEOM70a, GEOM90a, GEOM100a, GEOM70b, GEOM80b, GEOM90b, GEOM110b và GEOM120b. \textbf{Tập thời gian còn 25 đồ thị, tức 125 lượt mỗi cấu hình.} Nhờ loại chung, mọi cấu hình được so thời gian trên cùng một tập đồ thị.
+Để so thời gian trên cùng môi trường, mọi đồ thị có ít nhất một lượt phục hồi Linux đều bị loại khỏi tất cả cấu hình và mọi đợt. Sự khác biệt về hệ điều hành và lượng RAM được ghi nhận là cơ sở của việc loại chung này. Tám đồ thị gồm GEOM70a, GEOM90a, GEOM100a, GEOM70b, GEOM80b, GEOM90b, GEOM110b và GEOM120b. \textbf{Tập thời gian còn 25 đồ thị, tức 125 lượt mỗi cấu hình.} Nhờ loại chung, mọi cấu hình được so thời gian trên cùng một tập đồ thị.
 
 Việc lọc đồng thời thu hẹp phạm vi kết luận về tốc độ. Các đồ thị bị loại có nhiều trường hợp lớn hoặc khó, nên kết quả trên 25 đồ thị cần được đọc cùng số liệu chất lượng trên đủ 33 đồ thị. Trong các bảng và chú thích, mẫu số 165 gắn với chất lượng hoặc chứng nhận, còn 125 gắn với thời gian. Trong tập 125 lượt này, hệ số tốc độ chỉ dùng những cặp mà cả hai cấu hình đã chứng minh tối ưu.
 
@@ -630,9 +630,9 @@ Một hạn chế khác là các cấu hình luôn chạy theo cùng thứ tự.
 Việc chọn O-ID làm tham chiếu và phân nhóm đồ thị theo mức thành công đều dựa trên bộ khảo sát hiện có. Các lựa chọn này phù hợp để mô tả kết quả trên bộ dữ liệu đã khảo sát. Khi dùng chúng để đề xuất một cấu hình cho đầu vào mới, cần xác nhận trên tập kiểm tra khác. Việc tăng số lần lặp trên cùng đồ thị chủ yếu giúp đánh giá biến thiên, còn mở rộng tính đại diện cần thêm đồ thị.
 
 \clearpage
-\section{Kết luận và hướng phát triển}\label{sec:conclusion}\label{sec:conclusion}
+\section{Kết luận và hướng phát triển}\label{sec:conclusion}
 \subsection{Kết quả chính và ý nghĩa}
-\textbf{Order là mã hóa hiệu quả nhất trong ba cách biểu diễn SAT được khảo sát khi xét đồng thời kích thước công thức và số lượt chứng minh tối ưu.} Trên cùng chế độ giảm dần, Order chứng minh thêm 60--63 lượt so với Pairwise trong 165 lượt mỗi cấu hình. Số mệnh đề trung vị tại cùng miền $U_0$ giảm từ 290\,715 xuống 23\,421. Chênh lệch cho thấy cách biểu diễn khoảng cách bằng ngưỡng phù hợp hơn với bộ GEOM đã đo. Các số đếm công thức giải thích được chi phí biểu diễn, còn đóng góp riêng của lan truyền và học mệnh đề vẫn cần thêm nhật ký bộ giải.
+\textbf{Order và Hybrid có số lượt OPT gần tương đương nhau, chênh 0--2 lượt trên 165 lượt mỗi cấu hình.} Order có công thức nhỏ hơn Hybrid và chứng minh nhiều lượt hơn Pairwise. Trên cùng chế độ giảm dần, Order hơn Pairwise 60--63 lượt; số mệnh đề trung vị tại cùng miền $U_0$ giảm từ 290\,715 xuống 23\,421. So với Hybrid, Order đạt 134/133/132 lượt OPT ở RD/ID/IB, còn Hybrid đạt 132/131/132. Trên các cặp Windows cùng OPT, tỷ số thời gian Order/Hybrid bằng 1,04 ở RD và 1,09 ở ID, nên Order chậm hơn nhẹ ở hai chế độ này. Kết quả cho thấy lợi thế của Order về độ gọn, còn hiệu quả giải cần được xét theo từng chế độ. Đóng góp riêng của lan truyền và học mệnh đề vẫn cần thêm nhật ký bộ giải.
 
 \textbf{Incremental chủ yếu giúp giảm chi phí dựng lại.} Với Order, Build trung bình giảm từ 1,087 xuống 0,063 giây, còn Total trung bình trên 125 lượt Windows giảm khoảng 5,8\%. Số lượt OPT thay đổi từ 134 xuống 133. Điều này phù hợp với thiết kế chỉ giới hạn pha Solve ở 90 giây, nên thời gian Build tiết kiệm được trực tiếp làm giảm thời gian thực thi, còn số chứng nhận phụ thuộc tìm kiếm. Hybrid thêm biến và mệnh đề liên kết nhưng chưa tạo lợi ích ổn định ở các chế độ đã xét.
 
@@ -691,7 +691,7 @@ Với incremental, assumptions $\neg x_{v,i}$ ($i>k$) hoặc $y_{v,k}$ chính x�
 
 Mỗi đợt có đủ 429 cặp đồ thị--cấu hình sau khôi phục. Hai đợt dùng cùng seed 47 lần lượt đạt 268 và 275 OPT, cho thấy seed chưa giải thích hết biến thiên. Trong 2\,145 lượt có 1\,887 lượt chạy trong tiến trình cô lập. Đợt đầu dùng chế độ thực thi khác cho một phần số lượt.
 
-Mười chín lượt được đo lại do máy ngủ và 24 lượt Order hoặc Hybrid được đo lại do tiến trình MiniSat22 trên Windows dừng bất thường. Hai mươi bốn lượt sau dùng cùng phiên bản PySAT/MiniSat22 trong Docker Linux qua WSL2, cho 14 OPTIMAL và 10 TIMEOUT. Bảng~\ref{tab:runs} mô tả kết quả cuối cùng. Trạng thái lỗi và thời gian cũ được lưu trong lịch sử khôi phục. Phân tích thời gian áp dụng quy tắc loại chung ở Mục~\ref{sec:process}.
+Mười chín lượt được đo lại do máy ngủ và 24 lượt Order hoặc Hybrid được đo lại do tiến trình MiniSat22 trên Windows dừng bất thường. Hai mươi bốn lượt sau dùng cùng phiên bản PySAT/MiniSat22 trong Docker Linux qua WSL2, cho 14 OPTIMAL và 10 TIMEOUT. Cấu hình Docker và script khôi phục được dẫn tại Mục~\ref{sec:process}; metadata của các lượt này ghi khoảng 15,46 GiB RAM. Bảng~\ref{tab:runs} mô tả kết quả cuối cùng. Trạng thái lỗi và thời gian cũ được lưu trong lịch sử khôi phục. Phân tích thời gian áp dụng quy tắc loại chung ở Mục~\ref{sec:process}.
 
 \clearpage
 \section{Chi tiết đồ thị và khả năng chứng minh}\label{app:tables}
