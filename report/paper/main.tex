@@ -44,11 +44,12 @@ Trong một mạng vô tuyến, hai máy phát có khả năng gây nhiễu cho 
 
 BCP kế thừa ý tưởng gán nhãn của bài toán tô màu đồ thị nhưng trọng số cạnh quy định khoảng cách cụ thể giữa các nhãn. Việc đổi số trên một đỉnh vì thế có thể làm mất tính hợp lệ ngay cả khi hai nhãn vẫn khác nhau. Khi miền màu mở rộng, số phép tô ứng viên tăng và những lựa chọn trên các cạnh giao nhau tạo quan hệ phụ thuộc. Qua BCP, có thể quan sát khá rõ cách mỗi mô hình biểu diễn ràng buộc và hỗ trợ bộ giải tìm nghiệm.
 
+\newpage
 \FloatBarrier
 \subsection{Vấn đề mô hình hóa bài toán}
-BCP được mô hình hóa như một bài toán tối ưu hóa rời rạc. Quyết định cần xác định là màu nguyên dương gán cho mỗi đỉnh; miền giá trị của màu có thể giới hạn bằng một cận trên lấy từ phép tô khả thi. Các ràng buộc bảo đảm khoảng cách màu giữa hai đầu mỗi cạnh không nhỏ hơn trọng số của cạnh đó, còn hàm mục tiêu tìm giá trị nhỏ nhất của màu lớn nhất được sử dụng. \textbf{Một mô hình đúng phải bảo toàn các phép tô hợp lệ trong miền xét và giá trị tối ưu của bài toán.} Việc chuyển các yêu cầu này thành biến và ràng buộc cho phép sử dụng bộ giải tổng quát để tìm phép tô tối ưu \cite{malaguti2010,faber2024}.
+BCP được mô hình hóa như một bài toán tối ưu hóa rời rạc, trong đó quyết định cần tìm là màu nguyên dương gán cho mỗi đỉnh. Một mô hình cần xác định rõ các biến quyết định, miền giá trị, tập ràng buộc và hàm mục tiêu. Miền màu có thể được giới hạn bằng một cận trên lấy từ phép tô khả thi. Các ràng buộc bảo đảm khoảng cách màu giữa hai đầu mỗi cạnh không nhỏ hơn trọng số của cạnh đó, còn hàm mục tiêu tối thiểu hóa màu lớn nhất được sử dụng. Yêu cầu cơ bản là mô hình phải bảo toàn các phép tô hợp lệ trong miền xét và giá trị tối ưu của bài toán. Việc chuyển những yêu cầu này thành một biểu diễn hình thức cho phép sử dụng bộ giải tổng quát, đồng thời tạo cơ sở kiểm tra tính đúng đắn của mô hình.
 
-Các hướng mô hình hóa khác nhau chủ yếu ở cách biểu diễn quyết định gán màu và ràng buộc khoảng cách. Tính khả thỏa logic Boolean (Boolean satisfiability, SAT) dùng biến Boolean biểu thị một lựa chọn màu hoặc quan hệ thứ tự giữa màu và ngưỡng, rồi mã hóa các điều kiện thành mệnh đề logic. Công thức SAT kiểm tra tính khả thi tại một giới hạn màu; bài toán tối ưu được giải thông qua các giới hạn màu khác nhau. Quy hoạch hỗn hợp nguyên (mixed-integer programming, MIP) dùng biến nhị phân chọn màu cùng biến mục tiêu nguyên và các ràng buộc tuyến tính. Lập trình ràng buộc (constraint programming, CP) dùng biến màu nguyên trên miền hữu hạn và quan hệ khoảng cách giữa các biến. Cùng một bài toán vì thế có thể được biểu diễn bằng những cấu trúc khác nhau, ảnh hưởng đến khả năng suy luận và tìm kiếm của bộ giải \cite{faber2024,wolsey1998,rossi2006}.
+Các hướng mô hình hóa khác nhau chủ yếu ở cách biểu diễn quyết định gán màu và ràng buộc khoảng cách. Tính khả thỏa logic Boolean (Boolean satisfiability, SAT) dùng biến Boolean biểu thị lựa chọn màu hoặc quan hệ giữa màu và ngưỡng, rồi chuyển các điều kiện hợp lệ thành mệnh đề logic. Công thức SAT xác định tính khả thi tại một giới hạn màu; việc tối ưu được thực hiện thông qua các bài toán quyết định với những giới hạn màu khác nhau. Quy hoạch hỗn hợp nguyên (mixed-integer programming, MIP) dùng biến nhị phân chọn màu, biến mục tiêu nguyên và các ràng buộc tuyến tính. Lập trình ràng buộc (constraint programming, CP) dùng biến màu nguyên trên miền hữu hạn và biểu diễn trực tiếp quan hệ khoảng cách giữa các biến. Những cách tiếp cận này mô tả cùng yêu cầu của BCP nhưng cung cấp cấu trúc khác nhau cho bộ giải khai thác trong suy luận và tìm kiếm.
 
 \FloatBarrier
 \subsection{Mục tiêu và phạm vi nghiên cứu}
@@ -62,9 +63,7 @@ Trong bài tập lớn này, nhóm khảo sát cách mã hóa và tổ chức c�
 \item[RQ4.] Cấu hình SAT được chọn có ưu điểm và hạn chế gì so với các cấu hình CP và MIP?
 \end{description}
 
-Việc so sánh được thực hiện theo hai bước. Trong nhóm SAT, MiniSat22 được cố định để thay đổi mã hóa, cách tái sử dụng bộ giải hoặc quy tắc chọn ngưỡng. Sau đó một cấu hình SAT cố định được đối chiếu với bốn cấu hình CP/MIP. Hybrid dựa trên mô hình kết hợp gán và thứ tự đã có trong tài liệu \cite{faber2024}. Báo cáo đánh giá cách triển khai này trên bộ GEOM.
-
-Nghiệm, chứng nhận và thời gian đều được tổng hợp trên đủ 33 đồ thị sau khôi phục, tương ứng 165 lượt mỗi cấu hình. Các lượt Windows và Linux được gộp với giả định khác biệt môi trường không ảnh hưởng đáng kể đến phép so thời gian. Mục~\ref{sec:design} trình bày phạm vi tổng hợp và cách ghép cặp. Mẫu số tương ứng được ghi rõ trong các bảng, hình và phần phân tích.
+Việc so sánh được thực hiện theo hai bước. Trong nhóm SAT, MiniSat22 được cố định để thay đổi mã hóa, cách tái sử dụng bộ giải hoặc quy tắc chọn ngưỡng. Sau đó một cấu hình SAT cố định được đối chiếu với bốn cấu hình CP/MIP. Hybrid dựa trên mô hình kết hợp gán và thứ tự đã có trong tài liệu \cite{faber2024}. Báo cáo đánh giá cách triển khai này trên bộ GEOM. Nghiệm, chứng nhận và thời gian đều được tổng hợp trên đủ 33 đồ thị sau khôi phục, tương ứng 165 lượt mỗi cấu hình. Các lượt Windows và Linux được gộp với giả định khác biệt môi trường không ảnh hưởng đáng kể đến phép so thời gian. Mục~\ref{sec:design} trình bày phạm vi tổng hợp và cách ghép cặp. Mẫu số tương ứng được ghi rõ trong các bảng, hình và phần phân tích.
 
 Mục~\ref{sec:problem} xác định bài toán, các mô hình và dữ liệu. Các mục~\ref{sec:sat}--\ref{sec:cp} trình bày cách mã hóa cùng các đối chứng. Mục~\ref{sec:design} định nghĩa phép đo và hai tập đánh giá. Mục~\ref{sec:results} lần lượt trả lời các câu hỏi trên.
 
@@ -173,8 +172,7 @@ Với cạnh $(u,v)$ trọng số $w$, nếu $c(u)=i$ thì $c(v)\le i-w$ hoặc 
 \end{equation}
 Nếu $u$ không mang màu $i$, một trong hai literal đầu làm mệnh đề đúng. Nếu $u$ mang màu $i$, mệnh đề buộc màu của $v$ nằm ngoài khoảng bị cấm. Các ngưỡng ngoài miền được thay bằng hằng trước khi lưu công thức.
 
-Với $k\ge2$, Order có $n(k-1)$ biến, $n(k-2)$ mệnh đề đơn điệu và $mk$ mệnh đề cạnh, mỗi mệnh đề cạnh có tối đa bốn literal. Khi miền quá nhỏ gây mâu thuẫn, cài đặt dùng hai mệnh đề đơn vị đối nhau. \textbf{Chi phí biểu diễn tăng tuyến tính theo $k$, ở bậc $O(k(n+m))$}. RQ1 kiểm tra liệu độ gọn này đi cùng cải thiện thời gian và khả năng chứng minh tối ưu hay không.
-
+Với $k\ge2$, Order có $n(k-1)$ biến, $n(k-2)$ mệnh đề đơn điệu và $mk$ mệnh đề cạnh, mỗi mệnh đề cạnh có tối đa bốn literal. Khi miền quá nhỏ gây mâu thuẫn, cài đặt dùng hai mệnh đề đơn vị đối nhau. \textbf{Chi phí biểu diễn tăng tuyến tính theo $k$, ở bậc $O(k(n+m))$}.
 \subsubsection{Mã hóa Hybrid}
 Hybrid dùng đồng thời biến chọn màu $x$ và biến ngưỡng $y$, dựa trên hướng kết hợp gán và thứ tự trong mô hình tô màu \cite{faber2024}. Chuỗi $y$ thỏa \eqref{eq:order}, còn hai nhóm biến được nối bởi $x_{v,i}\leftrightarrow(y_{v,i}\wedge\neg y_{v,i-1})$. Quan hệ liên kết có ba mệnh đề:
 \begin{equation}\label{eq:channel}
@@ -186,9 +184,10 @@ Hai mệnh đề đầu buộc màu được chọn phù hợp với ngưỡng. 
 \begin{equation}\label{eq:hybrid-edge}
  \neg x_{u,i}\vee y_{v,i-w}\vee\neg y_{v,i+w-1}.
 \end{equation}
-Hybrid có $nk+n(k-1)$ biến. Với $k\ge2$, mỗi đỉnh thêm $3k-2$ mệnh đề liên kết sau xử lý biên. Liên kết hai chiều bảo đảm cách giải mã theo $x$ và $y$ thống nhất, còn \eqref{eq:hybrid-edge} kiểm tra khoảng cách. \textbf{Hybrid rút ngắn mệnh đề cạnh xuống tối đa ba literal nhưng thêm biến và liên kết}. RQ3a đánh giá sự đánh đổi này trên cùng các chế độ chạy.
+Hybrid có $nk+n(k-1)$ biến. Với $k\ge2$, mỗi đỉnh thêm $3k-2$ mệnh đề liên kết sau xử lý biên. Liên kết hai chiều bảo đảm cách giải mã theo $x$ và $y$ thống nhất, còn \eqref{eq:hybrid-edge} kiểm tra khoảng cách. \textbf{Hybrid rút ngắn mệnh đề cạnh xuống tối đa ba literal nhưng thêm biến và liên kết}.
 
-\FloatBarrier
+
+\newpage
 \subsection{Từ bài toán quyết định đến tối ưu hóa}
 Chương trình lưu nghiệm khả thi tốt nhất đang có, gọi là incumbent, cùng giá trị $U$ của nó. Cận dưới $L$ là giá trị đã biết chắc không vượt quá tối ưu. Hai cận duy trì
 \begin{equation}\label{eq:bound-invariant}
