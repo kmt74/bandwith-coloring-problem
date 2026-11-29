@@ -64,7 +64,7 @@ Trong bài tập lớn này, nhóm khảo sát cách mã hóa và tổ chức c�
 
 Việc so sánh được thực hiện theo hai bước. Trong nhóm SAT, MiniSat22 được cố định để thay đổi mã hóa, cách tái sử dụng bộ giải hoặc quy tắc chọn ngưỡng. Sau đó một cấu hình SAT cố định được đối chiếu với bốn cấu hình CP/MIP. Hybrid dựa trên mô hình kết hợp gán và thứ tự đã có trong tài liệu \cite{faber2024}. Báo cáo đánh giá cách triển khai này trên bộ GEOM.
 
-Nghiệm và chứng nhận được tổng hợp trên đủ 33 đồ thị sau các lượt khôi phục. Thời gian chỉ tổng hợp trên 25 đồ thị có cùng môi trường đo giữa mọi cấu hình. Mục~\ref{sec:design} giải thích quy tắc lựa chọn này và ý nghĩa của từng mẫu số. Mẫu số tương ứng được ghi rõ trong các bảng, hình và phần phân tích.
+Nghiệm, chứng nhận và thời gian đều được tổng hợp trên đủ 33 đồ thị sau khôi phục, tương ứng 165 lượt mỗi cấu hình. Các lượt Windows và Linux được gộp với giả định khác biệt môi trường không ảnh hưởng đáng kể đến phép so thời gian. Mục~\ref{sec:design} trình bày phạm vi tổng hợp và cách ghép cặp. Mẫu số tương ứng được ghi rõ trong các bảng, hình và phần phân tích.
 
 Mục~\ref{sec:problem} xác định bài toán, các mô hình và dữ liệu. Các mục~\ref{sec:sat}--\ref{sec:cp} trình bày cách mã hóa cùng các đối chứng. Mục~\ref{sec:design} định nghĩa phép đo và hai tập đánh giá. Mục~\ref{sec:results} lần lượt trả lời các câu hỏi trên.
 
@@ -333,9 +333,9 @@ Các lượt được thực thi tuần tự theo thứ tự cấu hình cố đ
 
 \textbf{Sau các lần khôi phục, đánh giá nghiệm và số lượt tối ưu dùng đủ 165 lượt mỗi cấu hình.} Có 43 lượt được đo lại, gồm 19 lượt chịu ảnh hưởng máy ngủ và 24 lượt Order/Hybrid dừng bất thường trong thư viện native trên Windows. Nhóm 24 lượt được phục hồi bằng cùng phiên bản PySAT/MiniSat22 trong Docker Linux qua WSL2. Cấu hình container và lệnh chạy được lưu tại \href{https://github.com/kmt74/bandwith-coloring-problem/blob/3ab3577/docker/minisat22/Dockerfile}{\nolinkurl{docker/minisat22/Dockerfile}} và \href{https://github.com/kmt74/bandwith-coloring-problem/blob/3ab3577/scripts/rerun_full_minisat22_docker.ps1}{\nolinkurl{scripts/rerun_full_minisat22_docker.ps1}} của kho mã \cite{repo}. Metadata của 24 lượt này ghi Linux qua WSL2 và khoảng 15,46 GiB RAM, so với 31,69 GiB trên Windows. Kết quả cuối của nhóm này gồm 14 OPTIMAL và 10 TIMEOUT.
 
-Để so thời gian trên cùng môi trường, mọi đồ thị có ít nhất một lượt phục hồi Linux đều bị loại khỏi tất cả cấu hình và mọi đợt. Sự khác biệt về hệ điều hành và lượng RAM được ghi nhận là cơ sở của việc loại chung này. Tám đồ thị gồm GEOM70a, GEOM90a, GEOM100a, GEOM70b, GEOM80b, GEOM90b, GEOM110b và GEOM120b. \textbf{Tập thời gian còn 25 đồ thị, tức 125 lượt mỗi cấu hình.} Nhờ loại chung, mọi cấu hình được so thời gian trên cùng một tập đồ thị.
+\textbf{Phân tích thời gian sử dụng đầy đủ 33 đồ thị, tức 165 lượt mỗi cấu hình.} Các lượt Windows và 24 lượt phục hồi trên Linux được gộp với giả định ảnh hưởng của khác biệt hệ điều hành và lượng RAM đến thời gian giải là không đáng kể trong phạm vi khảo sát. Các số đo Build, Solve và Wall được giữ nguyên theo bản ghi cuối, không quy đổi hoặc hiệu chỉnh giữa hai môi trường. Nhờ dùng toàn bộ dữ liệu, mọi cấu hình được đánh giá trên cùng 33 đồ thị và năm đợt đo.
 
-Việc lọc đồng thời thu hẹp phạm vi kết luận về tốc độ. Các đồ thị bị loại có nhiều trường hợp lớn hoặc khó, nên kết quả trên 25 đồ thị cần được đọc cùng số liệu chất lượng trên đủ 33 đồ thị. Trong các bảng và chú thích, mẫu số 165 gắn với chất lượng hoặc chứng nhận, còn 125 gắn với thời gian. Trong tập 125 lượt này, hệ số tốc độ chỉ dùng những cặp mà cả hai cấu hình đã chứng minh tối ưu.
+Các phép so sánh vẫn ghép đúng cùng đồ thị và cùng đợt. Trung bình thời gian dùng đủ 165 lượt, kể cả các lượt chưa chứng minh tối ưu; hệ số tốc độ chỉ dùng những cặp mà cả hai cấu hình đã đạt OPTIMAL. Việc gộp giữ lại các đồ thị lớn và khó trong phần đánh giá thời gian. Giả định về ảnh hưởng môi trường chưa được xác nhận bằng các lượt đo đối ứng trên cả Windows và Linux, nên được giữ như một giới hạn khi diễn giải kết quả.
 
 \FloatBarrier
 \subsection{Trạng thái kết thúc và chất lượng nghiệm}
@@ -364,7 +364,7 @@ Trung bình cộng (average, Avg) phản ánh tổng chi phí chia cho số lư�
 
 Các phép so sánh theo cặp ghép cùng đồ thị và đợt. Ký hiệu $+/=/-$ đếm số cặp mà cấu hình đứng trước tốt hơn, bằng hoặc kém cấu hình đứng sau. Với trạng thái, chỉ OPTIMAL được coi là đã chứng minh. Với chất lượng, giá trị $U$ nhỏ hơn là tốt hơn. Trong đếm thắng/hòa/thua về Solve, hai số đo lệch không quá 10\% số lớn hơn được coi là hòa sau khi áp sàn thời gian.
 
-Hệ số thời gian dùng trung bình nhân (geometric mean, GM) của tỷ số từng cặp. Chỉ chọn $q$ cặp thuộc tập Windows mà cả hai cấu hình đều OPTIMAL, đặt $\tilde t=\max(t,0{,}01\,\mathrm{s})$, rồi tính
+Hệ số thời gian dùng trung bình nhân (geometric mean, GM) của tỷ số từng cặp. Chỉ chọn $q$ cặp trên toàn bộ 33 đồ thị mà cả hai cấu hình đều OPTIMAL, đặt $\tilde t=\max(t,0{,}01\,\mathrm{s})$, rồi tính
 \begin{equation}\label{eq:gm}
  \operatorname{GM}(t_B/t_A)
  =\exp\left(\frac1q\sum_{j=1}^{q}
@@ -372,7 +372,7 @@ Hệ số thời gian dùng trung bình nhân (geometric mean, GM) của tỷ s�
 \end{equation}
 $\ln$ là logarit tự nhiên và $\exp$ là hàm mũ. Hệ số lớn hơn 1 nghĩa là $A$ nhanh hơn trên tập giao đã chọn. Sàn 0,01 giây giảm ảnh hưởng các tỷ số của số đo rất nhỏ. Nó được dùng thống nhất cho hệ số và hiển thị trục thời gian.
 
-\textbf{GM của các tỷ số khác với tỷ số hai trung bình cộng}. Trong kết quả, Total trung bình trên đủ 125 lượt được đặt cạnh GM trên các cặp cùng OPT để đánh giá cả chi phí toàn lô và tốc độ ghép cặp.
+\textbf{GM của các tỷ số khác với tỷ số hai trung bình cộng}. Trong kết quả, Total trung bình trên đủ 165 lượt được đặt cạnh GM trên các cặp cùng OPT để đánh giá cả chi phí toàn lô và tốc độ ghép cặp.
 
 Số biến và mệnh đề được đếm tại cùng miền $U_0$ để kiểm tra chi phí biểu diễn. Bộ dữ liệu chưa đo đỉnh bộ nhớ thường trú (resident set size, RSS). Các số đếm mô hình vì thế được dùng để giải thích cấu trúc công thức. Năm đợt lặp lại cùng 33 đồ thị và bốn seed phân biệt, nên các lượt không tạo 165 đầu vào độc lập. Báo cáo dùng thống kê mô tả, phân tích theo cặp và các trường hợp điển hình.
 
@@ -386,7 +386,7 @@ Năm đợt cho 1\,348 lượt OPTIMAL, 321 FEASIBLE và 476 TIMEOUT. Trên 27 t
 \input{tables/tab_proofs.tex}
 \end{reporttable}
 
-O-RD có nhiều lượt OPT nhất, đạt 134/165. O-ID đạt 133/165 và tìm được nghiệm khớp $B$ ở 147 lượt. Chênh 14 lượt cho thấy việc tìm thấy giá trị tốt nhất đã quan sát vẫn có thể để ngỏ câu hỏi tối ưu. CP-SAT có 125 lượt OPT, nhiều nhất trong bốn đối chứng. Ma trận ở Phụ lục~\ref{app:tables} cho biết các lượt này thuộc đồ thị nào và có lặp lại qua năm đợt hay không.
+O-RD có nhiều lượt OPT nhất, đạt 134/165. O-ID đạt 133/165 và tìm được nghiệm khớp $B$ ở 147 lượt. Chênh 14 lượt cho thấy việc tìm thấy giá trị tốt nhất đã quan sát vẫn có thể để ngỏ câu hỏi tối ưu. CP-SAT có 165 lượt OPT, nhiều nhất trong bốn đối chứng. Ma trận ở Phụ lục~\ref{app:tables} cho biết các lượt này thuộc đồ thị nào và có lặp lại qua năm đợt hay không.
 
 
 \topic{Sự khác biệt theo kích thước và họ đồ thị}
@@ -422,27 +422,27 @@ Số biến của Pairwise và Order chỉ chênh 80 ở trung vị, nhưng số
 Bảng~\ref{tab:encpairs} đặt kết quả ở từng chế độ cạnh nhau. Cột thắng/hòa/thua theo OPT còn cho biết tổng số lượt cao hơn có đến từ những cặp khác nhau hay bao gồm toàn bộ những cặp Pairwise đã giải được. Cột cùng OPT ghi số cặp thực sự được dùng để tính hệ số thời gian.
 
 
-\begin{reporttable}{Order (O) so với Pairwise (P) theo từng chế độ}{tab:encpairs}{OPT dùng 165 cặp. Cột cùng OPT và tỷ số Solve dùng giao các cặp Windows cùng chứng minh tối ưu. Tỷ số lớn hơn 1 nghiêng về Order. Đánh dấu OPT tốt nhất và nhì giữa P và O trong từng hàng. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\begin{reporttable}{Order (O) so với Pairwise (P) theo từng chế độ}{tab:encpairs}{OPT dùng 165 cặp. Cột cùng OPT và tỷ số Solve dùng giao các cặp cùng chứng minh tối ưu. Tỷ số lớn hơn 1 nghiêng về Order. Đánh dấu OPT tốt nhất và nhì giữa P và O trong từng hàng. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
 \input{tables/tab_enc_pairs.tex}
 \end{reporttable}
 
-Trong Bảng~\ref{tab:encpairs}, Order chứng minh thêm 63 cặp ở RD, 60 ở ID và 61 ở IB, không có cặp nào chỉ Pairwise chứng minh được. Ở ID, 73 cặp Windows cùng hoàn tất cho tỷ số thời gian P/O bằng 12,13. Như vậy, lợi thế của Order xuất hiện cả về số lượt chứng minh lẫn thời gian trên các cặp cùng hoàn tất. Số liệu xác nhận công thức nhỏ hơn và kết quả tốt hơn trên bộ GEOM. Việc tách riêng ảnh hưởng của lan truyền và học mệnh đề đòi hỏi bộ đếm nội bộ của bộ giải.
+Trong Bảng~\ref{tab:encpairs}, Order chứng minh thêm 63 cặp ở RD, 60 ở ID và 61 ở IB, không có cặp nào chỉ Pairwise chứng minh được. Ở ID, 73 cặp cùng hoàn tất cho tỷ số thời gian P/O bằng 12,13. Như vậy, lợi thế của Order xuất hiện cả về số lượt chứng minh lẫn thời gian trên các cặp cùng hoàn tất. Số liệu xác nhận công thức nhỏ hơn và kết quả tốt hơn trên bộ GEOM. Việc tách riêng ảnh hưởng của lan truyền và học mệnh đề đòi hỏi bộ đếm nội bộ của bộ giải.
 
 
 \topic{Chênh lệch xuất hiện trên những nhóm nào}
-Bảng~\ref{tab:sizegroups} giữ lại bốn cấu hình Pairwise/Order giảm dần và chia theo số đỉnh. Cột lượt thời gian giúp phân biệt mẫu dùng cho Build/Solve với mẫu dùng cho OPT và sai lệch nghiệm.
-\begin{reporttable}{Pairwise và Order theo cỡ đồ thị}{tab:sizegroups}{OPT và sai lệch dùng mọi lượt trong nhóm; Build Avg và Solve Med chỉ dùng số lượt Windows ghi ở cột tương ứng. Xếp hạng bốn cấu hình trong từng nhóm cỡ. OPT lớn hơn, Build, Solve và sai lệch nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+Bảng~\ref{tab:sizegroups} giữ lại bốn cấu hình Pairwise/Order giảm dần và chia theo số đỉnh. Cột lượt thời gian ghi số phép đo trong từng nhóm; Build, Solve, OPT và sai lệch nghiệm đều dùng đầy đủ các lượt tương ứng.
+\begin{reporttable}{Pairwise và Order theo cỡ đồ thị}{tab:sizegroups}{OPT và sai lệch dùng mọi lượt trong nhóm; Build Avg và Solve Med chỉ dùng số lượt ghi ở cột tương ứng. Xếp hạng bốn cấu hình trong từng nhóm cỡ. OPT lớn hơn, Build, Solve và sai lệch nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
 \input{tables/tab_size_groups.tex}
 \end{reporttable}
 
 Ở nhóm 20--40 đỉnh, cả bốn cấu hình đều chứng minh đủ 45 lượt. Thời gian giải còn rất ngắn nên thay đổi kích thước công thức chưa làm khác số lượt hoàn tất. Đây là lý do cần có những nhóm lớn hơn khi đánh giá mô hình chính xác bằng giới hạn thời gian.
 
-Ở 50--80 đỉnh, thời gian Solve trung vị của P-ID là 47,96 giây, còn O-ID là 0,04 giây. Khác biệt đi cùng 26/60 so với 60/60 lượt OPT. Với 90--120 đỉnh, trung vị Pairwise gần 90 giây vì phần lớn lượt đã chạm ngân sách. Đồng thời, Build trung bình của P-RD tăng tới 31,61 giây, so với 3,36 giây của O-RD trên tập thời gian tương ứng. Chênh lệch ở nhóm lớn vì thế bao gồm cả chi phí tạo công thức và việc hoàn tất tìm kiếm.
+Ở 50--80 đỉnh, thời gian Solve trung vị của P-ID là 90,00 giây, còn O-ID là 0,16 giây. Khác biệt đi cùng 26/60 so với 60/60 lượt OPT. Với 90--120 đỉnh, trung vị Pairwise và Order đều gần 90 giây vì ít nhất một nửa số lượt đã chạm ngân sách. Tuy nhiên, Order vẫn chứng minh được 28--29/60 lượt, so với 1--2/60 của Pairwise. Build trung bình của P-RD tăng tới 36,21 giây, so với 3,88 giây của O-RD. Trên tập đầy đủ, cần đọc trung vị thời gian cùng tỷ lệ hoàn tất để thấy rõ sự khác biệt ở nhóm lớn.
 
 Các số đếm theo nhóm không cố định riêng mật độ hay miền màu. Chúng xác định nơi sự khác biệt xuất hiện trong bộ đầu vào đã đo. Để tách tác động của một đặc trưng đồ thị, cần một thiết kế thay đổi đặc trưng đó trong khi kiểm soát các đặc trưng còn lại.
 
 \keyresult{Order có công thức ít mệnh đề hơn và chứng minh nhiều lượt hơn Pairwise trong cả ba chế độ khảo sát.}
-\textbf{Trên các cặp Windows cùng hoàn tất, hệ số Solve cũng nghiêng về Order.} Kết quả trả lời RQ1 trong cùng bộ giải MiniSat22, với chênh lệch rõ nhất từ nhóm 50 đỉnh trở lên.
+\textbf{Trên các cặp cùng hoàn tất, hệ số Solve cũng nghiêng về Order.} Kết quả trả lời RQ1 trong cùng bộ giải MiniSat22, với chênh lệch rõ nhất từ nhóm 50 đỉnh trở lên.
 
 
 \FloatBarrier
@@ -453,26 +453,26 @@ RQ2 giữ nguyên cách mã hóa và cùng chọn $k=U-1$. Một bên tạo CNF 
 
 \topic{Chi phí dựng và tổng thời gian của cả tập}
 
-Bảng~\ref{tab:cost} giữ nguyên mã hóa và chiến lược giảm dần. Mỗi thời gian trung bình dùng cả các lượt chưa hoàn tất trong 125 lượt Windows, nhờ đó một cấu hình thường hết giờ vẫn được phản ánh trong tổng chi phí.
-\begin{reporttable}{Dựng lại (RD) so với giữ bộ giải (ID)}{tab:cost}{Build, Solve và Total là trung bình cộng trên 125 lượt Windows. OPT đếm trên 165 lượt. Các cột thời gian được làm tròn độc lập. Xếp hạng RD và ID riêng cho mỗi mã hóa. OPT lớn hơn, thời gian nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+Bảng~\ref{tab:cost} giữ nguyên mã hóa và chiến lược giảm dần. Mỗi thời gian trung bình dùng cả các lượt chưa hoàn tất trong 165 lượt trên đủ 33 đồ thị, nhờ đó một cấu hình thường hết giờ vẫn được phản ánh trong tổng chi phí.
+\begin{reporttable}{Dựng lại (RD) so với giữ bộ giải (ID)}{tab:cost}{Build, Solve và Total là trung bình cộng trên 165 lượt trên đủ 33 đồ thị. OPT đếm trên 165 lượt. Các cột thời gian được làm tròn độc lập. Xếp hạng RD và ID riêng cho mỗi mã hóa. OPT lớn hơn, thời gian nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
 \input{tables/tab_cost.tex}
 \end{reporttable}
 
-Ở Pairwise, thời gian dựng giảm từ 10,036 xuống 0,357 giây. Pha giải trung bình tăng nhẹ, từ 40,510 lên 40,816 giây, nhưng tổng hai pha vẫn giảm hơn 9 giây mỗi lượt. Ở Order, Build giảm từ 1,087 xuống 0,063 giây, trong khi tổng giảm từ 12,249 xuống 11,537 giây, khoảng 5,8\%. Ở Hybrid, Build giảm từ 1,936 xuống 0,073 giây. Số lượt OPT chỉ thay đổi từ một đến hai lượt cho từng mã hóa.
+Ở Pairwise, thời gian dựng giảm từ 14,530 xuống 0,518 giây. Pha giải trung bình tăng nhẹ, từ 52,511 lên 52,742 giây, nhưng tổng hai pha vẫn giảm từ 67,041 xuống 53,260 giây mỗi lượt. Ở Order, Build giảm từ 1,572 xuống 0,081 giây, trong khi Total giảm từ 20,160 xuống 19,393 giây, khoảng 3,8\%. Ở Hybrid, Build giảm từ 2,576 xuống 0,095 giây và Total giảm từ 22,097 xuống 19,774 giây, khoảng 10,5\%. Số lượt OPT chỉ thay đổi từ một đến hai lượt cho từng mã hóa.
 
 
-Tính theo tỷ trọng của Total trung bình, pha dựng chiếm xấp xỉ 19,9\% ở P-RD, 8,9\% ở O-RD và 14,7\% ở H-RD. Khi giữ bộ giải, các tỷ trọng tương ứng đều dưới 1\%. Phần tiết kiệm này đến từ việc dùng lại cùng một CNF nền qua nhiều ngưỡng, và rõ hơn ở những công thức tốn thời gian dựng.
+Tính theo tỷ trọng của Total trung bình, pha dựng chiếm xấp xỉ 21,7\% ở P-RD, 7,8\% ở O-RD và 11,7\% ở H-RD. Khi giữ bộ giải, các tỷ trọng tương ứng đều dưới 1\%. Phần tiết kiệm này đến từ việc dùng lại cùng một CNF nền qua nhiều ngưỡng, và rõ hơn ở những công thức tốn thời gian dựng.
 
 Tuy nhiên, số lượt chứng minh chỉ thay đổi nhẹ. P-ID tăng hai lượt so với P-RD, còn O-ID và H-ID mỗi cấu hình giảm một lượt so với RD. Phần ngân sách dành cho giải không tăng nhờ tiết kiệm Build trong thiết kế này, vì hạn 90 giây chỉ trừ Solve. Giảm Build trực tiếp làm chương trình hoàn tất sớm hơn về tổng thời gian, nhưng lợi ích về số chứng nhận còn phụ thuộc tìm kiếm trên công thức được giữ lại.
 
 \topic{Hệ số thời gian khi cả hai cấu hình hoàn tất}
 Bảng~\ref{tab:incpairs} bổ sung hệ số trên đúng các cặp cùng OPTIMAL. Hai hệ số dùng cùng cỡ giao để tách tác động của việc cộng thêm Build.
-\begin{reporttable}{Incremental ($A$) so với Repeated ($B$)}{tab:incpairs}{GM Solve và GM Total dùng các cặp Windows cùng OPT; giá trị lớn hơn 1 nghĩa là $A$ nhanh hơn.}
+\begin{reporttable}{Incremental ($A$) so với Repeated ($B$)}{tab:incpairs}{GM Solve và GM Total dùng các cặp cùng OPT; giá trị lớn hơn 1 nghĩa là $A$ nhanh hơn.}
 \input{tables/tab_incremental_pairs.tex}
 \end{reporttable}
 
 
-Trên 70 cặp Pairwise cùng đạt OPT, tỷ số RD/ID của Solve bằng 0,91 và của Total bằng 1,74. Với 110 cặp Order cùng đạt OPT, hai tỷ số lần lượt là 1,06 và 2,02. Với Hybrid, chúng là 1,12 và 2,67 trên 110 cặp. Hệ số 2,02 của Order và mức giảm 5,8\% ở bảng có thể cùng đúng: hệ số đầu ghép tỷ số từng cặp hoàn tất rồi lấy trung bình nhân, còn mức giảm sau so hai trung bình trên toàn tập thời gian. Trong các phép đo này, lợi ích rõ nhất của Incremental là giảm thời gian dựng mô hình.
+Trên 70 cặp Pairwise cùng đạt OPT, tỷ số RD/ID của Solve bằng 0,91 và của Total bằng 1,74. Với 133 cặp Order cùng đạt OPT, hai tỷ số lần lượt là 1,03 và 1,80. Với Hybrid, chúng là 1,09 và 2,37 trên 131 cặp. Hệ số 1,80 của Order và mức giảm 3,8\% ở bảng có thể cùng đúng: hệ số đầu ghép tỷ số từng cặp hoàn tất rồi lấy trung bình nhân, còn mức giảm sau so hai trung bình trên đủ 165 lượt. Trong các phép đo này, lợi ích rõ nhất của Incremental là giảm thời gian dựng mô hình.
 
 
 Hai phép tổng hợp cần được giữ cùng nhau khi lựa chọn phương pháp. Với một lô gồm nhiều lượt hết giờ, chi phí 90 giây ở các lượt đó có trọng số lớn trong trung bình toàn lô. Với các lượt cả hai chứng minh được, chi phí dựng lại có thể chiếm phần lớn tổng của một lượt ngắn. Chính vì vậy hệ số Total trên tập giao có thể lớn hơn nhiều mức giảm thời gian trung bình của cả lô.
@@ -490,17 +490,17 @@ Hybrid thay đổi biểu diễn nhưng giữ được các cặp đối chứng
 \topic{Chi phí của liên kết gán màu và ngưỡng}
 
 Bảng~\ref{tab:encoding} cho thấy Hybrid có 8\,400 biến và 35\,137 mệnh đề ở trung vị, so với 4\,160 và 23\,421 của Order. Số mệnh đề chỉ dùng để liên kết hai nhóm biến có trung vị 12\,560. Các trung vị thành phần được tính riêng trên từng phân bố nên tổng của chúng có thể khác trung vị của tổng. Bảng~\ref{tab:hybrid} kiểm tra liệu phần biểu diễn thêm có đi cùng cải thiện về kết quả khi chế độ chạy được giữ cố định.
-\begin{reporttable}{Hybrid (H) so với Order (O)}{tab:hybrid}{Build là trung bình trên 125 lượt Windows. Hai cột OPT và phép đếm ghép cặp dùng 165 lượt mỗi cấu hình. Xếp hạng O và H trong từng hàng. OPT lớn hơn, Build nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\begin{reporttable}{Hybrid (H) so với Order (O)}{tab:hybrid}{Build là trung bình trên 165 lượt trên đủ 33 đồ thị. Hai cột OPT và phép đếm ghép cặp dùng 165 lượt mỗi cấu hình. Xếp hạng O và H trong từng hàng. OPT lớn hơn, Build nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
 \input{tables/tab_hybrid.tex}
 \end{reporttable}
 
-Dựng lại ở từng ngưỡng làm chi phí liên kết hiện rõ nhất. Build trung bình tăng từ 1,087 lên 1,936 giây, trong khi số OPT giảm từ 134 xuống 132. Ở RD và ID, Hybrid đều chứng minh được một cặp mà Order còn mở nhưng bỏ lỡ ba cặp theo chiều ngược lại. Ở IB, tổng số OPT bằng nhau và mỗi bên chứng minh thêm đúng một cặp riêng. Bằng chứng cho thấy phần biểu diễn Hybrid có chi phí đo được và chưa tạo mức tăng ổn định về số chứng nhận.
+Dựng lại ở từng ngưỡng làm chi phí liên kết hiện rõ nhất. Build trung bình tăng từ 1,572 lên 2,576 giây, trong khi số OPT giảm từ 134 xuống 132. Ở RD và ID, Hybrid đều chứng minh được một cặp mà Order còn mở nhưng bỏ lỡ ba cặp theo chiều ngược lại. Ở IB, tổng số OPT bằng nhau và mỗi bên chứng minh thêm đúng một cặp riêng. Bằng chứng cho thấy phần biểu diễn Hybrid có chi phí đo được và chưa tạo mức tăng ổn định về số chứng nhận.
 
 
 \topic{Chất lượng nghiệm và tính ổn định của lợi ích}
 Về nghiệm cuối, H-ID tốt hơn O-ID ở 6 cặp và kém hơn ở 11 cặp. 148 cặp còn lại bằng nhau. Trong IB, Hybrid tốt hơn Order ở một cặp và kém hơn ở hai cặp. Các thay đổi về chất lượng vì thế cũng có cả hai chiều. Kết hợp với việc mỗi chế độ chỉ có một vài cặp khác trạng thái OPT, dữ liệu chưa cho thấy một cải thiện ổn định từ phần liên kết thêm.
 
-Trên giao Windows cùng OPT, GM Solve của H-RD/O-RD theo chiều thời gian Order chia Hybrid bằng 1,04, và ở ID bằng 1,09. Đến IB, hệ số còn 0,89. Sự thay đổi chiều giữa các chế độ cho thấy kết quả của Hybrid cần được gắn với cả cơ chế thực thi và chiến lược chọn ngưỡng. Bộ đếm xung đột, số lần lan truyền và thời gian từng ngưỡng sẽ giúp kiểm tra cụ thể vai trò của liên kết trong những khác biệt này.
+Trên giao cùng OPT, GM Solve theo chiều thời gian Order chia Hybrid bằng 1,03 ở RD và 1,10 ở ID. Đến IB, hệ số còn 0,90. Như vậy Hybrid nhanh hơn nhẹ ở RD và ID nhưng chậm hơn ở IB trên các cặp cùng hoàn tất. Sự thay đổi chiều giữa các chế độ cho thấy kết quả cần được gắn với cả cơ chế thực thi và chiến lược chọn ngưỡng. Bộ đếm xung đột, số lần lan truyền và thời gian từng ngưỡng sẽ giúp kiểm tra cụ thể vai trò của liên kết trong những khác biệt này.
 
 \keyresult{Hybrid tăng chi phí biểu diễn và chưa tạo lợi ích nhất quán so với Order trên bộ GEOM đã đo.}
 Kết luận RQ3a dựa trên cả chi phí dựng lẫn các cặp kết quả theo ba chế độ. Các cặp Hybrid tốt hơn và kém hơn đều được tính để phản ánh đầy đủ kết quả.
@@ -553,15 +553,15 @@ GEOM110b là một trường hợp thứ hai. O-IB thử hai ngưỡng và giữ
 Khi so phân bố chưa OPT, cỡ mẫu thay đổi vì mỗi cấu hình có thể giải được những lượt khác nhau. Để so trực tiếp hai chiến lược, nhóm chỉ ghép những lượt mà cả hai cùng chưa đạt OPT. Với Order, 30 cặp cùng mở thuộc sáu đồ thị, còn với Hybrid có 33 cặp. Vì vậy số cặp cho biết số phép đo được so, đồng thời cần nhớ rằng các lần lặp chia sẻ cùng đầu vào.
 
 \topic{Thời gian chứng minh của chín cấu hình SAT}
-Hình~\ref{fig:sat} trình bày riêng ba mã hóa để dễ so sánh RD, ID và IB trong từng nhóm, mỗi cấu hình vẫn dùng 125 lượt Windows. Tại một mốc $t$, trục đứng đếm những lượt đạt OPT với Solve không vượt $t$. Lượt chưa OPT giữ trong mẫu số nhưng chưa đóng góp vào chiều cao đường.
+Hình~\ref{fig:sat} trình bày riêng ba mã hóa để dễ so sánh RD, ID và IB trong từng nhóm, mỗi cấu hình vẫn dùng 165 lượt trên đủ 33 đồ thị. Tại một mốc $t$, trục đứng đếm những lượt đạt OPT với Solve không vượt $t$. Lượt chưa OPT giữ trong mẫu số nhưng chưa đóng góp vào chiều cao đường.
 
 
 \begin{reportfigure}
 \centering\includegraphics[width=.98\linewidth]{figures/sat.pdf}
-\caption{Số lượt đã chứng minh tối ưu theo thời gian giải, trình bày riêng theo ba mã hóa. Trong mỗi đồ thị, các đường liền màu xanh dương, cam và xanh lá lần lượt là RD, ID và IB. Ba đồ thị dùng cùng thang trục. Mỗi cấu hình có 125 lượt Windows. Trục thời gian theo logarit, sàn hiển thị 0,01 giây. Số trong ngoặc là tổng lượt OPT.}\label{fig:sat}
+\caption{Số lượt đã chứng minh tối ưu theo thời gian giải, trình bày riêng theo ba mã hóa. Trong mỗi đồ thị, các đường liền màu xanh dương, cam và xanh lá lần lượt là RD, ID và IB. Ba đồ thị dùng cùng thang trục. Mỗi cấu hình có 165 lượt trên đủ 33 đồ thị. Trục thời gian theo logarit, sàn hiển thị 0,01 giây. Số trong ngoặc là tổng lượt OPT.}\label{fig:sat}
 \end{reportfigure}
 
-Ở mốc 1 giây của Hình~\ref{fig:sat}, sáu cấu hình Order và Hybrid đã chứng minh 100--104 lượt, còn ba cấu hình Pairwise đạt 50--56. Tại 90 giây, sáu cấu hình Order và Hybrid đều đạt 110/125. Pairwise đạt 71--73/125. Việc các đường kết thúc ở cùng độ cao chỉ cho biết tổng số lượt bằng nhau. Hình~\ref{fig:cert} cho thấy các chiến lược đạt cùng tổng vẫn có thể trả về các khoảng cận rất khác nhau trên các lượt còn mở.
+Ở mốc 1 giây của Hình~\ref{fig:sat}, sáu cấu hình Order và Hybrid đã chứng minh 101--106 lượt, còn ba cấu hình Pairwise đạt 50--56. Khi kết thúc ngân sách giải, các cấu hình Order và Hybrid đạt 131--134/165 lượt OPT, còn Pairwise đạt 71--73/165. Trong Order và Hybrid, RD, ID và IB chênh ít về tổng số chứng nhận, nhưng Hình~\ref{fig:cert} cho thấy khoảng cận trên những lượt còn mở vẫn khác nhau rõ. Vì vậy các đường tích lũy cần được đọc cùng chất lượng nghiệm và cận cuối.
 
 
 Ở miền thời gian rất nhỏ, sàn hiển thị 0,01 giây làm một số đường có bước tăng ngay tại cùng vị trí. Những bước này gộp nhiều số đo dưới độ phân giải được dùng để so. Trong mỗi đồ thị, RD, ID và IB được phân biệt bằng màu. Những đoạn gần trùng nhau thể hiện kết quả tương tự ở mốc đó. Để so chính xác từng cấu hình, cần đọc thêm kết quả ghép cặp và hai cận cuối.
@@ -574,27 +574,27 @@ Trong Order và Hybrid, nhị phân thu hẹp khoảng cận trên mọi cặp c
 \subsection{RQ4. Order so với bốn cấu hình đối chứng}\label{sec:rq4}
 O-ID được giữ làm mốc cho cả bốn phép so sánh vì có chi phí dựng thấp và số lượt tối ưu gần O-RD. Mốc này được chọn sau khi quan sát bộ dữ liệu nên kết quả mang tính mô tả. Bảng~\ref{tab:controls} ghép O-ID với từng đối chứng trên cùng đồ thị và đợt.
 
-\begin{reporttable}{So sánh O-ID với từng đối chứng}{tab:controls}{OPT lớn đếm trên 60 lượt ở cỡ 90--120 đỉnh. Tỷ số Solve là thời gian của đối chứng chia thời gian O-ID rồi lấy trung bình nhân trên các cặp Windows cùng OPT. Cột cuối là khoảng cận trung bình của đối chứng trên 165 lượt. Xếp hạng bốn đối chứng theo OPT, OPT lớn và khoảng cận. Hai cột OPT lớn hơn và khoảng cận nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\begin{reporttable}{So sánh O-ID với từng đối chứng}{tab:controls}{OPT lớn đếm trên 60 lượt ở cỡ 90--120 đỉnh. Tỷ số Solve là thời gian của đối chứng chia thời gian O-ID rồi lấy trung bình nhân trên các cặp cùng OPT. Cột cuối là khoảng cận trung bình của đối chứng trên 165 lượt. Xếp hạng bốn đối chứng theo OPT, OPT lớn và khoảng cận. Hai cột OPT lớn hơn và khoảng cận nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
 \input{tables/tab_controls.tex}
 \end{reporttable}
 
-Trên 165 lượt, O-ID đạt 133 OPT, hơn CP-SAT 8, CP Optimizer 39, Gurobi MIP 63 và CPLEX MIP 83 lượt. Cả bốn phép so sánh đều không có cặp nào chỉ đối chứng đạt OPT. Trên 60 lượt ở cỡ 90--120 đỉnh, O-ID đạt 28, lần lượt cao hơn bốn đối chứng 4, 15, 25 và 28 lượt. Trong 107 cặp Windows mà O-ID và CP-SAT cùng chứng minh tối ưu, tỷ số Solve là 4,69. Các tỷ số lớn hơn của hai bộ giải MIP chỉ áp dụng cho tập giao nhỏ hơn của từng bộ giải.
+Trên 165 lượt, O-ID đạt 133 OPT, hơn CP-SAT 8, CP Optimizer 39, Gurobi MIP 63 và CPLEX MIP 83 lượt. Cả bốn phép so sánh đều không có cặp nào chỉ đối chứng đạt OPT. Trên 60 lượt ở cỡ 90--120 đỉnh, O-ID đạt 28, lần lượt cao hơn bốn đối chứng 4, 15, 25 và 28 lượt. Trong 125 cặp mà O-ID và CP-SAT cùng chứng minh tối ưu, tỷ số Solve là 5,19. Các tỷ số lớn hơn của hai bộ giải MIP chỉ áp dụng cho tập giao nhỏ hơn của từng bộ giải.
 
 
-Có thể đọc phép so sánh với CP-SAT cụ thể như sau. Trong 165 cặp, 8 cặp chỉ O-ID đạt OPT, còn 157 cặp bằng nhau về trạng thái. Một phần các cặp bằng là cả hai đều chưa OPT nên không tham gia phép tính GM. Trên 107 cặp Windows cùng đạt OPT, O-ID nhanh hơn theo quy tắc chênh 10\% ở 102 cặp và hòa ở 5 cặp. Hệ số 4,69 vì thế mô tả tốc độ trên chính những trường hợp cả hai đã giải xong.
+Có thể đọc phép so sánh với CP-SAT cụ thể như sau. Trong 165 cặp, 8 cặp chỉ O-ID đạt OPT, còn 157 cặp bằng nhau về trạng thái. Một phần các cặp bằng là cả hai đều chưa OPT nên không tham gia phép tính GM. Trên 125 cặp cùng đạt OPT, O-ID nhanh hơn theo quy tắc chênh 10\% ở 120 cặp và hòa ở 5 cặp. Hệ số 5,19 vì thế mô tả tốc độ trên chính những trường hợp cả hai đã giải xong.
 
-\topic{Tốc độ hoàn tất trong tập Windows}
+\topic{Tốc độ hoàn tất trên toàn bộ đồ thị}
 
 
 \begin{reportfigure}
 \centering\includegraphics[width=.93\linewidth]{figures/base.pdf}
-\caption{Số lượt đã chứng minh tối ưu theo thời gian giải của tám cấu hình gốc. Mỗi đường dùng 125 lượt Windows. Trục ngang chỉ tính Solve. Mốc 90 giây là ngân sách giải, số trong ngoặc là số lượt OPT trên tập này.}\label{fig:base}
+\caption{Số lượt đã chứng minh tối ưu theo thời gian giải của tám cấu hình gốc. Mỗi đường dùng 165 lượt trên đủ 33 đồ thị. Trục ngang chỉ tính Solve. Mốc 90 giây là ngân sách giải, số trong ngoặc là số lượt OPT trên tập này.}\label{fig:base}
 \end{reportfigure}
 
-Tại mốc 1 giây trong Hình~\ref{fig:base}, O-RD chứng minh được 102 lượt, O-ID đạt 101, còn CP-SAT đạt 84. Đến 90 giây, O-ID đạt 110 và CP-SAT đạt 107. Khoảng cách giữa hai đường giảm từ 17 lượt xuống 3 lượt. O-ID vì thế có lợi thế rõ hơn ở những mốc thời gian sớm. CP Optimizer kết thúc ở 91 lượt, Gurobi MIP ở 70 và CPLEX MIP ở 50.
+Tại mốc 1 giây trong Hình~\ref{fig:base}, O-RD và O-ID đều chứng minh được 104 lượt, còn CP-SAT đạt 84. Khi kết thúc ngân sách giải, O-RD đạt 134 lượt, O-ID đạt 133 và CP-SAT đạt 125. Khoảng cách giữa O-ID và CP-SAT giảm từ 20 xuống 8 lượt. CP Optimizer kết thúc ở 94 lượt, Gurobi MIP ở 70 và CPLEX MIP ở 50. Những lượt chưa OPT vẫn được giữ trong mẫu 165 lượt của mỗi cấu hình nhưng không làm tăng chiều cao đường.
 
 
-Các đường tích lũy giúp đọc thêm sự khác biệt ở từng mốc thời gian. Với O-ID và CP-SAT, chênh lệch 17 lượt ở mốc 1 giây chỉ còn 3 lượt khi hết hạn 90 giây. Như vậy, nếu cần kết quả sớm thì lợi thế của O-ID thể hiện rõ hơn, còn khi chờ đủ hạn thì CP-SAT hoàn tất thêm nhiều lượt và thu hẹp khoảng cách. Hình này dùng Solve trên 25 đồ thị Windows, còn chi phí dựng đã được xét riêng ở RQ2.
+Các đường tích lũy giúp đọc thêm sự khác biệt ở từng mốc thời gian. O-ID có lợi thế rõ hơn ở giai đoạn sớm, còn CP-SAT hoàn tất thêm nhiều lượt khi được sử dụng gần hết ngân sách. Trên toàn bộ 33 đồ thị, khoảng cách cuối vẫn còn 8 lượt, phù hợp với bảng tổng số chứng nhận. Hình này dùng Solve của đủ năm đợt, còn chi phí dựng đã được xét riêng ở RQ2.
 
 \topic{Nghiệm cuối và khoảng cận của các đối chứng}
 Bảng~\ref{tab:quality} tổng hợp hai tiêu chí chất lượng cùng số lượt khớp tham chiếu. Các trung bình sai lệch tính cả những lượt OPT có giá trị 0, nên một phần khác biệt phản ánh số lượt đã đóng được cận.
@@ -608,34 +608,34 @@ Bảng~\ref{tab:quality} tổng hợp hai tiêu chí chất lượng cùng số 
 
 CP Optimizer khớp tham chiếu ở 129 lượt nhưng chỉ có 94 OPT. CP-SAT khớp ở 140 lượt và đạt 125 OPT. Hai số đếm minh họa rằng khả năng tìm đến nghiệm tốt và khả năng xác nhận nó vẫn khác nhau cả trong nhóm đối chứng. CPLEX MIP có 51 lượt khớp tham chiếu và 50 OPT, đồng thời sai lệch nghiệm trung bình cao trên phần còn lại. Vì vậy nhận xét về một cấu hình phải xét cả phạm vi đã giải và chất lượng ở các lượt chưa hoàn tất.
 
-So riêng hai mô hình MIP dùng cùng ràng buộc, Gurobi đạt 70 OPT còn CPLEX đạt 50. Trên 50 cặp Windows cùng OPT, tỷ số thời gian CPLEX/Gurobi bằng 2,73. Đây là bằng chứng bổ sung về ảnh hưởng của bộ giải khi mô hình khai báo được giữ nguyên. So O-ID với mỗi bộ giải MIP vẫn phản ánh thay đổi đồng thời mô hình và bộ giải.
+So riêng hai mô hình MIP dùng cùng ràng buộc, Gurobi đạt 70 OPT còn CPLEX đạt 50. Trên 50 cặp cùng OPT, tỷ số thời gian CPLEX/Gurobi bằng 2,73. Đây là bằng chứng bổ sung về ảnh hưởng của bộ giải khi mô hình khai báo được giữ nguyên. So O-ID với mỗi bộ giải MIP vẫn phản ánh thay đổi đồng thời mô hình và bộ giải.
 
 \keyresult{O-ID chứng minh nhiều lượt hơn bốn đối chứng trong bộ đo; CP-SAT có kết quả gần nhất về số chứng nhận và có khoảng cận trung bình thấp hơn O-ID.}
-Nhìn chung, O-ID có lợi thế về số lượt chứng minh và thời gian giải, còn CP-SAT cho khoảng cận cuối hẹp hơn tính trung bình. Phạm vi thời gian là tập Windows và giao hoàn tất đã định nghĩa, còn phạm vi chất lượng là đủ 33 đồ thị sau khôi phục.
+Nhìn chung, O-ID có lợi thế về số lượt chứng minh và thời gian giải, còn CP-SAT cho khoảng cận cuối hẹp hơn tính trung bình. Các kết quả dùng đủ 33 đồ thị sau khôi phục; hệ số thời gian chỉ áp dụng cho giao cùng OPT và được diễn giải theo giả định gộp hai môi trường đã nêu.
 
 
 \FloatBarrier
 \subsection{Phạm vi diễn giải và giới hạn}
-Các phép so sánh trên cùng đồ thị và đợt giảm sai khác do đầu vào, nhưng năm lần lặp chỉ dùng bốn seed và các cấu hình chạy theo thứ tự cố định. Tám đồ thị bị loại khỏi phép đo thời gian có cả những trường hợp lớn, nên tỷ số tốc độ trên 25 đồ thị chưa đại diện cho toàn bộ 33 đồ thị. Tham chiếu $B(g)$ có thể được cập nhật nếu tìm thấy nghiệm tốt hơn trên sáu đồ thị còn mở. Những kết quả dùng $B(g)$ cần đọc theo bộ đo công bố.
+Các phép so sánh ghép cùng đồ thị và đợt, nhưng năm lần lặp chỉ dùng bốn seed. Phân tích giữ đủ 33 đồ thị và gộp các lượt khôi phục Linux với giả định ảnh hưởng môi trường không đáng kể; chưa có phép đo đối ứng để kiểm tra riêng giả định này. Tham chiếu $B(g)$ có thể được cập nhật nếu tìm thấy nghiệm tốt hơn trên sáu đồ thị còn mở, nên các kết quả dùng $B(g)$ cần đọc theo bộ đo công bố.
 
 Dữ liệu ghi lại nghiệm và cận cuối, chưa lưu diễn biến thời gian ở từng ngưỡng, số lần lan truyền hay số xung đột. Vì thế có thể đối chiếu được kích thước công thức, chi phí dựng và kết quả, còn việc quy chênh lệch thời gian cho một cơ chế nội bộ cụ thể cần thêm phép đo. Các nghiệm khả thi đã được kiểm tra trên từng cạnh. Các kết quả UNSAT dựa trên kết luận của bộ giải. Bộ dữ liệu chưa kèm chứng thư để kiểm tra độc lập từng lần chứng minh vô nghiệm.
 
 
-Một hạn chế khác là các cấu hình luôn chạy theo cùng thứ tự. Trạng thái máy có thể thay đổi trong một đợt, và hai đợt seed 47 cũng khác nhau một phần về chế độ thực thi. Các phép đo hiện có cho thấy mức biến thiên, nhưng chưa xác định được riêng ảnh hưởng của từng yếu tố. Chạy một đợt xác nhận với cùng cơ chế cô lập và thứ tự được xáo trộn sẽ giúp kiểm tra độ ổn định của chênh lệch thời gian.
+Thứ tự chạy cố định và khác biệt về chế độ cô lập cũng có thể ảnh hưởng thời gian. Hai đợt seed 47 cho thấy biến thiên ngay cả khi giữ cùng seed. Các phép đo hiện tại chưa tách riêng được từng nguồn ảnh hưởng. Một đợt xác nhận với cùng cơ chế cô lập và thứ tự được xáo trộn sẽ giúp kiểm tra độ ổn định của chênh lệch thời gian.
 
-Việc chọn O-ID làm tham chiếu và phân nhóm đồ thị theo mức thành công đều dựa trên bộ khảo sát hiện có. Các lựa chọn này phù hợp để mô tả kết quả trên bộ dữ liệu đã khảo sát. Khi dùng chúng để đề xuất một cấu hình cho đầu vào mới, cần xác nhận trên tập kiểm tra khác. Việc tăng số lần lặp trên cùng đồ thị chủ yếu giúp đánh giá biến thiên, còn mở rộng tính đại diện cần thêm đồ thị.
+Việc chọn O-ID làm tham chiếu và phân nhóm độ khó đều dựa trên bộ khảo sát hiện có, nên kết luận cần được xác nhận trên tập kiểm tra khác. Tăng số lần lặp giúp đánh giá biến thiên, còn mở rộng tính đại diện cần thêm đồ thị.
 
 \clearpage
 \section{Kết luận và hướng phát triển}\label{sec:conclusion}
 \subsection{Kết quả chính và ý nghĩa}
-\textbf{Order và Hybrid có số lượt OPT gần tương đương nhau, chênh 0--2 lượt trên 165 lượt mỗi cấu hình.} Order có công thức nhỏ hơn Hybrid và chứng minh nhiều lượt hơn Pairwise. Trên cùng chế độ giảm dần, Order hơn Pairwise 60--63 lượt; số mệnh đề trung vị tại cùng miền $U_0$ giảm từ 290\,715 xuống 23\,421. So với Hybrid, Order đạt 134/133/132 lượt OPT ở RD/ID/IB, còn Hybrid đạt 132/131/132. Trên các cặp Windows cùng OPT, tỷ số thời gian Order/Hybrid bằng 1,04 ở RD và 1,09 ở ID, nên Order chậm hơn nhẹ ở hai chế độ này. Kết quả cho thấy lợi thế của Order về độ gọn, còn hiệu quả giải cần được xét theo từng chế độ. Đóng góp riêng của lan truyền và học mệnh đề vẫn cần thêm nhật ký bộ giải.
+\textbf{Order và Hybrid có số lượt OPT gần tương đương nhau, chênh 0--2 lượt trên 165 lượt mỗi cấu hình.} Order có công thức nhỏ hơn Hybrid và chứng minh nhiều lượt hơn Pairwise. Trên cùng chế độ giảm dần, Order hơn Pairwise 60--63 lượt; số mệnh đề trung vị tại cùng miền $U_0$ giảm từ 290\,715 xuống 23\,421. So với Hybrid, Order đạt 134/133/132 lượt OPT ở RD/ID/IB, còn Hybrid đạt 132/131/132. Trên các cặp cùng OPT, tỷ số thời gian Order/Hybrid bằng 1,03 ở RD và 1,10 ở ID, nên Order chậm hơn nhẹ ở hai chế độ này. Kết quả cho thấy lợi thế của Order về độ gọn, còn hiệu quả giải cần được xét theo từng chế độ. Đóng góp riêng của lan truyền và học mệnh đề vẫn cần thêm nhật ký bộ giải.
 
-\textbf{Incremental chủ yếu giúp giảm chi phí dựng lại.} Với Order, Build trung bình giảm từ 1,087 xuống 0,063 giây, còn Total trung bình trên 125 lượt Windows giảm khoảng 5,8\%. Số lượt OPT thay đổi từ 134 xuống 133. Điều này phù hợp với thiết kế chỉ giới hạn pha Solve ở 90 giây, nên thời gian Build tiết kiệm được trực tiếp làm giảm thời gian thực thi, còn số chứng nhận phụ thuộc tìm kiếm. Hybrid thêm biến và mệnh đề liên kết nhưng chưa tạo lợi ích ổn định ở các chế độ đã xét.
+\textbf{Incremental chủ yếu giúp giảm chi phí dựng lại.} Với Order, Build trung bình giảm từ 1,572 xuống 0,081 giây, còn Total trung bình trên đủ 165 lượt giảm khoảng 3,8\%. Số lượt OPT thay đổi từ 134 xuống 133. Với Pairwise và Hybrid, Total giảm tương ứng khoảng 20,6\% và 10,5\%. Điều này phù hợp với thiết kế chỉ giới hạn pha Solve ở 90 giây, nên thời gian Build tiết kiệm được trực tiếp làm giảm thời gian thực thi, còn số chứng nhận phụ thuộc tìm kiếm. Hybrid thêm biến và mệnh đề liên kết nhưng chưa tạo lợi ích ổn định ở các chế độ đã xét.
 
 \textbf{Giảm dần và nhị phân đáp ứng hai mục tiêu khác nhau khi chưa đủ thời gian chứng minh tối ưu.} Trong 30 cặp Order cùng còn mở, giảm dần cho nghiệm tốt hơn ở 25 cặp, còn nhị phân cho khoảng cận hẹp hơn ở cả 30. Vì vậy, lựa chọn chiến lược nên gắn với việc cần một phép tô tốt để sử dụng hay cần đánh giá mức cải thiện còn có thể đạt. Trong nhóm đối chứng, O-ID đạt nhiều lượt OPT hơn, còn CP-SAT có khoảng cận trung bình thấp hơn. Các kết quả này hỗ trợ lựa chọn cấu hình theo tiêu chí cụ thể trong phạm vi bộ dữ liệu khảo sát.
 
 \subsection{Giới hạn hiện tại}
-\textbf{Kết luận về tốc độ chỉ áp dụng cho tập 25 đồ thị Windows đã lọc}. Tám đồ thị có lượt phục hồi Linux bị loại chung khỏi phép so thời gian, trong đó có các trường hợp lớn. Kết quả nghiệm và chứng nhận vẫn dùng đủ 33 đồ thị sau khôi phục. Thứ tự chạy cố định, một phần khác biệt về chế độ cô lập và việc lặp lại cùng đồ thị cũng hạn chế khả năng tách riêng các nguồn biến thiên.
+\textbf{Kết luận về tốc độ dựa trên toàn bộ 33 đồ thị và giả định ảnh hưởng môi trường khôi phục không đáng kể.} Hai mươi bốn lượt Linux được gộp cùng các lượt Windows với số đo thực tế, không loại đồ thị và không hiệu chỉnh thời gian. Cách tổng hợp này giữ đầy đủ các trường hợp lớn và khó, nhưng chưa tách được ảnh hưởng của hệ điều hành và tài nguyên. Thứ tự chạy cố định, một phần khác biệt về chế độ cô lập và việc lặp lại cùng đồ thị cũng hạn chế khả năng tách riêng các nguồn biến thiên.
 
 Bộ đo gồm một họ benchmark với ba nhóm GEOM, một giới hạn 90 giây và một luồng. O-ID được chọn làm mốc sau khi quan sát dữ liệu. \textbf{Khả năng khái quát sang đầu vào, ngân sách và bộ giải khác cần được kiểm tra thêm}. Tham chiếu $B(g)$ trên sáu đồ thị còn mở cũng có thể thay đổi khi tìm được nghiệm tốt hơn.
 
@@ -687,11 +687,11 @@ Với incremental, assumptions $\neg x_{v,i}$ ($i>k$) hoặc $y_{v,k}$ chính x�
 
 Mỗi đợt có đủ 429 cặp đồ thị--cấu hình sau khôi phục. Hai đợt dùng cùng seed 47 lần lượt đạt 268 và 275 OPT, cho thấy seed chưa giải thích hết biến thiên. Trong 2\,145 lượt có 1\,887 lượt chạy trong tiến trình cô lập. Đợt đầu dùng chế độ thực thi khác cho một phần số lượt.
 
-Mười chín lượt được đo lại do máy ngủ và 24 lượt Order hoặc Hybrid được đo lại do tiến trình MiniSat22 trên Windows dừng bất thường. Hai mươi bốn lượt sau dùng cùng phiên bản PySAT/MiniSat22 trong Docker Linux qua WSL2, cho 14 OPTIMAL và 10 TIMEOUT. Cấu hình Docker và script khôi phục được dẫn tại Mục~\ref{sec:process}; metadata của các lượt này ghi khoảng 15,46 GiB RAM. Bảng~\ref{tab:runs} mô tả kết quả cuối cùng. Trạng thái lỗi và thời gian cũ được lưu trong lịch sử khôi phục. Phân tích thời gian áp dụng quy tắc loại chung ở Mục~\ref{sec:process}.
+Mười chín lượt được đo lại do máy ngủ và 24 lượt Order hoặc Hybrid được đo lại do tiến trình MiniSat22 trên Windows dừng bất thường. Hai mươi bốn lượt sau dùng cùng phiên bản PySAT/MiniSat22 trong Docker Linux qua WSL2, cho 14 OPTIMAL và 10 TIMEOUT. Cấu hình Docker và script khôi phục được dẫn tại Mục~\ref{sec:process}; metadata của các lượt này ghi khoảng 15,46 GiB RAM. Bảng~\ref{tab:runs} mô tả kết quả cuối cùng. Trạng thái lỗi và thời gian cũ được lưu trong lịch sử khôi phục. Phân tích thời gian gộp đầy đủ các lượt sau khôi phục theo giả định ở Mục~\ref{sec:process}.
 
 \clearpage
 \section{Chi tiết đồ thị và khả năng chứng minh}\label{app:tables}
-\begin{reporttable}{Chi tiết 33 đồ thị}{tab:instances-full}{$B$ là nghiệm tốt nhất, $L^\ast$ là cận dưới lớn nhất qua mọi lượt; $\ast$ chỉ đã xác định tối ưu, $\dagger$ chỉ ngoài tập đo thời gian. $\bar w$ là trọng số cạnh trung bình.}
+\begin{reporttable}{Chi tiết 33 đồ thị}{tab:instances-full}{$B$ là nghiệm tốt nhất, $L^\ast$ là cận dưới lớn nhất qua mọi lượt; $\ast$ chỉ đã xác định tối ưu, $\dagger$ chỉ đồ thị có lượt khôi phục Linux. $\bar w$ là trọng số cạnh trung bình.}
 \input{tables/tab_instances_full.tex}
 \end{reporttable}
 
@@ -699,7 +699,7 @@ Bảng~\ref{tab:instances-full} đối chiếu cận ở cấp đồ thị. Dấ
 
 \noindent Bảng~\ref{tab:matrix} dùng để truy nguyên các tổng ở phần kết quả: số 5 chỉ chứng minh trong cả năm đợt, số 0 chỉ chưa có đợt chứng minh. Mũi tên $\uparrow$ còn cho biết nghiệm tốt nhất của cấu hình vẫn lớn hơn $B$; số 0 không có mũi tên nghĩa là đã khớp nghiệm tham chiếu trong ít nhất một đợt nhưng chưa chứng minh.
 
-\begin{reporttable}{Số đợt (trên 5) mỗi cấu hình chứng minh tối ưu trên từng đồ thị}{tab:matrix}{$\uparrow$ chỉ nghiệm tốt nhất của cấu hình qua năm đợt vẫn lớn hơn $B$; $\dagger$ chỉ ngoài tập đo thời gian. Xếp hạng các cấu hình trong từng hàng. Chỉ đánh dấu những số lượt dương. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\begin{reporttable}{Số đợt (trên 5) mỗi cấu hình chứng minh tối ưu trên từng đồ thị}{tab:matrix}{$\uparrow$ chỉ nghiệm tốt nhất của cấu hình qua năm đợt vẫn lớn hơn $B$; $\dagger$ chỉ đồ thị có lượt khôi phục Linux. Xếp hạng các cấu hình trong từng hàng. Chỉ đánh dấu những số lượt dương. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
 \input{tables/tab_matrix.tex}
 \end{reporttable}
 

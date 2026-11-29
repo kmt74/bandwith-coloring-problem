@@ -78,12 +78,9 @@ Kết quả cũ và trace được giữ trong `recovery_history`; không cắt 
 hoặc đổi nhãn lỗi cũ. TIMEOUT/FEASIBLE vẫn có nghiệm hợp lệ nhưng chưa
 chứng minh tối ưu; lỗi engine/license không chứng minh vô nghiệm.
 
-Chất lượng dùng đủ **33 đồ thị × 5 lần = 165 kết quả/cấu hình**. Runtime
-chung dùng **25 đồ thị Windows × 5 lần = 125 kết quả/cấu hình**, loại cùng
-các đồ thị có ít nhất một lượt phục hồi khác OS khỏi mọi cấu hình và đợt.
-Báo cáo riêng dùng 29, 31, 28, 29 và 27 đồ thị; không gộp trực tiếp trung bình
-của các tập khác nhau. Wall gồm chi phí khởi động worker ở lượt isolated;
-xem solve/build riêng và metadata thực thi khi so sánh.
+Chất lượng và thời gian trong báo cáo hiện tại đều dùng đủ **33 đồ thị × 5 đợt = 165 kết quả/cấu hình**. Các lượt Windows và 24 lượt khôi phục Linux được gộp theo giả định ảnh hưởng môi trường không đáng kể; giữ nguyên mọi số đo, không quy đổi. GM tốc độ chỉ dùng các cặp cùng đồ thị/đợt mà cả hai cấu hình đạt OPT. Giả định chưa được kiểm tra bằng phép đo đối ứng giữa hai môi trường.
+
+Các CSV và báo cáo lịch sử trong `results/summary/` và `results/diagnostics/` giữ nguyên cách lọc 25 đồ thị Windows. Tái tạo phân tích đầy đủ hiện tại bằng `report/paper/analysis/analyze.py`, `interpretation.py` và `figures.py` theo [hướng dẫn báo cáo](paper/README.md).
 
 Năm đợt chỉ có bốn seed (47 xuất hiện hai lần). Thống kê mô tả các đợt này,
 chưa đủ để kết luận thứ hạng tổng quát hoặc khoảng tin cậy. Chưa đo peak

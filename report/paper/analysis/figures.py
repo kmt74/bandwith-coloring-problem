@@ -52,10 +52,10 @@ def cactus(codes,name):
     for code in codes:
         times=sorted(max(.01,r["solve_time_s"]) for r in rt(code) if r["optimal"])
         style="--" if code.endswith("RD") else ":" if code.endswith("IB") else "-"
-        ax.step([.008,*times,90],[0,*range(1,len(times)+1),len(times)],where="post",
+        ax.step([.008,*times,max([90,*times])],[0,*range(1,len(times)+1),len(times)],where="post",
                 color=color(code),linestyle=style,linewidth=1.45,label=f"{code} ({len(times)})")
     ax.axvline(90,color="#a53e47",ls="--",lw=.85)
-    ax.set(xscale="log",xlim=(.008,115),ylim=(0,125),yticks=[0,25,50,75,100,125],
+    ax.set(xscale="log",xlim=(.008,115),ylim=(0,165),yticks=[0,40,80,120,165],
            xlabel="Thời gian giải (giây)",ylabel="Số lượt đã chứng minh tối ưu")
     ax.set_xticks([.01,.1,1,10,90],["0,01","0,1","1","10","90"])
     ax.xaxis.set_minor_formatter(NullFormatter())
@@ -74,12 +74,12 @@ def sat_comparison():
         for mode,hue in zip(["RD","ID","IB"],palette):
             code=letter+"-"+mode
             times=sorted(max(.01,r["solve_time_s"]) for r in rt(code) if r["optimal"])
-            x=[.008,*times,90]
+            x=[.008,*times,max([90,*times])]
             y=[0,*range(1,len(times)+1),len(times)]
             ax.step(x,y,where="post",color=hue,linestyle="-",linewidth=1.2,
                     label=f"{code} ({len(times)})")
         ax.axvline(90,color="#777777",linestyle=":",linewidth=.7)
-        ax.set(xscale="log",xlim=(.008,115),ylim=(0,125),yticks=[0,50,100,125])
+        ax.set(xscale="log",xlim=(.008,115),ylim=(0,165),yticks=[0,50,100,150,165])
         ax.set_title(name,loc="left",fontweight="bold",fontsize=10,pad=3)
         ax.tick_params(direction="out",width=.6,length=3,labelsize=8)
         ax.grid(color="#d8dfe3",linewidth=.5)

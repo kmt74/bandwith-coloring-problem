@@ -47,14 +47,14 @@ def load():
     ids=sorted(graphs,key=key)
     best={g:min(r['objective'] for r in rows if r['instance_id']==g) for g in ids}
     lower={g:max(math.ceil(r['best_bound']-1e-6) for r in rows if r['instance_id']==g) for g in ids}
-    excluded={r['instance_id'] for r in rows if r.get('recovery_environment_change')}
+    excluded=set()  # Pool all 33 graphs under the stated negligible-environment-effect assumption.
     reverse={v:k for k,v in METHODS.items()}
     for r in rows:
         r['code']=reverse[r['method']]
         r['gref']=100*(r['objective']-best[r['instance_id']])/best[r['instance_id']]
         r['gcert']=100*(r['objective']-math.ceil(r['best_bound']-1e-6))/r['objective']
         r['optimal']=r['status']=='OPTIMAL'
-        r['runtime']=r['instance_id'] not in excluded
+        r['runtime']=True
         r['total']=r['build_time_s']+r['solve_time_s']
         graph=graphs[r['instance_id']]
         assert hashlib.sha256((DATA/'data/benchmark'/f"{r['instance_id']}.json").read_bytes()).hexdigest()==r['instance_sha256']
@@ -68,6 +68,7 @@ def load():
     return rows,graphs,ids,best,lower,excluded
 
 ROWS,GRAPHS,IDS,BEST,LOWER,EXCLUDED=load()
+RECOVERED={r['instance_id'] for r in ROWS if r.get('recovery_environment_change')}
 GROUP={c:[r for r in ROWS if r['code']==c] for c in METHODS}
 def rt(code): return [r for r in GROUP[code] if r['runtime']]
 def mean(rows,field): return st.mean(r[field] for r in rows)

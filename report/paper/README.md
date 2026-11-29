@@ -44,7 +44,7 @@ uv run --no-sync python report/paper/analysis/figures.py
 
 Trên Linux/macOS dùng `export PYTHONUTF8=1` thay dòng PowerShell. Các thư viện vẽ/phân tích được cố định trong nhóm `report` của `pyproject.toml`, cùng phụ thuộc bắc cầu trong `uv.lock`. PySAT theo lock là 1.9.dev21, khớp môi trường đo đã lưu.
 
-`analyze.py` đếm ba mã hóa trên cùng miền màu ban đầu, không chạy lại benchmark hoặc đo thời gian mới. Chất lượng dùng 165 lượt/cấu hình; thời gian dùng cùng 125 lượt/cấu hình trên 25 đồ thị Windows. Tổng Wall chỉ cộng các bản ghi cuối, không cộng lượt đã thay thế. `analysis/verification.json`, `ranking.json` và `runtime_summary.json` lưu kết quả kiểm tra và tổng hợp.
+`analyze.py` đếm ba mã hóa trên cùng miền màu ban đầu, không chạy lại benchmark hoặc đo thời gian mới. Chất lượng và thời gian đều dùng đủ 33 đồ thị, tức 165 lượt/cấu hình. Báo cáo gộp Windows và 24 lượt khôi phục Linux với giả định ảnh hưởng môi trường không đáng kể; số đo gốc không được hiệu chỉnh. Hệ số tốc độ chỉ dùng các cặp cùng OPT. Tổng Wall chỉ cộng các bản ghi cuối, không cộng lượt đã thay thế. `analysis/verification.json`, `ranking.json` và `runtime_summary.json` lưu kết quả kiểm tra và tổng hợp.
 
 ## Biên dịch PDF
 
