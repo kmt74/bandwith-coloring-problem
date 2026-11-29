@@ -1,5 +1,7 @@
 # Năm lần chạy hoàn chỉnh
 
+**Phạm vi báo cáo hiện tại:** [bản báo cáo và mã phân tích](../report/paper/README.md) dùng đủ 33 đồ thị và 165 lượt mỗi cấu hình cho cả thời gian, gộp các lượt Windows/Linux theo giả định ảnh hưởng môi trường không đáng kể. Các CSV, chẩn đoán và phép lọc 25 đồ thị được mô tả bên dưới là bản tổng hợp lịch sử, được giữ nguyên để truy nguyên dữ liệu.
+
 Kiểm tra ngày **24/11/2026**. Mỗi lần giữ trong một file full riêng, đủ **33 GEOM × 13 cấu hình = 429 lượt**.
 Năm đợt đo có seed **47, 74, 47, 36, 113** (bốn seed khác nhau); seed thực tế và ID từng đợt được giữ nguyên.
 

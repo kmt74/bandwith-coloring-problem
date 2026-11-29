@@ -10,6 +10,6 @@ Tài liệu chính của Bài tập lớn 2 nằm trong `paper/`:
 - [Biên bản năm đợt](../results/diagnostics/five-experiments-audit.json): checksum và đối chiếu nguồn.
 - [Nguồn dữ liệu](../data/README.md): 33 đồ thị GEOM và phép chuyển đổi.
 
-Báo cáo so sánh 13 cấu hình trên 33 đồ thị, lặp năm đợt với seed 47, 74, 47, 36, 113. Chất lượng dùng 165 lượt/cấu hình. So sánh thời gian dùng cùng 25 đồ thị Windows, tức 125 lượt/cấu hình, để tách các lượt khôi phục Linux khỏi phép so tốc độ. Tổng Wall của 2.145 bản ghi cuối là 81.219,10 giây, không gồm lượt đã thay thế.
+Báo cáo so sánh 13 cấu hình trên 33 đồ thị, lặp năm đợt với seed 47, 74, 47, 36, 113. Chất lượng dùng 165 lượt/cấu hình. So sánh thời gian cũng dùng đủ 33 đồ thị và 165 lượt/cấu hình, gộp các lượt khôi phục Linux theo giả định ảnh hưởng môi trường không đáng kể. Các số đo được giữ nguyên. Tổng Wall của 2.145 bản ghi cuối là 81.219,10 giây, không gồm lượt đã thay thế.
 
 Dữ liệu gốc và biên bản khôi phục được giữ trong `results/`. Các kế hoạch thăm dò, bảng và hình đã được thay thế không còn nằm trong bộ tài liệu hiện tại.

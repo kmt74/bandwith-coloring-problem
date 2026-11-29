@@ -15,12 +15,12 @@ BCP gán màu nguyên dương `c[v]` cho mỗi đỉnh sao cho `abs(c[u] - c[v])
 | Thiết kế | 5 đợt; seed 47, 74, 47, 36, 113; 1 luồng; 90 giây giải/lượt |
 | Kết quả cuối | 2.145 lượt: 1.348 OPTIMAL, 321 FEASIBLE, 476 TIMEOUT, 0 ERROR |
 | Đánh giá nghiệm | 33 đồ thị × 5 đợt = 165 lượt/cấu hình |
-| So sánh thời gian | Cùng 25 đồ thị Windows × 5 đợt = 125 lượt/cấu hình |
+| So sánh thời gian | Đủ 33 đồ thị × 5 đợt = 165 lượt/cấu hình, gộp Windows/Linux |
 | Tổng thời gian | 81.219,10 giây, khoảng 22 giờ 33 phút, cộng Wall của các lượt cuối |
 
 Order Repeated chứng minh tối ưu ở **134/165 lượt**, Order Incremental ở **133/165 lượt**. Trong bốn đối chứng, CP-SAT đạt nhiều lượt tối ưu nhất với **125/165 lượt**. Ít nhất một cấu hình chứng minh tối ưu trên **27/33 đồ thị**. Báo cáo phân tích riêng chất lượng nghiệm, khoảng cận và chi phí dựng/giải để làm rõ các đánh đổi giữa cấu hình.
 
-Các con số mô tả bộ dữ liệu và thiết lập đã đo. Tổng thời gian không gồm những lượt cũ đã được thay thế khi khôi phục. Mẫu thời gian loại chung tám đồ thị có lượt khôi phục trên Linux; chất lượng nghiệm vẫn dùng đủ 33 đồ thị. [Chỉ mục kết quả](results/README.md) và báo cáo giải thích đầy đủ giới hạn và lịch sử khôi phục.
+Các con số mô tả bộ dữ liệu và thiết lập đã đo. Tổng thời gian không gồm những lượt cũ đã được thay thế khi khôi phục. Báo cáo hiện tại dùng đủ 33 đồ thị cho cả thời gian và chất lượng, gộp 24 lượt khôi phục Linux theo giả định ảnh hưởng môi trường không đáng kể. Các tổng hợp lịch sử trong `results/summary` và `results/diagnostics` vẫn lưu cách lọc 25 đồ thị trước đây; bảng và hình hiện tại được tái tạo bằng `report/paper/analysis/`. [Chỉ mục kết quả](results/README.md) và báo cáo giải thích đầy đủ giới hạn và lịch sử khôi phục.
 
 ## Các cấu hình
 

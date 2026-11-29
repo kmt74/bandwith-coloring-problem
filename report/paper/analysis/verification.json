@@ -5,7 +5,10 @@
     "OPTIMAL": 1348,
     "FEASIBLE": 321
   },
-  "excluded_runtime": [
+  "excluded_runtime": [],
+  "runtime_scope": "all 33 graphs; pooled Windows/Linux under an explicit negligible-environment-effect assumption",
+  "runtime_rows_per_method": 165,
+  "linux_recovered_graphs": [
     "GEOM70a",
     "GEOM90a",
     "GEOM100a",
@@ -15,6 +18,7 @@
     "GEOM110b",
     "GEOM120b"
   ],
+  "linux_recovered_rows": 24,
   "optimal_by_method": {
     "P-RD": 71,
     "P-ID": 73,

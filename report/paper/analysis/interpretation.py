@@ -35,10 +35,10 @@ for b in ['P-ID','CS']:
         'only_baseline_optimal':sum(not x['optimal'] and y['optimal'] for x,y in pairs)}
 for g in ['GEOM80','GEOM50a','GEOM90b','GEOM110a','GEOM120a','GEOM110b','GEOM120b']:
     facts['cases'][g]={c:[{'run':r['run'],'U':r['objective'],'L':r['best_bound'],'optimal':r['optimal'],'sat_calls':r.get('num_sat_calls'),'build_s':r['build_time_s'],'solve_s':r['solve_time_s']} for r in GROUP[c] if r['instance_id']==g] for c in METHODS}
-assert facts['scatter']['P-ID']==dict(both_optimal=73,neither_optimal=15,only_Order_optimal=37,only_baseline_optimal=0)
-assert facts['scatter']['CS']==dict(both_optimal=107,neither_optimal=15,only_Order_optimal=3,only_baseline_optimal=0)
-assert facts['methods']['O-ID']['completed_by_s']['1']==101
-assert facts['methods']['CS']['completed_by_s']['1']==84
+assert facts['scatter']['P-ID']==dict(both_optimal=73,neither_optimal=32,only_Order_optimal=60,only_baseline_optimal=0)
+assert facts['scatter']['CS']==dict(both_optimal=125,neither_optimal=32,only_Order_optimal=8,only_baseline_optimal=0)
+assert all(len(rt(c))==165 for c in METHODS)
+
 facts['paired_open']={}
 for letter in ['P','O','H']:
     matched=[(a,b) for a,b in paired(letter+'-ID',letter+'-IB') if not a['optimal'] and not b['optimal']]
@@ -53,5 +53,12 @@ assert facts['paired_open']['O']['pairs']==30
 assert facts['paired_open']['O']['reference_ID_better_equal_worse']=='25/3/2'
 assert facts['paired_open']['O']['cert_ID_better_equal_worse']=='0/0/30'
 assert facts['paired_open']['H']['cert_ID_better_equal_worse']=='0/0/33'
+
+facts['comparisons']={}
+for a,b in [('O-'+m,'P-'+m) for m in ['RD','ID','IB']]+[(e+'-ID',e+'-RD') for e in ['P','O','H']]+[('H-'+m,'O-'+m) for m in ['RD','ID','IB']]+[('O-ID',c) for c in ['CS','CP','GM','CM']]+[('GM','CM')]:
+    cc=comparison(a,b)
+    joint=[(x,y) for x,y in paired(a,b) if x['optimal'] and y['optimal']]
+    facts['comparisons'][a+'/'+b]={'n':cc[4],'solve_win_tie_loss':cc[5],'gm_solve_B_over_A':cc[6],'gm_total_B_over_A':math.exp(st.mean(math.log(max(y['total'],.01)/max(x['total'],.01)) for x,y in joint))}
+
 (PAPER/'analysis/interpretation.json').write_text(json.dumps(facts,indent=2),encoding='utf-8')
 print('Verified supplementary timing, conditional-gap and paired-case statistics.')

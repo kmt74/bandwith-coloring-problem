@@ -12,7 +12,7 @@ Các thành viên cùng rà soát mô hình, kết quả và bản thảo. Phân
 
 ## Quy tắc thực nghiệm
 
-Các đợt chính thức chạy trên máy của Tiến. Những máy khác dùng để phát triển, kiểm tra đúng/sai trên đồ thị nhỏ và tái phân tích dữ liệu đã lưu. Các lượt phục hồi MiniSat22 bằng Docker Linux được ghi rõ môi trường thực tế trong JSONL; phép so thời gian chung loại cùng tám đồ thị có lượt khôi phục khác hệ điều hành.
+Các đợt chính thức chạy trên máy của Tiến. Những máy khác dùng để phát triển, kiểm tra đúng/sai trên đồ thị nhỏ và tái phân tích dữ liệu đã lưu. Các lượt phục hồi MiniSat22 bằng Docker Linux được ghi rõ môi trường thực tế trong JSONL; báo cáo hiện tại gộp đủ 33 đồ thị và 165 lượt mỗi cấu hình, với giả định ảnh hưởng của khác biệt môi trường không đáng kể.
 
 Bộ kết quả gồm năm đợt 33 đồ thị × 13 cấu hình, tổng 2.145 lượt. Mỗi cấu hình dùng một luồng và 90 giây giải. Giữ nguyên dữ liệu đo, metadata và lịch sử khôi phục. Khi cần đo mới, tạo tệp đầu ra mới, lưu commit cùng cấu hình máy và kiểm tra nghiệm độc lập trước khi tổng hợp.
 

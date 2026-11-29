@@ -63,11 +63,11 @@ tab('tab_runs.tex',['Đợt','Mã đợt','Seed','Lượt','OPT','FEAS','TO','ER
 rows=[]
 for g in IDS:
     graph=GRAPHS[g];w=[w for u,v,w in graph.edges]
-    rows.append([g+(r'$^\dagger$' if g in EXCLUDED else ''),graph.num_vertices,len(graph.edges),f(2*len(graph.edges)/(graph.num_vertices*(graph.num_vertices-1)),3),min(w),f(st.mean(w)),max(w),10,compute_bounds(graph).upper_bound,str(BEST[g])+(r'$^\ast$' if BEST[g]==LOWER[g] else ''),LOWER[g]])
+    rows.append([g+(r'$^\dagger$' if g in RECOVERED else ''),graph.num_vertices,len(graph.edges),f(2*len(graph.edges)/(graph.num_vertices*(graph.num_vertices-1)),3),min(w),f(st.mean(w)),max(w),10,compute_bounds(graph).upper_bound,str(BEST[g])+(r'$^\ast$' if BEST[g]==LOWER[g] else ''),LOWER[g]])
 tab('tab_instances_full.tex',['Đồ thị','$n$','$m$','Mật độ',r'$w_{\min}$',r'$\bar w$',r'$w_{\max}$','$L_0$','$U_0$','$B$',r'$L^\ast$'],rows,breaks=[11,22])
 rows=[]
 for g in IDS:
-    row=[g+(r'$^\dagger$' if g in EXCLUDED else '')]
+    row=[g+(r'$^\dagger$' if g in RECOVERED else '')]
     for c in METHODS:
         rs=[r for r in GROUP[c] if r['instance_id']==g];n=optimal(rs)
         value=r'\textbf{5}' if n==5 else str(n)
@@ -75,11 +75,11 @@ for g in IDS:
         row.append(value)
     rows.append(row)
 tab('tab_matrix.tex',['Đồ thị']+list(METHODS),rows,breaks=[11,22])
-summary={'rows':2145,'statuses':dict(collections.Counter(r['status'] for r in ROWS)),'excluded_runtime':sorted(EXCLUDED,key=key),'optimal_by_method':{c:optimal(rs) for c,rs in GROUP.items()},'metadata_dirty':sum(r['environment'].get('git_dirty') is True for r in ROWS),'metadata_missing_commit':sum(not r['environment'].get('git_commit') for r in ROWS)}
+summary={'rows':2145,'statuses':dict(collections.Counter(r['status'] for r in ROWS)),'excluded_runtime':sorted(EXCLUDED,key=key),'runtime_scope':'all 33 graphs; pooled Windows/Linux under an explicit negligible-environment-effect assumption','runtime_rows_per_method':165,'linux_recovered_graphs':sorted(RECOVERED,key=key),'linux_recovered_rows':sum(bool(r.get('recovery_environment_change')) for r in ROWS),'optimal_by_method':{c:optimal(rs) for c,rs in GROUP.items()},'metadata_dirty':sum(r['environment'].get('git_dirty') is True for r in ROWS),'metadata_missing_commit':sum(not r['environment'].get('git_commit') for r in ROWS)}
 (PAPER/'analysis/verification.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
 with (PAPER/'analysis/summary.csv').open('w',newline='',encoding='utf-8') as fp:
     writer=csv.writer(fp);writer.writerow(['code','optimal','mean_gap_ref','mean_gap_cert','runtime_n','mean_build_s','mean_solve_s'])
-    for c,rs in GROUP.items():writer.writerow([c,optimal(rs),mean(rs,'gref'),mean(rs,'gcert'),125,mean(rt(c),'build_time_s'),mean(rt(c),'solve_time_s')])
+    for c,rs in GROUP.items():writer.writerow([c,optimal(rs),mean(rs,'gref'),mean(rs,'gcert'),len(rt(c)),mean(rt(c),'build_time_s'),mean(rt(c),'solve_time_s')])
 print('Verified raw records and regenerated report tables.')
 
 # Grouped comparisons use the same audited rows and runtime filter.
