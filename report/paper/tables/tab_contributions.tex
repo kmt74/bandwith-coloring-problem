@@ -1,0 +1,32 @@
+\begingroup%
+\renewcommand{\arraystretch}{1.18}%
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.19\linewidth}|Y|>{\raggedright\arraybackslash}p{.21\linewidth}|}
+\hline
+\textbf{Thành viên} & \textbf{Công việc thực hiện} & \textbf{Sản phẩm phụ trách}\\
+\hline
+\textbf{Khúc Minh Tiến}\par MSSV: 24021639
+& 1) Xây dựng bộ đọc đồ thị, kiểm tra dữ liệu và phép tô; tính cận dưới, cận trên và nghiệm tham lam.\par
+2) Chuẩn hóa 33 đồ thị GEOM, lập manifest và kiểm tra mã băm.\par
+3) Thiết lập môi trường, kiểm tra thư viện và giấy phép; xây dựng chương trình chạy, ghi JSONL và theo dõi tiến độ.\par
+4) Thực hiện năm đợt đo trên máy thực nghiệm; xử lý lượt lỗi, khôi phục và kiểm chứng bộ kết quả cuối.\par
+5) Viết phần dữ liệu, thiết kế và quy trình thực nghiệm.
+& \path{weighted_graph.py}; \path{solution_validator.py}; \path{color_bounds.py}; \path{benchmark.py}; công cụ chạy/kiểm tra; dữ liệu GEOM, năm JSONL và biên bản kiểm chứng.\\
+\hline
+\textbf{Đoàn Trọng Nghĩa}\par MSSV: 24021583
+& 1) Xây dựng các mã hóa Pairwise, Order và Hybrid; xử lý miền màu, biến ngưỡng và ràng buộc liên kết.\par
+2) Cài đặt Repeated và Incremental SAT, các giả thiết tạm thời và chiến lược giảm dần/nhị phân.\par
+3) Kiểm thử mã hóa bằng vét cạn trên đồ thị nhỏ; kiểm tra tính nhất quán giữa các cấu hình SAT.\par
+4) Tổng hợp JSONL thành CSV/bảng; phân tích các cặp cấu hình và đối chiếu nghiệm, cận, thời gian.\par
+5) Viết phần biểu diễn BCP bằng SAT, các mã hóa và phương pháp giải SAT.
+& \path{sat_encodings/}; \path{sat_repeated.py}; \path{sat_incremental.py}; \path{test_sat_encodings.py}; \path{test_sat_search.py}; công cụ tổng hợp và các bảng phân tích SAT.\\
+\hline
+\textbf{Nguyễn Ngọc Thắng}\par MSSV: 24021623
+& 1) Xây dựng mô hình CP Optimizer, CPLEX MIP, Gurobi MIP và OR-Tools CP-SAT.\par
+2) Thống nhất mô hình chọn màu của hai bộ giải MIP; thiết lập miền, nghiệm khởi tạo và tham số giải.\par
+3) Kiểm thử các bộ giải chính xác trên đồ thị nhỏ, đối chiếu giá trị tối ưu và nghiệm trả về.\par
+4) Xây dựng biểu đồ, trình bày và phân tích kết quả so sánh CP/MIP với SAT.\par
+5) Viết phần CP/MIP, phối hợp tổng hợp kết quả và định dạng báo cáo.
+& \path{cplex_cp.py}; \path{cplex_mip.py}; \path{gurobi_mip.py}; \path{ortools_cp_sat.py}; \path{test_exact_solvers.py}; biểu đồ và phần báo cáo CP/MIP.\\
+\hline
+\end{tabularx}%
+\endgroup%

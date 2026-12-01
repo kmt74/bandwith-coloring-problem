@@ -4,7 +4,7 @@ Bộ công cụ thực nghiệm cho bài toán tô màu băng thông (Bandwidth 
 
 BCP gán màu nguyên dương `c[v]` cho mỗi đỉnh sao cho `abs(c[u] - c[v]) >= w(u,v)` trên mọi cạnh, đồng thời **tối thiểu hóa nhãn màu lớn nhất**.
 
-[Báo cáo PDF](report/paper/main.pdf) · [Mã nguồn báo cáo](report/paper/main.tex) · [Kết quả thực nghiệm](results/README.md) · [Nguồn dữ liệu](data/README.md) · [Quy trình thực nghiệm](report/experiment_protocol.md)
+[Báo cáo PDF Ver 6](report/paper/main.pdf) · [Mã nguồn báo cáo](report/paper/main.tex) · [Kết quả thực nghiệm](results/README.md) · [Nguồn dữ liệu](data/README.md) · [Quy trình thực nghiệm](report/experiment_protocol.md)
 
 ## Phạm vi và kết quả
 

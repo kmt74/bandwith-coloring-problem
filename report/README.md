@@ -2,7 +2,7 @@
 
 Tài liệu chính của Bài tập lớn 2 nằm trong `paper/`:
 
-- [Báo cáo PDF](paper/main.pdf): phương pháp, thiết kế, kết quả, giới hạn và hướng phát triển.
+- [Báo cáo PDF Ver 6](paper/main.pdf): phương pháp, thiết kế, kết quả, giới hạn và hướng phát triển.
 - [Bản thảo LaTeX](paper/main.tex) và [hướng dẫn tái tạo](paper/README.md).
 - [Chi tiết mô hình](model_details.md): Pairwise, Order, Hybrid, CP và MIP.
 - [Quy trình thực nghiệm](experiment_protocol.md): chạy, tiếp tục checkpoint, kiểm tra và tổng hợp.
