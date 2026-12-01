@@ -6,13 +6,13 @@
 
 ## Nội dung và định dạng
 
-Bản báo cáo hiện tại là **Ver 6, 26 trang**, đồng bộ với bản đã chốt ngày 01/12/2026. Hai mục Dữ liệu và khả năng tái lập, Đóng góp của các tác giả cùng nằm trên trang 22 ngay sau phần 8.
+Bản báo cáo hiện tại là **Ver 6, 26 trang**, đồng bộ với bản đã chốt ngày 01/12/2026. Hai mục Dữ liệu và khả năng tái lập, Đóng góp của các thành viên cùng nằm trên trang 22 ngay sau phần 8.
 
 Báo cáo gồm tám phần: giới thiệu; phát biểu bài toán và dữ liệu; SAT; MIP; CP/CP-SAT; thiết kế thực nghiệm; kết quả và thảo luận; kết luận và hướng phát triển. Phần SAT gồm bốn mục: biểu diễn BCP bằng SAT, mã hóa, chuyển bài toán quyết định thành tối ưu hóa và các phương pháp SAT. Phụ lục lưu chứng minh, thông tin các đợt chạy và số liệu từng đồ thị.
 
 Tài liệu dùng lớp Elsevier CAS một cột với thiết lập trong `report-format.tex`: khổ 192 × 262 mm, lề ngang 13,7 mm, lề dọc 19 mm, thân bài 10 pt và giãn dòng cơ sở 12 pt. Font văn bản là Times New Roman, có phương án thay bằng TeX Gyre Termes khi máy thiếu font; toán dùng STIX. Thay font có thể thay đổi cách xuống dòng.
 
-Kết quả tốt nhất in đậm. Với các bảng so sánh hai phương án (Bảng 6, 8, 10, 11), không gạch chân kết quả còn lại. Các bảng so sánh từ ba phương án trở lên tiếp tục gạch chân kết quả tốt nhì theo phạm vi ghi ở từng bảng. Xếp hạng dùng số liệu chưa làm tròn và giữ đồng hạng. Hình 1 dùng TikZ, bốn hình kết quả là PDF vector. Bảng 5 căn giữa hai cột số. Các phần phương pháp được phép nối tiếp cùng trang để hạn chế khoảng trắng.
+Kết quả tốt nhất in đậm. Với các bảng so sánh hai phương án (Bảng 6, 8, 10, 11), không gạch chân kết quả còn lại. Các bảng so sánh từ ba phương án trở lên tiếp tục gạch chân kết quả tốt nhì theo phạm vi ghi ở từng bảng. Xếp hạng dùng số liệu chưa làm tròn và giữ đồng hạng. Hình 1 dùng TikZ, bốn hình kết quả là PDF vector. Bảng 5 căn giữa hai cột số. Bảng 7 có đường kẻ ngang phân tách ba nhóm số đỉnh. Các phần phương pháp được phép nối tiếp cùng trang để hạn chế khoảng trắng.
 
 ## Tệp chính
 

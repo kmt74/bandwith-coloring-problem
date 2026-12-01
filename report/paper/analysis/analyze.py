@@ -10,6 +10,8 @@ def h(a,b=''):return r'\makecell{'+a+(r'\\'+b if b else '')+'}'
 def tab(name,headers,rows,align=None,breaks=()):
     lines=[r'\begin{tabular}{|'+ '|'.join((align or 'l'+'c'*(len(headers)-1)).replace('r','c')) +r'|}',r'\hline',' & '.join(r'\bfseries '+x for x in headers)+r'\\',r'\hline']
     for i,row in enumerate(rows):
+        if name == 'tab_size_groups.tex' and i in breaks:
+            lines.append(r'\hline')
         lines.append(' & '.join(map(str,row))+r'\\')
     (OUT/name).write_text('\n'.join(lines+[r'\hline',r'\end{tabular}'])+'\n',encoding='utf-8')
 def rng(xs,d=0):return f(min(xs),d) if min(xs)==max(xs) else f(min(xs),d)+'--'+f(max(xs),d)

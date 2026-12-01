@@ -398,7 +398,7 @@ Năm đợt cho 1\,348 lượt OPTIMAL, 321 FEASIBLE và 476 TIMEOUT. Trên 27 t
 \input{tables/tab_proofs.tex}
 \end{reporttable}
 
-O-RD có nhiều lượt OPT nhất, đạt 134/165. O-ID đạt 133/165 và tìm được nghiệm khớp $B$ ở 147 lượt. Chênh 14 lượt cho thấy việc tìm thấy giá trị tốt nhất đã quan sát vẫn có thể để ngỏ câu hỏi tối ưu. CP-SAT có 165 lượt OPT, nhiều nhất trong bốn đối chứng. Ma trận ở Phụ lục~\ref{app:tables} cho biết các lượt này thuộc đồ thị nào và có lặp lại qua năm đợt hay không.
+O-RD có nhiều lượt OPT nhất, đạt 134/165. O-ID đạt 133/165 và tìm được nghiệm khớp $B$ ở 147 lượt. Chênh 14 lượt cho thấy việc tìm thấy giá trị tốt nhất đã quan sát vẫn có thể để ngỏ câu hỏi tối ưu. CP-SAT có 125 lượt OPT, nhiều nhất trong bốn đối chứng. Ma trận ở Phụ lục~\ref{app:tables} cho biết các lượt này thuộc đồ thị nào và có lặp lại qua năm đợt hay không.
 
 
 \topic{Sự khác biệt theo kích thước và họ đồ thị}
@@ -423,7 +423,7 @@ RQ1 kiểm tra mã hóa khi các thành phần còn lại được cố định.
 \topic{Kích thước công thức tại cùng cận trên}
 
 Đầu tiên, dựng cả ba mã hóa trên cùng $U_0$ của từng đồ thị để loại ảnh hưởng của việc thử các ngưỡng khác nhau. Bảng~\ref{tab:encoding} dùng trung vị trên 33 công thức của mỗi mã hóa.
-\begin{reporttable}{Kích thước trung vị của CNF tại miền màu ban đầu $U_0$}{tab:encoding}{Mỗi đồ thị đóng góp một công thức cho mỗi mã hóa. So sánh ba mã hóa theo từng cột, số biến hoặc mệnh đề ít hơn được đánh dấu. In đậm đánh dấu kết quả tốt nhất. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\begin{reporttable}{Kích thước trung vị của CNF tại miền màu ban đầu $U_0$}{tab:encoding}{Mỗi đồ thị đóng góp một công thức cho mỗi mã hóa. So sánh ba mã hóa theo từng cột, số biến hoặc mệnh đề ít hơn được đánh dấu. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
 \input{tables/tab_encoding.tex}
 \end{reporttable}
 
@@ -443,7 +443,7 @@ Trong Bảng~\ref{tab:encpairs}, Order chứng minh thêm 63 cặp ở RD, 60 �
 
 \topic{Chênh lệch xuất hiện trên những nhóm nào}
 Bảng~\ref{tab:sizegroups} giữ lại bốn cấu hình Pairwise/Order giảm dần và chia theo số đỉnh. Cột lượt thời gian ghi số phép đo trong từng nhóm; Build, Solve, OPT và sai lệch nghiệm đều dùng đầy đủ các lượt tương ứng.
-\begin{reporttable}{Pairwise và Order theo cỡ đồ thị}{tab:sizegroups}{OPT và sai lệch dùng mọi lượt trong nhóm; Build Avg và Solve Med chỉ dùng số lượt ghi ở cột tương ứng. Xếp hạng bốn cấu hình trong từng nhóm cỡ. OPT lớn hơn, Build, Solve và sai lệch nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
+\begin{reporttable}{Pairwise và Order theo cỡ đồ thị}{tab:sizegroups}{OPT và sai lệch dùng mọi lượt trong nhóm; Build Avg và Solve Med chỉ dùng số lượt ghi ở cột tương ứng. Xếp hạng bốn cấu hình trong từng nhóm cỡ. OPT lớn hơn, Build, Solve và sai lệch nhỏ hơn tốt hơn. In đậm đánh dấu kết quả tốt nhất, gạch chân đánh dấu kết quả tốt nhì. Đồng hạng cùng được đánh dấu, xếp theo số liệu chưa làm tròn.}
 \input{tables/tab_size_groups.tex}
 \end{reporttable}
 
@@ -651,7 +651,7 @@ Kho mã gốc là \url{https://github.com/kmt74/bandwith-coloring-problem} \cite
 Gói nguồn đi kèm lưu năm tệp JSONL gốc, 33 đồ thị, biên bản kiểm tra mã băm, chương trình phân tích và mã của các mô hình. Lệnh \texttt{python report/paper/analysis/analyze.py} kiểm tra dữ liệu, đếm lại kích thước mô hình và sinh bảng. Lệnh \texttt{python report/paper/analysis/figures.py} tạo bốn hình kết quả dạng PDF vector bằng cnsplots và Matplotlib \cite{cnsplots}. Sơ đồ ở Hình~\ref{fig:example} dùng TikZ. Hướng dẫn biên dịch và phiên bản thư viện nằm trong \texttt{report/paper/README.md}.
 
 
-\section*{Đóng góp của các tác giả}
+\section*{Đóng góp của các thành viên}
 \begin{reporttable}[H]{Phân công công việc thực hiện của các thành viên trong nhóm}{tab:contributions}{Các thành viên cùng rà soát tính đúng đắn của mô hình, đối chiếu số liệu và hoàn thiện bản thảo. Bảng ghi phạm vi phụ trách chính theo tài liệu phân công của nhóm.}
 \input{tables/tab_contributions.tex}
 \end{reporttable}
