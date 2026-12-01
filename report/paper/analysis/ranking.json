@@ -283,28 +283,13 @@
   "tab_enc_pairs.tex": [
     {
       "row": 0,
-      "column": 1,
-      "rank": 2
-    },
-    {
-      "row": 0,
       "column": 2,
       "rank": 1
     },
     {
       "row": 1,
-      "column": 1,
-      "rank": 2
-    },
-    {
-      "row": 1,
       "column": 2,
       "rank": 1
-    },
-    {
-      "row": 2,
-      "column": 1,
-      "rank": 2
     },
     {
       "row": 2,
@@ -314,19 +299,9 @@
   ],
   "tab_cost.tex": [
     {
-      "row": 0,
-      "column": 1,
-      "rank": 2
-    },
-    {
       "row": 1,
       "column": 1,
       "rank": 1
-    },
-    {
-      "row": 0,
-      "column": 2,
-      "rank": 2
     },
     {
       "row": 1,
@@ -337,16 +312,6 @@
       "row": 0,
       "column": 3,
       "rank": 1
-    },
-    {
-      "row": 1,
-      "column": 3,
-      "rank": 2
-    },
-    {
-      "row": 0,
-      "column": 4,
-      "rank": 2
     },
     {
       "row": 1,
@@ -360,16 +325,6 @@
     },
     {
       "row": 3,
-      "column": 1,
-      "rank": 2
-    },
-    {
-      "row": 2,
-      "column": 2,
-      "rank": 2
-    },
-    {
-      "row": 3,
       "column": 2,
       "rank": 1
     },
@@ -377,16 +332,6 @@
       "row": 2,
       "column": 3,
       "rank": 1
-    },
-    {
-      "row": 3,
-      "column": 3,
-      "rank": 2
-    },
-    {
-      "row": 2,
-      "column": 4,
-      "rank": 2
     },
     {
       "row": 3,
@@ -400,16 +345,6 @@
     },
     {
       "row": 5,
-      "column": 1,
-      "rank": 2
-    },
-    {
-      "row": 4,
-      "column": 2,
-      "rank": 2
-    },
-    {
-      "row": 5,
       "column": 2,
       "rank": 1
     },
@@ -417,16 +352,6 @@
       "row": 4,
       "column": 3,
       "rank": 1
-    },
-    {
-      "row": 5,
-      "column": 3,
-      "rank": 2
-    },
-    {
-      "row": 4,
-      "column": 4,
-      "rank": 2
     },
     {
       "row": 5,
@@ -442,18 +367,8 @@
     },
     {
       "row": 0,
-      "column": 2,
-      "rank": 2
-    },
-    {
-      "row": 0,
       "column": 3,
       "rank": 1
-    },
-    {
-      "row": 0,
-      "column": 4,
-      "rank": 2
     },
     {
       "row": 1,
@@ -462,18 +377,8 @@
     },
     {
       "row": 1,
-      "column": 2,
-      "rank": 2
-    },
-    {
-      "row": 1,
       "column": 3,
       "rank": 1
-    },
-    {
-      "row": 1,
-      "column": 4,
-      "rank": 2
     },
     {
       "row": 2,
@@ -489,11 +394,6 @@
       "row": 2,
       "column": 3,
       "rank": 1
-    },
-    {
-      "row": 2,
-      "column": 4,
-      "rank": 2
     }
   ],
   "tab_policy.tex": [
@@ -503,24 +403,9 @@
       "rank": 1
     },
     {
-      "row": 0,
-      "column": 4,
-      "rank": 2
-    },
-    {
       "row": 1,
       "column": 3,
       "rank": 1
-    },
-    {
-      "row": 1,
-      "column": 4,
-      "rank": 2
-    },
-    {
-      "row": 2,
-      "column": 3,
-      "rank": 2
     },
     {
       "row": 2,

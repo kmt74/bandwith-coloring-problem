@@ -112,11 +112,11 @@ tab('tab_solution_quality.tex',['Mã','OPT /165',h('Khớp $B$','/165'),h(r'$G_{
 
 # Rank only comparable performance measures using unrounded values.
 RANKING={}
+BEST_ONLY_TABLES={'tab_enc_pairs.tex','tab_cost.tex','tab_hybrid.tex','tab_policy.tex'}
 def rank_cells(filename, entries, higher):
-    if len({value for _,_,value in entries})<2:
-        ranks=sorted({value for _,_,value in entries},reverse=higher)
-    else:
-        ranks=sorted({value for _,_,value in entries},reverse=higher)[:2]
+    # Ver6: pairwise comparisons mark winners only; preserve tied winners.
+    limit=1 if filename in BEST_ONLY_TABLES else 2
+    ranks=sorted({value for _,_,value in entries},reverse=higher)[:limit]
     for row,col,value in entries:
         if not ranks or ranks[0]==0 and higher and len(ranks)==1:
             continue
