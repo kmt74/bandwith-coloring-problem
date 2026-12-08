@@ -5,28 +5,28 @@
 \textbf{Thành viên} & \textbf{Công việc thực hiện} & \textbf{Sản phẩm phụ trách}\\
 \hline
 \textbf{Khúc Minh Tiến}\par MSSV: 24021639
-& 1) Xây dựng bộ đọc đồ thị, kiểm tra dữ liệu và phép tô; tính cận dưới, cận trên và nghiệm tham lam.\par
-2) Chuẩn hóa 33 đồ thị GEOM, lập manifest và kiểm tra mã băm.\par
-3) Thiết lập môi trường, kiểm tra thư viện và giấy phép; xây dựng chương trình chạy, ghi JSONL và theo dõi tiến độ.\par
-4) Thực hiện năm đợt đo trên máy thực nghiệm; xử lý lượt lỗi, khôi phục và kiểm chứng bộ kết quả cuối.\par
-5) Viết phần dữ liệu, thiết kế và quy trình thực nghiệm.
-& \path{weighted_graph.py}; \path{solution_validator.py}; \path{color_bounds.py}; \path{benchmark.py}; công cụ chạy/kiểm tra; dữ liệu GEOM, năm JSONL và biên bản kiểm chứng.\\
+& 1) Cài đặt mã hóa Hybrid, liên kết biến chọn màu với biến ngưỡng và xây dựng ràng buộc khoảng cách.\par
+2) Mở rộng Incremental SAT bằng tìm kiếm nhị phân; xử lý ngưỡng thử và cập nhật hai cận.\par
+3) Thiết lập môi trường, tham số và chương trình chạy; ghi kết quả JSONL và theo dõi tiến độ.\par
+4) Thực hiện năm đợt đo trên 33 đồ thị với 13 cấu hình; xử lý lượt lỗi, khôi phục và kiểm tra kết quả cuối.\par
+5) Tổng hợp số liệu, vẽ biểu đồ và phân tích Hybrid/Binary; viết phần mở rộng và thiết kế thực nghiệm.
+& \path{hybrid_assignment_order.py}; phần nhị phân trong \path{_sat_search.py}; \path{benchmark.py}; năm tệp JSONL; bảng, biểu đồ và phân tích thực nghiệm.\\
 \hline
 \textbf{Đoàn Trọng Nghĩa}\par MSSV: 24021583
-& 1) Xây dựng các mã hóa Pairwise, Order và Hybrid; xử lý miền màu, biến ngưỡng và ràng buộc liên kết.\par
-2) Cài đặt Repeated và Incremental SAT, các giả thiết tạm thời và chiến lược giảm dần/nhị phân.\par
-3) Kiểm thử mã hóa bằng vét cạn trên đồ thị nhỏ; kiểm tra tính nhất quán giữa các cấu hình SAT.\par
-4) Tổng hợp JSONL thành CSV/bảng; phân tích các cặp cấu hình và đối chiếu nghiệm, cận, thời gian.\par
-5) Viết phần biểu diễn BCP bằng SAT, các mã hóa và phương pháp giải SAT.
-& \path{sat_encodings/}; \path{sat_repeated.py}; \path{sat_incremental.py}; \path{test_sat_encodings.py}; \path{test_sat_search.py}; công cụ tổng hợp và các bảng phân tích SAT.\\
+& 1) Cài đặt Pairwise: biến chọn màu, ràng buộc chọn đúng một màu và các cặp màu bị cấm.\par
+2) Cài đặt Order: biến ngưỡng, tính đơn điệu, xử lý biên và ràng buộc khoảng cách.\par
+3) Cài đặt hai cách giải bắt buộc: Repeated dựng lại CNF; Incremental giữ bộ giải và dùng giả thiết tạm thời; cả hai giảm dần ngưỡng.\par
+4) Kiểm thử hai mã hóa và hai cách giải bằng vét cạn trên đồ thị nhỏ; đối chiếu nghiệm và kết luận tối ưu.\par
+5) Phân tích Pairwise/Order và Repeated/Incremental; viết phần biểu diễn SAT và các phương pháp bắt buộc.
+& \path{pairwise_assignment.py}; \path{order_threshold.py}; \path{sat_repeated.py}; \path{sat_incremental.py}; kiểm thử và phần phân tích SAT bắt buộc.\\
 \hline
 \textbf{Nguyễn Ngọc Thắng}\par MSSV: 24021623
-& 1) Xây dựng mô hình CP Optimizer, CPLEX MIP, Gurobi MIP và OR-Tools CP-SAT.\par
-2) Thống nhất mô hình chọn màu của hai bộ giải MIP; thiết lập miền, nghiệm khởi tạo và tham số giải.\par
-3) Kiểm thử các bộ giải chính xác trên đồ thị nhỏ, đối chiếu giá trị tối ưu và nghiệm trả về.\par
-4) Xây dựng biểu đồ, trình bày và phân tích kết quả so sánh CP/MIP với SAT.\par
-5) Viết phần CP/MIP, phối hợp tổng hợp kết quả và định dạng báo cáo.
-& \path{cplex_cp.py}; \path{cplex_mip.py}; \path{gurobi_mip.py}; \path{ortools_cp_sat.py}; \path{test_exact_solvers.py}; biểu đồ và phần báo cáo CP/MIP.\\
+& 1) Thu thập, chuẩn hóa 33 đồ thị GEOM; xây dựng bộ đọc dữ liệu, lập manifest và kiểm tra mã băm.\par
+2) Xây dựng bộ kiểm tra phép tô, tính cận dưới, cận trên và nghiệm tham lam.\par
+3) Cài đặt bốn đối chứng: CP Optimizer, CPLEX MIP, Gurobi MIP và OR-Tools CP-SAT.\par
+4) Thống nhất mô hình của hai bộ giải MIP; thiết lập miền màu, nghiệm khởi tạo và tham số của các đối chứng.\par
+5) Kiểm thử trên đồ thị nhỏ; phân tích đối chứng với SAT và viết phần dữ liệu, CP/MIP trong báo cáo.
+& \path{weighted_graph.py}; \path{solution_validator.py}; \path{color_bounds.py}; dữ liệu GEOM; \path{cplex_cp.py}; \path{cplex_mip.py}; \path{gurobi_mip.py}; \path{ortools_cp_sat.py}; kiểm thử đối chứng.\\
 \hline
 \end{tabularx}%
 \endgroup%
