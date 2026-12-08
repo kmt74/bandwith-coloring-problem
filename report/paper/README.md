@@ -6,7 +6,7 @@
 
 ## Nội dung và định dạng
 
-Bản báo cáo hiện tại là **Ver 6, 26 trang**, đồng bộ với bản đã chốt ngày 01/12/2026. Hai mục Dữ liệu và khả năng tái lập, Đóng góp của các thành viên cùng nằm trên trang 22 ngay sau phần 8.
+Bản báo cáo hiện tại là **Ver 6, 26 trang**, đồng bộ với bản đã chốt ngày 01/12/2026; bảng phân công được cập nhật ngày 08/12/2026. Hai mục Dữ liệu và khả năng tái lập, Đóng góp của các thành viên cùng nằm trên trang 22 ngay sau phần 8.
 
 Báo cáo gồm tám phần: giới thiệu; phát biểu bài toán và dữ liệu; SAT; MIP; CP/CP-SAT; thiết kế thực nghiệm; kết quả và thảo luận; kết luận và hướng phát triển. Phần SAT gồm bốn mục: biểu diễn BCP bằng SAT, mã hóa, chuyển bài toán quyết định thành tối ưu hóa và các phương pháp SAT. Phụ lục lưu chứng minh, thông tin các đợt chạy và số liệu từng đồ thị.
 
