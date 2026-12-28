@@ -18,6 +18,20 @@ Bộ seed 113 hoàn tất lúc **12:42 ngày 24/11/2026 (UTC+7)**. Tổng **2.14
 Cả **1.485 lượt SAT dùng MiniSat22 (`m22`), cùng PySAT 1.9.dev21**. Bốn baseline là CP Optimizer, CPLEX MIP, Gurobi MIP và CP-SAT.
 Thông số chung: **1 worker, 90 giây tìm kiếm/lượt**, không timeout dựng mô hình.
 
+## Khảo sát bổ sung 3600 giây, ngày 27–28/12/2026
+
+[Thư mục khảo sát và hướng dẫn](timeout-3600s-order-cpsat/README.md) lưu riêng
+24 lượt trên 6 map × 3 cấu hình Order/CP-SAT, seed 47, một luồng, giới hạn
+**3600 giây tìm kiếm**, không giới hạn build. Kết quả cuối sau khôi phục:
+**16 OPTIMAL, 4 FEASIBLE, 4 TIMEOUT, 0 ERROR**. GEOM110b đã được chứng minh
+optimum 77; chỉ GEOM120b chưa có chứng minh tối ưu, cận tổng hợp [72,83].
+
+Giữ checkpoint gốc có hai native crash, hai lần thử mới trên Linux và bản
+[kết quả sau khôi phục](timeout-3600s-order-cpsat/error-retries/recovered-candidate.jsonl).
+Các lần khôi phục được cấp mới 3600 giây tìm kiếm/lượt vì thời gian search trước
+crash không được ghi lại; không coi giá trị 0 trong dòng lỗi là số đo thực tế.
+Bộ này chưa được gộp vào các tổng hợp 90 giây hoặc PDF Ver 6 bên dưới.
+
 ## Báo cáo tổng hợp năm lần
 
 - [Báo cáo chung](diagnostics/coursework-comparison-report.md): kết quả mỗi lần, chất lượng nghiệm và runtime theo 13 cấu hình.
@@ -48,7 +62,7 @@ Một số lượt ở đợt đầu chạy trực tiếp, các đợt sau dùng
 
 Kết quả bị thay, thời gian cũ, trace native và các lần từng dùng MiniSatGH được giữ trong `recovery_history`. Không sửa/cắt thời gian hoặc đổi backend của lịch sử. Các lượt Linux có metadata môi trường thực tế.
 `experiment_id` liên kết một đợt hoàn chỉnh; `run_id` giữ ID thật của process. Hai đợt seed 47 vẫn là hai đợt đo riêng.
-`results/raw` hiện chỉ có đúng **5 file JSONL full**; toàn bộ cây `results` cũng chỉ có năm JSONL này. Mỗi full chứa đủ 429 lượt của một đợt; checksum của cả năm full giữ nguyên sau khi dọn.
+`results/raw` hiện chỉ có đúng **5 file JSONL full** của năm đợt 90 giây. Mỗi full chứa đủ 429 lượt của một đợt; checksum của cả năm full giữ nguyên sau khi dọn. Các JSONL của khảo sát 3600 giây được lưu riêng trong `results/timeout-3600s-order-cpsat/`.
 
 Baseline/extended, snapshot và retry của bốn đợt trước đã chuyển vào Windows Recycle Bin sau khi đối chiếu mọi trường với full hoặc lịch sử. Đợt thứ năm đã đối chiếu đủ 12 file nguồn cùng file thử rỗng; tổng 28 file dư gồm checkpoint, retry, log rời, CSV thành phần, lock và placeholder đã chuyển ra thư mục lưu trữ ngoài repo. Dữ liệu và trace lỗi vẫn có đầy đủ trong full/recovery history; chi tiết và checksum trong biên bản kiểm tra.
 

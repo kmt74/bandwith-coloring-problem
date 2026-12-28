@@ -1,0 +1,46 @@
+{
+  "verified_at_utc": "2026-12-28T15:29:04.410095+00:00",
+  "original_statuses": {
+    "OPTIMAL": 14,
+    "FEASIBLE": 4,
+    "ERROR": 2,
+    "TIMEOUT": 4
+  },
+  "final_statuses": {
+    "OPTIMAL": 16,
+    "FEASIBLE": 4,
+    "TIMEOUT": 4
+  },
+  "unique_jobs": 24,
+  "unchanged_nonerror_jobs": 22,
+  "recovered_jobs": [
+    [
+      "GEOM110b",
+      "sat-order-repeated",
+      0
+    ],
+    [
+      "GEOM110b",
+      "sat-order-incremental",
+      0
+    ]
+  ],
+  "all_colorings_and_bounds_validated": true,
+  "all_four_csv_summaries_match": true,
+  "original_five_90s_full_checksums_unchanged": true,
+  "runtime_note": "Two native failures were remeasured on Linux with fresh 3600s search budgets; prior search time is unknown.",
+  "files": {
+    "results/diagnostics/isolated/sat-order-incremental-bc26d02ba6dd.log": "19d45732780d858c3940ab0c299ef8d5cd8f508a17c06a13618ce8d2a53c1d9b",
+    "results/diagnostics/isolated/sat-order-repeated-f6e9fa3e9dc1.log": "5d73d26698807c65cc3bd7d0db10004a73d696e3360c250b29d8dc26053d2ac4",
+    "results/timeout-3600s-order-cpsat/error-retries/plan.json": "ba6a6feeb7824fbd1ce18f60ba085c166db109a27b92653f568120337fc265bf",
+    "results/timeout-3600s-order-cpsat/error-retries/recovered-candidate.jsonl": "fbe5ab92c5857f467c8df43b0c3c12f51ab598c74a06060dee25a9205a24b904",
+    "results/timeout-3600s-order-cpsat/error-retries/recovered-instance.csv": "c555cd29cd0ae9e5ae7a0c51d0889403a1e8c95dc345406b2b941bc3514213ab",
+    "results/timeout-3600s-order-cpsat/error-retries/recovered-method.csv": "a4226cbd4ed98a0465475700ff90b3da5639d0edde8a1a5ac0704aecb5cf9243",
+    "results/timeout-3600s-order-cpsat/error-retries/retry-01.jsonl": "71e54753ce3b632a68d7f777bf6c6b5ed7fc2ad5b383cd22c7cb955d955d2a13",
+    "results/timeout-3600s-order-cpsat/error-retries/retry-02.jsonl": "071b7ab501121379275fbb9df3fad311d590a313612398ec810e39d549d64b6f",
+    "results/timeout-3600s-order-cpsat/plan.json": "c24e0f820ad54e8c5e53dd32c2dbce502b8ad3323e76699014eb72edc31c62af",
+    "results/timeout-3600s-order-cpsat/round-01-seed-47-instance.csv": "f5a70f08c27fdefc8614bd9a3ce0b42abd116ff78b2f6bcf97d0a38e5dc516bc",
+    "results/timeout-3600s-order-cpsat/round-01-seed-47-method.csv": "1c25db19025ae3d991c939fd5a2a262881ff516fd82f4fc4d8243a675a0464dd",
+    "results/timeout-3600s-order-cpsat/round-01-seed-47.jsonl": "66f499f47ae57fe835cd89c49af569e2932e455a257355afdce328968a8c8cfc"
+  }
+}
