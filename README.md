@@ -96,6 +96,19 @@ Runner hoàn tất tám cấu hình gốc trước, sau đó chạy năm cấu h
 
 Chọn đồ thị/phương pháp bằng `scripts/run_benchmark.py --help`. Tiếp tục checkpoint và phục hồi lỗi được hướng dẫn trong [quy trình thực nghiệm](report/experiment_protocol.md).
 
+## Khảo sát bổ sung: 3600 giây tìm kiếm
+
+Đợt ngày **27–28/12/2026** chạy ba cấu hình Order và CP-SAT trên sáu đồ thị
+GEOM100a/b, GEOM110a/b, GEOM120a/b; seed 47, một luồng, **3600 giây tìm kiếm/lượt**,
+không giới hạn build. Sau khôi phục hai native crash bằng cùng MiniSat22/PySAT
+trên Linux, kết quả đủ **24 lượt: 16 OPTIMAL, 4 FEASIBLE, 4 TIMEOUT, 0 ERROR**.
+Năm đồ thị đã có chứng minh tối ưu; GEOM120b còn trong **[72, 83]**.
+
+[Kết quả, lịch sử khôi phục và hướng dẫn chạy](results/timeout-3600s-order-cpsat/README.md)
+được lưu riêng với năm đợt 90 giây và chưa tích hợp vào báo cáo PDF Ver 6.
+`scripts/rerun_timeouts.py` chọn các map luôn hết giờ trong năm đợt cũ;
+`scripts/retry_timeout_errors.py` chỉ khôi phục ERROR sau khi đợt đã hoàn tất.
+
 ## Kiểm tra và tái phân tích dữ liệu đã công bố
 
 `results/raw/` lưu năm tệp `coursework-*-full.jsonl`, mỗi tệp có đúng 429 lượt. Bản ghi chứa nghiệm, cận, seed, mã băm đồ thị, Build/Solve/Wall, cấu hình SAT, môi trường thực thi và lịch sử khôi phục.

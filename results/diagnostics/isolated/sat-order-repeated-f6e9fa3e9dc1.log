@@ -1,0 +1,20 @@
+Windows fatal exception: access violation
+
+Thread 0x0000e64c (most recent call first):
+  File "C:\Users\minht\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\threading.py", line 331 in wait
+  File "C:\Users\minht\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\threading.py", line 629 in wait
+  File "C:\Users\minht\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\threading.py", line 1399 in run
+  File "C:\Users\minht\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\threading.py", line 1045 in _bootstrap_inner
+  File "C:\Users\minht\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\threading.py", line 1002 in _bootstrap
+
+Current thread 0x0000bbfc (most recent call first):
+  File "D:\Workspace\BCP\.venv\Lib\site-packages\pysat\solvers.py", line 8622 in solve_limited
+  File "D:\Workspace\BCP\.venv\Lib\site-packages\pysat\solvers.py", line 1165 in solve_limited
+  File "D:\Workspace\BCP\src\bcp_bench\solvers\_sat_search.py", line 28 in timed_solve
+  File "D:\Workspace\BCP\src\bcp_bench\solvers\_sat_search.py", line 95 in solve_sat
+  File "D:\Workspace\BCP\src\bcp_bench\solvers\sat_repeated.py", line 8 in solve_bcp_sat_repeated
+  File "D:\Workspace\BCP\src\bcp_bench\benchmark.py", line 93 in _invoke
+  File "D:\Workspace\BCP\src\bcp_bench\solver_worker.py", line 19 in main
+  File "D:\Workspace\BCP\src\bcp_bench\solver_worker.py", line 28 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main

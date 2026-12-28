@@ -1,0 +1,32 @@
+{
+  "source": "D:\\Workspace\\BCP\\results\\timeout-3600s-order-cpsat\\round-01-seed-47.jsonl",
+  "source_sha256": "66f499f47ae57fe835cd89c49af569e2932e455a257355afdce328968a8c8cfc",
+  "jobs": [
+    {
+      "instance_id": "GEOM110b",
+      "method": "sat-order-repeated",
+      "repeat": 0,
+      "seed": 47,
+      "original_search_limit_s": 3600.0,
+      "previous_measured_search_s": null,
+      "evidence": null,
+      "retry_search_limit_s": 3600.0,
+      "budget_mode": "fresh-attempt-previous-search-unknown",
+      "original_wall_time_s": 345.26239849999547,
+      "runtime": "docker-linux"
+    },
+    {
+      "instance_id": "GEOM110b",
+      "method": "sat-order-incremental",
+      "repeat": 0,
+      "seed": 47,
+      "original_search_limit_s": 3600.0,
+      "previous_measured_search_s": null,
+      "evidence": null,
+      "retry_search_limit_s": 3600.0,
+      "budget_mode": "fresh-attempt-previous-search-unknown",
+      "original_wall_time_s": 171.41018090001307,
+      "runtime": "docker-linux"
+    }
+  ]
+}

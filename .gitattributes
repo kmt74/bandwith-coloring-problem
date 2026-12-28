@@ -12,3 +12,8 @@
 *.bib text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
+
+# Preserve archived measurement bytes for the published SHA-256 audit.
+results/timeout-3600s-order-cpsat/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+results/diagnostics/isolated/sat-order-incremental-bc26d02ba6dd.log -text whitespace=trailing-space,space-before-tab,cr-at-eol
+results/diagnostics/isolated/sat-order-repeated-f6e9fa3e9dc1.log -text whitespace=trailing-space,space-before-tab,cr-at-eol

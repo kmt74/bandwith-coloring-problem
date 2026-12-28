@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "selection": "common",
+  "time_limit_s": 3600.0,
+  "num_workers": 1,
+  "isolated": true,
+  "sat_backend": "m22",
+  "status_rule": "TIMEOUT or FEASIBLE in all five sources (no optimality proof)",
+  "sources": [
+    {
+      "path": "D:\\Workspace\\BCP\\results\\raw\\coursework-5a3319bb699b-full.jsonl",
+      "sha256": "4bd4700e1af45f6272e3c81cc0d7fd4d493a10f273878b31a89063c5c5bf10de",
+      "seed": 47,
+      "rows": 429,
+      "statuses": {
+        "FEASIBLE": 65,
+        "OPTIMAL": 268,
+        "TIMEOUT": 96
+      }
+    },
+    {
+      "path": "D:\\Workspace\\BCP\\results\\raw\\coursework-7c9e0a9bfe48-full.jsonl",
+      "sha256": "c462fea1811b086544500feb035fbe118de5714fd60df15f98526f50f7c54429",
+      "seed": 74,
+      "rows": 429,
+      "statuses": {
+        "FEASIBLE": 70,
+        "OPTIMAL": 262,
+        "TIMEOUT": 97
+      }
+    },
+    {
+      "path": "D:\\Workspace\\BCP\\results\\raw\\coursework-968c372a5ade-full.jsonl",
+      "sha256": "0397ce74f7ebff7aa5cfba21add5ca6398819d13bda1a5b17c2deab212856fd8",
+      "seed": 47,
+      "rows": 429,
+      "statuses": {
+        "FEASIBLE": 61,
+        "OPTIMAL": 275,
+        "TIMEOUT": 93
+      }
+    },
+    {
+      "path": "D:\\Workspace\\BCP\\results\\raw\\coursework-c53cff09f2bc-full.jsonl",
+      "sha256": "c69556dfa1864300c93cbdd29e3cc9e7c901c66f9a76a56389f74a90d5ea9e12",
+      "seed": 36,
+      "rows": 429,
+      "statuses": {
+        "FEASIBLE": 66,
+        "OPTIMAL": 267,
+        "TIMEOUT": 96
+      }
+    },
+    {
+      "path": "D:\\Workspace\\BCP\\results\\raw\\coursework-217761d0ad0d-full.jsonl",
+      "sha256": "af35a9cc4aff9b8fc078c1c1e85c1ba3715b556a43b132491266e3be98b967dc",
+      "seed": 113,
+      "rows": 429,
+      "statuses": {
+        "FEASIBLE": 59,
+        "OPTIMAL": 276,
+        "TIMEOUT": 94
+      }
+    }
+  ],
+  "common_maps": [
+    "GEOM100a",
+    "GEOM100b",
+    "GEOM110a",
+    "GEOM110b",
+    "GEOM120a",
+    "GEOM120b"
+  ],
+  "persistent_pairs_per_method": {
+    "sat-order-repeated": [
+      "GEOM100a",
+      "GEOM100b",
+      "GEOM110a",
+      "GEOM110b",
+      "GEOM120a",
+      "GEOM120b"
+    ],
+    "sat-order-incremental": [
+      "GEOM100a",
+      "GEOM100b",
+      "GEOM110a",
+      "GEOM110b",
+      "GEOM120a",
+      "GEOM120b"
+    ],
+    "cp-sat": [
+      "GEOM100a",
+      "GEOM100b",
+      "GEOM110a",
+      "GEOM110b",
+      "GEOM120a",
+      "GEOM120b",
+      "GEOM90b"
+    ],
+    "sat-order-incremental-binary": [
+      "GEOM100a",
+      "GEOM100b",
+      "GEOM110a",
+      "GEOM110b",
+      "GEOM120a",
+      "GEOM120b"
+    ]
+  },
+  "rounds": [
+    {
+      "seed": 47
+    }
+  ],
+  "jobs": [
+    {
+      "instance_id": "GEOM100a",
+      "method": "sat-order-repeated",
+      "instance_sha256": "f847c7ccd1c62fd78fa43262b3b5c26dd31083c58a560b63e3013fe5c0300b57"
+    },
+    {
+      "instance_id": "GEOM100a",
+      "method": "sat-order-incremental",
+      "instance_sha256": "f847c7ccd1c62fd78fa43262b3b5c26dd31083c58a560b63e3013fe5c0300b57"
+    },
+    {
+      "instance_id": "GEOM100a",
+      "method": "cp-sat",
+      "instance_sha256": "f847c7ccd1c62fd78fa43262b3b5c26dd31083c58a560b63e3013fe5c0300b57"
+    },
+    {
+      "instance_id": "GEOM100a",
+      "method": "sat-order-incremental-binary",
+      "instance_sha256": "f847c7ccd1c62fd78fa43262b3b5c26dd31083c58a560b63e3013fe5c0300b57"
+    },
+    {
+      "instance_id": "GEOM100b",
+      "method": "sat-order-repeated",
+      "instance_sha256": "592b1edaa48a61e6f2de77dbb9f4849e451eb16a3f7eed632cb3aab6c8f165e9"
+    },
+    {
+      "instance_id": "GEOM100b",
+      "method": "sat-order-incremental",
+      "instance_sha256": "592b1edaa48a61e6f2de77dbb9f4849e451eb16a3f7eed632cb3aab6c8f165e9"
+    },
+    {
+      "instance_id": "GEOM100b",
+      "method": "cp-sat",
+      "instance_sha256": "592b1edaa48a61e6f2de77dbb9f4849e451eb16a3f7eed632cb3aab6c8f165e9"
+    },
+    {
+      "instance_id": "GEOM100b",
+      "method": "sat-order-incremental-binary",
+      "instance_sha256": "592b1edaa48a61e6f2de77dbb9f4849e451eb16a3f7eed632cb3aab6c8f165e9"
+    },
+    {
+      "instance_id": "GEOM110a",
+      "method": "sat-order-repeated",
+      "instance_sha256": "dfff6fa9c545c0f0ad02275fe49d06905bbea5a8bdbef4cdb6d42254a402bccc"
+    },
+    {
+      "instance_id": "GEOM110a",
+      "method": "sat-order-incremental",
+      "instance_sha256": "dfff6fa9c545c0f0ad02275fe49d06905bbea5a8bdbef4cdb6d42254a402bccc"
+    },
+    {
+      "instance_id": "GEOM110a",
+      "method": "cp-sat",
+      "instance_sha256": "dfff6fa9c545c0f0ad02275fe49d06905bbea5a8bdbef4cdb6d42254a402bccc"
+    },
+    {
+      "instance_id": "GEOM110a",
+      "method": "sat-order-incremental-binary",
+      "instance_sha256": "dfff6fa9c545c0f0ad02275fe49d06905bbea5a8bdbef4cdb6d42254a402bccc"
+    },
+    {
+      "instance_id": "GEOM110b",
+      "method": "sat-order-repeated",
+      "instance_sha256": "d253c582c07c5012676922d6fe925e8b4dc0ab66ef6ec07b3056bd4ebe1d2e12"
+    },
+    {
+      "instance_id": "GEOM110b",
+      "method": "sat-order-incremental",
+      "instance_sha256": "d253c582c07c5012676922d6fe925e8b4dc0ab66ef6ec07b3056bd4ebe1d2e12"
+    },
+    {
+      "instance_id": "GEOM110b",
+      "method": "cp-sat",
+      "instance_sha256": "d253c582c07c5012676922d6fe925e8b4dc0ab66ef6ec07b3056bd4ebe1d2e12"
+    },
+    {
+      "instance_id": "GEOM110b",
+      "method": "sat-order-incremental-binary",
+      "instance_sha256": "d253c582c07c5012676922d6fe925e8b4dc0ab66ef6ec07b3056bd4ebe1d2e12"
+    },
+    {
+      "instance_id": "GEOM120a",
+      "method": "sat-order-repeated",
+      "instance_sha256": "25a4e2c1bde307736142224a515708c3aa3f72bd2aaac0eda45e09b6377135ec"
+    },
+    {
+      "instance_id": "GEOM120a",
+      "method": "sat-order-incremental",
+      "instance_sha256": "25a4e2c1bde307736142224a515708c3aa3f72bd2aaac0eda45e09b6377135ec"
+    },
+    {
+      "instance_id": "GEOM120a",
+      "method": "cp-sat",
+      "instance_sha256": "25a4e2c1bde307736142224a515708c3aa3f72bd2aaac0eda45e09b6377135ec"
+    },
+    {
+      "instance_id": "GEOM120a",
+      "method": "sat-order-incremental-binary",
+      "instance_sha256": "25a4e2c1bde307736142224a515708c3aa3f72bd2aaac0eda45e09b6377135ec"
+    },
+    {
+      "instance_id": "GEOM120b",
+      "method": "sat-order-repeated",
+      "instance_sha256": "6ec4c11d98e99511d10aa20d15695fef444fe6e5cf58c4df2be1fb04c9a2588a"
+    },
+    {
+      "instance_id": "GEOM120b",
+      "method": "sat-order-incremental",
+      "instance_sha256": "6ec4c11d98e99511d10aa20d15695fef444fe6e5cf58c4df2be1fb04c9a2588a"
+    },
+    {
+      "instance_id": "GEOM120b",
+      "method": "cp-sat",
+      "instance_sha256": "6ec4c11d98e99511d10aa20d15695fef444fe6e5cf58c4df2be1fb04c9a2588a"
+    },
+    {
+      "instance_id": "GEOM120b",
+      "method": "sat-order-incremental-binary",
+      "instance_sha256": "6ec4c11d98e99511d10aa20d15695fef444fe6e5cf58c4df2be1fb04c9a2588a"
+    }
+  ],
+  "total_runs": 24,
+  "search_budget_hours": 24.0
+}
